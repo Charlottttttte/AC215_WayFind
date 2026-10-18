@@ -88,7 +88,7 @@ Full output: [acceptance-report.json](retrieval-logs/acceptance-report.json). Ev
 | q4 | Routing, software-defined networking | COMPSCI 1450 | **COMPSCI 1450** (0.64), APCOMP 297R (0.40), COMPSCI 2050 (0.36), COMPSCI 1870 (0.34), APCOMP 215 (0.33) | 1 | 1.00 |
 | q5 | MPI and CUDA parallel programming | COMPSCI 2050 | **COMPSCI 2050** (0.68), COMPSCI 1450 (0.41), APCOMP 297R (0.39), COMPSCI 1520 (0.37), COMPSCI 1870 (0.36) | 1 | 1.00 |
 
-**Mean: hit@5 1.00, MRR 1.00, NDCG@5 1.00.** Every expected course ranks first, 0.10–0.27 above the next result.
+**Mean: hit@5 1.00, MRR 1.00, NDCG@5 1.00.** Every expected course ranks above every other course, by a margin of 0.11–0.27 over the best-scoring unexpected course.
 
 What this does and does not show:
 
