@@ -49,5 +49,5 @@ The browser aborts after 15 seconds. The proxy uses a 12-second upstream timeout
 - [x] Shravya agrees on endpoint, method, fields, IDs, timeout expectations, and error semantics. Typical latency is 40–200 ms, well under the 12-second proxy timeout.
 - [ ] Tavish confirms shared-network backend service name and port.
 - [ ] John supplies the snapshot ID and source metadata that the API returns.
-- [ ] Run Ming's five acceptance queries against the real pipeline and save input/output plus failures.
+- [x] Run Ming's five acceptance queries against the real pipeline and save input/output plus failures ([results](../docs/ms2/retrieval-evidence.md#acceptance-queries)).
 - [ ] Another team member reproduces the UI-to-retrieval flow from a clean checkout.

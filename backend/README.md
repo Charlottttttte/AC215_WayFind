@@ -29,7 +29,7 @@ data/<courses>.csv ──load──> 1 record per course ──chunk──> sent
 - **Only descriptions are embedded.** The first version also embedded catalog notes and a requirement-area/instructor chunk. On real queries those short chunks were dominated by the course header, behaved like title matches, and outranked the description, so the returned "context" was boilerplate such as room numbers. The requirement area now lives in the header of every chunk, so queries like "statistics elective" still match. Notes stay on the record for MS3 prerequisite parsing.
 - **Why chunk 100-word descriptions?** The median description is 103 words and the longest 223, so most courses are one chunk (36 courses → 46 chunks). Windowing matters for the long ones and for MS3 sources such as faculty pages and publications. The header keeps every chunk attributable to its course.
 - **Local ONNX MiniLM.** It is free, deterministic, runs offline, and is baked into the image at build time, so containers never download a model at query time. A Vertex AI embedding model can replace it in MS3 by adding an embedder. The manifest records the model, and an index built with one model refuses queries from another.
-- **Minimum score 0.25.** With MiniLM on this dataset, nonsense input scored at most 0.15–0.20, while relevant top matches scored 0.29–0.73. The threshold is set from about ten smoke queries, not a labeled set; revisit it when acceptance labels exist. It does **not** produce empty results for queries in the frontend's labeled profile format, because the label text alone scores up to 0.37 (see [retrieval evidence](../docs/ms2/retrieval-evidence.md#observed-failures), failure 6).
+- **Minimum score 0.25.** With MiniLM on this dataset, nonsense input scored at most 0.15–0.20, while relevant top matches scored 0.29–0.73. The threshold is set from about ten smoke queries. Ming's five acceptance queries keep every expected course above it, but they do not test the cutoff: every query still returns five results scoring 0.30 or more (see [acceptance results](../docs/ms2/retrieval-evidence.md#acceptance-queries)). It does **not** produce empty results for queries in the frontend's labeled profile format, because the label text alone scores up to 0.37 (see [retrieval evidence](../docs/ms2/retrieval-evidence.md#observed-failures), failure 6).
 - **Course ID.** `course_id` is the catalog code (`APCOMP 209A`), which students recognize and the acceptance queries use. The numeric Harvard ID is returned as `harvard_course_id`.
 - **Privacy.** Queries contain student background, so logs record only query length, result IDs, and latency.
 
@@ -39,7 +39,7 @@ The input is John's processed course CSV. Required columns: `subject_catalog`, `
 
 `dataset_version` resolves in this order: `WAYFIND_DATASET_VERSION` → the CSV's `dataset_version` column, if it has a single value → `sha256-<first 12 hex chars of the file>`. The full SHA-256 is always recorded in `manifest.json` and reported by `/health`, so every response traces to one exact input file.
 
-The data file is not part of this component. As of this PR, John's 36-course CSV (`data/scraped_sheet1.csv`) is in PR #2 and not yet on `main`. Unit tests and CI use the synthetic fixture [tests/fixtures/courses.csv](tests/fixtures/courses.csv) (invented `TEST` courses).
+The data file is not part of this component. John's 36-course CSV is at `data/scraped_sheet1.csv` (merged in PR #13). Unit tests use the synthetic fixture [tests/fixtures/courses.csv](tests/fixtures/courses.csv) (invented `TEST` courses).
 
 ## Run
 
