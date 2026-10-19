@@ -1,5 +1,41 @@
 # WayFind — AC215
 
+## Repository structure
+
+The layout follows the course's [Milestone 2 project template](https://github.com/dlops-io/project-setup-template/tree/milestone2).
+Each component README distinguishes working code from later-milestone placeholders.
+
+```text
+WayFind-ac215/
+├── README.md
+├── .env.example
+├── .gitignore
+├── .dockerignore
+├── docker-compose.yml       # Local indexing → API → frontend
+├── data/                    # Committed course snapshot
+├── docs/ms2/                # Wireframe, application design, evidence
+└── src/
+    ├── api-service/         # FastAPI + shared retrieval/indexing package
+    ├── data-collector/      # Existing collection script; external snapshot required
+    ├── data-processor/      # Documents the shared indexer implementation
+    ├── frontend-app/        # Working UI, Python proxy, Dockerfile, local tests
+    ├── mcp-service/         # Optional; not implemented
+    ├── model-training/      # Later milestone
+    ├── model-deploy/        # Later milestone
+    ├── ml-workflow/         # Later milestone
+    └── deployment/          # Hosting deferred
+```
+
+The working services retain their `pyproject.toml`, `uv.lock`, Dockerfiles, and
+component instructions. The frontend also provides dependency-free `npm test`
+and `npm run check` commands. Root `.env` configuration is optional; copy
+`.env.example` to `.env` to override the local ports.
+
+The template's database and MCP examples are not additional requirements of this
+app: WayFind currently uses an embedded Chroma index shared by its indexer and API.
+See the [structure notes and validation](docs/ms2/repository-structure.md) for
+path changes, current boundaries, and remaining submission work.
+
 ## Background
 
 WayFind, introduced as **Waypoint** in our MS1 proposal, is a course-and-mentor roadmap project for Harvard SEAS Data Science master's students.
@@ -106,16 +142,20 @@ All deadlines below are in 2026, at **10:00 PM Eastern Time**. Dates and require
 **Submission:** `main` branch/repository link, video, blog link, and self/peer reviews through the course portal. No late submissions. [MS5 requirements](https://harvard-iacs.github.io/2026-AC215/milestone5/)
 
 <!-- BEGIN WAYFIND MS2 LOCAL SETUP -->
+## MS2 application mock-up
+
+The [application design and wireframe](docs/ms2/application-mockup.md) extend the MS1 onboarding and roadmap concept into a working profile → course discovery → session shortlist flow. See the [revision validation](docs/ms2/application-validation.md) for current checks and UI evidence.
+
 ## Run MS2 locally: complete application
 
-The repository-wide [Compose configuration](compose.yaml) starts three services using the
+The repository-wide [Compose configuration](docker-compose.yml) starts three services using the
 component Dockerfiles: **indexer** (one-time course vector-index build), **backend**
 (FastAPI retrieval service), and **frontend** (course explorer website and search proxy).
 
 **Requirements:** Git and Docker Desktop (macOS/Windows) or Docker Engine with Compose
 (Linux). Start the Docker engine before running the commands below.
 
-From the **repository root** (the directory containing `compose.yaml`):
+From the **repository root** (the directory containing `docker-compose.yml`):
 
 ```sh
 docker compose up -d --build
@@ -148,8 +188,8 @@ docker compose up -d             # restart in the background
 ```
 
 The ingestion source is the committed `data/scraped_sheet1.csv`. This Compose workflow
-indexes the snapshot; it **does not** scrape new data. See `backend/README.md` for the
-retriever, `frontend/README.md` for the UI, and
+indexes the snapshot; it **does not** scrape new data. See [API service](src/api-service/README.md) for the
+retriever, [frontend](src/frontend-app/README.md) for the UI, and
 [`docs/ms2/integration-report.md`](docs/ms2/integration-report.md) for verified
 local integration evidence and remaining peer-verification steps.
 <!-- END WAYFIND MS2 LOCAL SETUP -->

@@ -1,0 +1,11 @@
+.git
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.index
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+.DS_Store
+# Root Compose builds individual src/ components, each with its own ignore file.

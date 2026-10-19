@@ -22,6 +22,6 @@ This index retains the team’s recorded integration evidence. The earlier coord
 - [Retrieval evidence](retrieval-evidence.md): the backend retrieval example and its recorded outputs.
 - [Integration logs and sample response](integration-runs/run-20261014-161037/): artifacts from the recorded local run.
 - [Acceptance-query inputs](acceptance-queries.json): the team’s five cases; their presence does not establish that they passed.
-- [Earlier frontend observations](../../frontend/VERIFICATION.md): synthetic interface and component-container checks.
+- [Earlier frontend observations](../../src/frontend-app/VERIFICATION.md): synthetic interface and component-container checks.
 
 Retain the exact command, commit, dataset version, logs, and sample input/output for each new run. The frontend health endpoint alone does not establish retrieval availability.

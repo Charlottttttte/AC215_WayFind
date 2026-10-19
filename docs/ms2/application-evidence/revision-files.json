@@ -1,0 +1,14 @@
+{
+  "validation_date": "2026-10-18",
+  "state": "uncommitted working-tree revision",
+  "sha256": {
+    "frontend/server.py": "475f9d9aab4f1ba9e70b0fb7a9a52213ed26a693aaf5aee0e33d4ab76a526420",
+    "frontend/static/index.html": "238ddc76a47fcd6b0d2b7b32891df9a78f7f7eff12f02f2b30941db954b90faa",
+    "frontend/static/app.js": "bbbaf2ad23ac1266b16cc9b9af495330093bca6823a80daa5c8aed1739d88161",
+    "frontend/static/api.mjs": "65982a7901e62883afb3301cec731ebc26d590c7003b297f41a46129941d0da0",
+    "frontend/static/mock.mjs": "a1f96008a2c21f7fa93c58feceeeb322716da676b700560bc44584af13a2b6a7",
+    "frontend/static/shortlist.mjs": "3f11b67c84c7a106a8e7a9354eb8ec58aa1b7efcb74ce35fa8d4b0a403a89646",
+    "frontend/static/style.css": "b5d4a2a6e1c3fb3d16ae1c480f3059593f071c2a24669e4f10360350a604c50e",
+    "docs/ms2/application-wireframe.svg": "1c5d071018ada4832868a17905ddc89fa580ebfebb725b2a1fa9e791d2ded516"
+  }
+}

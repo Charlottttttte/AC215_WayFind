@@ -38,7 +38,7 @@ Checked on 2026-10-14 from a clean worktree of the pushed branch (`66e6964`, whi
 
 ## Example queries
 
-`score` is the cosine similarity of the course's best chunk. These are smoke queries chosen by the backend owner to exercise the pipeline. **They are not Ming's acceptance queries**, which are still pending (see below).
+`score` is the cosine similarity of the course's best chunk. These are smoke queries chosen by the backend owner to exercise the pipeline. **They are not Ming's acceptance queries**. The five acceptance inputs were subsequently added; see the status below.
 
 | Query | Top results (score) | Assessment |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Checked on 2026-10-14 from a clean worktree of the pushed branch (`66e6964`, whi
 2. **Completed courses are returned.** APCOMP 209A appears for a student who has completed it. The API contract deliberately leaves completed courses as query text, not a filter. Filtering belongs to the MS3 planner and validator.
 3. **Cross-listed duplicates.** APCOMP 209B and COMPSCI 1090B (Data Science 2) are one course under two codes and both appear. This needs a cross-listing key from ingestion (John), or merging on the "also offered as" notes.
 4. **No finance coverage.** The 36-course dataset has no finance or economics courses, so the quant-finance track query returns loosely related time-series and RL courses. This is a data scope gap, not a retrieval bug, and the quant-finance acceptance query is expected to fail until the dataset expands.
-5. **Abandoned chunking design (fixed).** The first index also embedded catalog notes and a requirements/instructor chunk per course (108 chunks). Those short chunks behaved like title matches, so `Bayesian statistics` returned "Counts toward… Instructors: …" as context instead of the description. The design was changed to embed descriptions only (46 chunks); see [backend/README.md](../../backend/README.md#design-decisions).
+5. **Abandoned chunking design (fixed).** The first index also embedded catalog notes and a requirements/instructor chunk per course (108 chunks). Those short chunks behaved like title matches, so `Bayesian statistics` returned "Counts toward… Instructors: …" as context instead of the description. The design was changed to embed descriptions only (46 chunks); see [API service design decisions](../../src/api-service/README.md#design-decisions).
 
 6. **The empty state is unreachable from the real frontend.** The frontend wraps every search in labels, and the label text alone matches ML courses. Measured through the frontend proxy:
 
@@ -70,12 +70,13 @@ Checked on 2026-10-14 from a clean worktree of the pushed branch (`66e6964`, whi
 
    Nonsense scores (up to 0.37) overlap with real but weak matches (0.30–0.35), so no single threshold separates them, and the threshold was left at 0.25. Fixing this means changing how the profile is turned into a query: for example, the backend embeds the `Interests` line separately and applies the threshold to it, or the MS3 LLM rewrites the profile. Either changes the agreed contract, so it needs a team decision.
 
-## Acceptance queries: pending
+## Acceptance queries: inputs available; results tracked separately
 
-Ming's five acceptance queries, with expected courses, are not yet available. When they are, save them in the format documented in [evaluate.py](../../backend/wayfind_retrieval/evaluate.py) and run:
+The five inputs and expected course IDs are available in [acceptance-queries.json](acceptance-queries.json). Acceptance results on the teammate's `shravya/ms2-acceptance` branch are not included in this restructuring. To evaluate the inputs locally using [evaluate.py](../../src/api-service/wayfind_retrieval/evaluate.py), first build the index following the API service README, then run from the repository root:
 
 ```sh
-cd backend && uv run python -m wayfind_retrieval.evaluate <queries.json> --k 5 --out ../docs/ms2/retrieval-logs/acceptance-report.json
+cd src/api-service
+uv run python -m wayfind_retrieval.evaluate ../../docs/ms2/acceptance-queries.json --k 5 --out ../../docs/ms2/retrieval-logs/acceptance-report.json
 ```
 
 The report gives hit@5, MRR, and NDCG@5 per query and on average, plus any expected course IDs missing from the dataset. This becomes the embedding-similarity baseline that the MS3 trained ranker must beat.
