@@ -1,0 +1,77 @@
+frontend-1   | WayFind frontend: http://0.0.0.0:8080
+frontend-1   | 172.18.0.1 - - [20/Oct/2026 02:55:48] "GET /health HTTP/1.1" 200 -
+backend-1    | INFO:     Started server process [1]
+collector-1  | {
+indexer-1    | 2026-10-20 02:55:15,773 INFO wayfind.index: Embedding 46 chunks from 36 courses with all-MiniLM-L6-v2 (onnx)
+collector-1  |   "mode": "offline_processed_snapshot",
+indexer-1    | 2026-10-20 02:55:17,798 INFO wayfind.index: Index written to /index (dataset sha256-09fc6649582f)
+frontend-1   | 172.18.0.1 - - [20/Oct/2026 02:55:48] "POST /search HTTP/1.1" 200 -
+backend-1    | INFO:     Waiting for application startup.
+frontend-1   | 172.18.0.1 - - [20/Oct/2026 02:55:48] "POST /search HTTP/1.1" 200 -
+backend-1    | 2026-10-20 02:55:23,237 INFO wayfind.index: Index in /index is current; reusing it
+frontend-1   | 172.18.0.1 - - [20/Oct/2026 02:55:49] "POST /search HTTP/1.1" 200 -
+collector-1  |   "source_file": "scraped_sheet1.csv",
+indexer-1    | {
+collector-1  |   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+indexer-1    |   "dataset_version": "sha256-09fc6649582f",
+backend-1    | 2026-10-20 02:55:23,392 INFO wayfind.api: Serving dataset sha256-09fc6649582f
+collector-1  |   "dataset_version": "sha256-09fc6649582f",
+indexer-1    |   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+backend-1    | INFO:     Application startup complete.
+indexer-1    |   "dataset_path": "/data/scraped_sheet1.csv",
+indexer-1    |   "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+backend-1    | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+indexer-1    |   "embedding_dimensions": 384,
+collector-1  |   "rows": 37,
+collector-1  |   "unique_courses": 36,
+collector-1  |   "source_dates": [
+collector-1  |     "2026-10-08"
+collector-1  |   ],
+collector-1  |   "output_file": "scraped_sheet1.csv",
+collector-1  |   "note": "Validated byte-preserving replay of a processed snapshot; no live collection performed."
+backend-1    | INFO:     127.0.0.1:37614 - "GET /health HTTP/1.1" 200 OK
+collector-1  | }
+indexer-1    |   "distance": "cosine",
+indexer-1    |   "max_chunk_words": 120,
+indexer-1    |   "courses": 36,
+indexer-1    |   "chunks": 46,
+backend-1    | INFO:     172.18.0.1:49546 - "GET /health HTTP/1.1" 200 OK
+backend-1    | 2026-10-20 02:55:48,777 INFO wayfind.api: search query_chars=97 top_k=5 results=['STAT 120', 'STAT 220', 'STAT 111', 'APCOMP 209B', 'COMPSCI 1810'] latency_ms=639
+backend-1    | INFO:     172.18.0.3:56138 - "POST /search HTTP/1.1" 200 OK
+indexer-1    |   "courses_without_description": 0,
+backend-1    | 2026-10-20 02:55:48,954 INFO wayfind.api: search query_chars=116 top_k=5 results=['COMPSCI 1870', 'APCOMP 215', 'COMPSCI 2821R', 'COMPSCI 2822R', 'COMPSCI 2823R'] latency_ms=79
+indexer-1    |   "built_at": "2026-10-20T02:55:17+00:00"
+indexer-1    | }
+backend-1    | INFO:     172.18.0.3:56146 - "POST /search HTTP/1.1" 200 OK
+frontend-1   | 172.18.0.1 - - [20/Oct/2026 02:55:49] "POST /search HTTP/1.1" 200 -
+frontend-1   | 172.18.0.1 - - [20/Oct/2026 02:55:49] "POST /search HTTP/1.1" 200 -
+frontend-1   | 127.0.0.1 - - [20/Oct/2026 02:55:55] "GET /health HTTP/1.1" 200 -
+indexer-1    | 2026-10-20 02:57:27,278 INFO wayfind.index: Index in /index is current; reusing it
+indexer-1    | {
+indexer-1    |   "dataset_version": "sha256-09fc6649582f",
+backend-1    | 2026-10-20 02:55:49,085 INFO wayfind.api: search query_chars=115 top_k=5 results=['APCOMP 297R', 'APCOMP 209A', 'APCOMP 221', 'APCOMP 215', 'COMPSCI 1650'] latency_ms=94
+frontend-1   | 127.0.0.1 - - [20/Oct/2026 02:56:26] "GET /health HTTP/1.1" 200 -
+frontend-1   | 127.0.0.1 - - [20/Oct/2026 02:56:56] "GET /health HTTP/1.1" 200 -
+frontend-1   | 127.0.0.1 - - [20/Oct/2026 02:57:26] "GET /health HTTP/1.1" 200 -
+frontend-1   | 127.0.0.1 - - [20/Oct/2026 02:57:57] "GET /health HTTP/1.1" 200 -
+backend-1    | INFO:     172.18.0.3:56150 - "POST /search HTTP/1.1" 200 OK
+backend-1    | 2026-10-20 02:55:49,260 INFO wayfind.api: search query_chars=115 top_k=5 results=['COMPSCI 1450', 'APCOMP 297R', 'COMPSCI 2050', 'COMPSCI 1870', 'APCOMP 215'] latency_ms=134
+backend-1    | INFO:     172.18.0.3:56158 - "POST /search HTTP/1.1" 200 OK
+indexer-1    |   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+indexer-1    |   "dataset_path": "/data/scraped_sheet1.csv",
+indexer-1    |   "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+indexer-1    |   "embedding_dimensions": 384,
+indexer-1    |   "distance": "cosine",
+indexer-1    |   "max_chunk_words": 120,
+indexer-1    |   "courses": 36,
+indexer-1    |   "chunks": 46,
+indexer-1    |   "courses_without_description": 0,
+indexer-1    |   "built_at": "2026-10-20T02:55:17+00:00"
+indexer-1    | }
+backend-1    | 2026-10-20 02:55:49,357 INFO wayfind.api: search query_chars=114 top_k=5 results=['COMPSCI 2050', 'COMPSCI 1450', 'APCOMP 297R', 'COMPSCI 1520', 'COMPSCI 1870'] latency_ms=70
+backend-1    | INFO:     172.18.0.3:56162 - "POST /search HTTP/1.1" 200 OK
+backend-1    | INFO:     127.0.0.1:55364 - "GET /health HTTP/1.1" 200 OK
+backend-1    | INFO:     127.0.0.1:34966 - "GET /health HTTP/1.1" 200 OK
+backend-1    | INFO:     127.0.0.1:41806 - "GET /health HTTP/1.1" 200 OK
+backend-1    | INFO:     127.0.0.1:46524 - "GET /health HTTP/1.1" 200 OK
+backend-1    | INFO:     127.0.0.1:48996 - "GET /health HTTP/1.1" 200 OK

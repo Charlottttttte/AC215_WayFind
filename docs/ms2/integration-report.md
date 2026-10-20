@@ -52,13 +52,13 @@ evidence that the recommendations satisfy academic degree requirements.
 
 ## Screenshots and remaining verification
 
-- [ ] Save `docs/ms2/screenshots/integration-live-search.png` showing the **live**, non-synthetic website results and dataset metadata.
-- [ ] Save `docs/ms2/screenshots/integration-containers.png` showing the Docker containers running.
+- [x] Saved `docs/ms2/screenshots/integration-live-search.png` showing the **live**, non-synthetic website results and dataset metadata.
+- [x] Saved `docs/ms2/screenshots/integration-containers.png` showing the Docker containers running.
 - [ ] Have a second team member clone the merged revision and execute the root Compose command independently; record their result.
-- [ ] Replace the base SHA above with the final verified commit SHA after the code is committed and reviewed.
-- [ ] Run Ming's five agreed acceptance queries separately; do not substitute this smoke test for them.
+- [ ] Record a new final-revision run separately; preserve the historical base SHA above.
+- [x] Five retrieval acceptance queries were run separately and merged in [PR #18](https://github.com/Charlottttttte/WayFind-ac215/pull/18): [report](retrieval-logs/acceptance-report.json), Hit@5/MRR/NDCG@5 = 1.00. This does not certify five UI flows or degree-plan validity.
 - [ ] Review the logs before committing, to ensure no passwords, tokens, private student profiles, or other secrets are included.
 
-**Scope:** The Compose workflow indexes the committed course CSV and runs retrieval.
+**Historical scope (October 14):** The Compose workflow indexes the committed course CSV and runs retrieval.
 It does not rerun John's original scraper, perform degree-rule planning, or deploy
 an internet-accessible backend.

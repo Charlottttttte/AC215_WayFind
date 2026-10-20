@@ -1,0 +1,26 @@
+{
+  "dataset_name": "harvard_seas_gsas_ms_data_science_courses",
+  "dataset_version": "audit",
+  "retrieved_at": "2026-10-19",
+  "scope": "Harvard SEAS/GSAS SM in Data Science relevant courses.",
+  "source_strategy": "Fetch and cache public Harvard SEAS pages where they are directly accessible. Normalize, dedupe, and version the final dataset.",
+  "source_pages": [
+    {
+      "url": "https://seas.harvard.edu/masters-data-science/degree-requirements",
+      "cache_path": "data\\generated\\live-check\\audit_raw_source_cache_2026-10-19\\dab64ae449474f0a.html",
+      "status": 200,
+      "error": null
+    },
+    {
+      "url": "https://seas.harvard.edu/masters-data-science/courses",
+      "cache_path": "data\\generated\\live-check\\audit_raw_source_cache_2026-10-19\\a762fd89155c0a14.html",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "snapshot_json": "data/scraped_sheet1.csv",
+  "snapshot_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+  "live_seas_rows": 9,
+  "snapshot_rows": 37,
+  "processed_rows": 41
+}

@@ -1,0 +1,101 @@
+{
+  "dataset_version": "sha256-09fc6649582f",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "results": [
+    {
+      "course_id": "COMPSCI 2050",
+      "title": "High Performance Computing for Science and Engineering",
+      "term": "2027 Spring",
+      "description": "As manufacturing processes approach the physical limits of transistor density, efficient code must exploit parallelism to scale with available computing resources. Scientific software developers must therefore adopt a “think parallel” mindset to solve complex problems across academia, industry, and society. This course introduces parallel programming and its relationship to computer architectures, with an emphasis on high performance computing. Students will develop experience with programming models such as OpenMP, MPI, and CUDA, applying these techniques in homework and a term project. Notes: This course was previously numbered CS 205. Course site: https://locator.tlt.harvard.edu/course/colgsas-128104/2025/spring/12100",
+      "context": "As manufacturing processes approach the physical limits of transistor density, efficient code must exploit parallelism to scale with available computing resources. Scientific software developers must therefore adopt a “think parallel” mindset to solve complex problems across academia, industry, and society. This course introduces parallel programming and its relationship to computer architectures, with an emphasis on high performance computing. Students will develop experience with programming models such as OpenMP, MPI, and CUDA, applying these techniques in homework and a term project.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/2050/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-128104/2025/spring/12100"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.681,
+      "chunk_id": "COMPSCI 2050#0",
+      "requirement_area": "Computing",
+      "harvard_course_id": "128104"
+    },
+    {
+      "course_id": "COMPSCI 1450",
+      "title": "Networking at Scale",
+      "term": "2027 Spring",
+      "description": "This course studies computer network topics including Layer 2/Layer 3 topology, routing, transport protocols, traffic engineering, network functions, programmable switches, and software-defined networking. Modern networks have grown to large scale (connecting millions of servers) and high speed (terabits per second) to meet the needs of cloud applications in business and society. Thus, in addition to learning the conventional concepts in networking, we will also discuss how to adapt these concepts to large-scale networks. These discussions will hopefully help deepen our understanding of networking technologies. This course includes lectures and system programming projects. More information can be found at https://github.com/minlanyu/cs145-site. Notes: This course was previously numbered CS 145. Course site: https://locator.tlt.harvard.edu/course/colgsas-208314/2024/spring/13175",
+      "context": "This course studies computer network topics including Layer 2/Layer 3 topology, routing, transport protocols, traffic engineering, network functions, programmable switches, and software-defined networking. Modern networks have grown to large scale (connecting millions of servers) and high speed (terabits per second) to meet the needs of cloud applications in business and society. Thus, in addition to learning the conventional concepts in networking, we will also discuss how to adapt these concepts to large-scale networks. These discussions will hopefully help deepen our understanding of networking technologies. This course includes lectures and system programming projects. More information can be found at https://github.com/minlanyu/cs145-site.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/1450/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-208314/2024/spring/13175"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.4061,
+      "chunk_id": "COMPSCI 1450#0",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "208314"
+    },
+    {
+      "course_id": "APCOMP 297R",
+      "title": "Computational Science and Engineering Capstone Project",
+      "term": "2026 Fall; 2027 Spring",
+      "description": "The capstone course is intended to provide students with an opportunity to work in groups of 3-4 on a real-world project. Students will develop novel ideas while applying and enhancing skills they have acquired from their core courses and electives. By requiring students to complete a substantial and challenging collaborative project, the capstone course will prepare students for the professional world and ensure that they are trained to conduct research. There will be no additional homework. There will be several mini-lectures, focusing on supplemental skills such as technical writing, public speaking, reading research papers, using version control software, identifying biases, etc. Since the projects concern real-world projects, datasets will likely be messy, and there is a focus on effectively communicating your progress to both the staff and partner organization. Course site: https://locator.tlt.harvard.edu/course/colgsas-156202/2026/fall/16961",
+      "context": "There will be several mini-lectures, focusing on supplemental skills such as technical writing, public speaking, reading research papers, using version control software, identifying biases, etc. Since the projects concern real-world projects, datasets will likely be messy, and there is a focus on effectively communicating your progress to both the staff and partner organization.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/APCOMP/297R/",
+        "https://seas.harvard.edu/masters-data-science/courses",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-156202/2026/fall/16961"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3895,
+      "chunk_id": "APCOMP 297R#1",
+      "requirement_area": "Research Experience",
+      "harvard_course_id": "156202"
+    },
+    {
+      "course_id": "COMPSCI 1520",
+      "title": "Programming Languages",
+      "term": "2027 Spring",
+      "description": "Comprehensive introduction to the principal features and overall design of both traditional and modern programming languages, including syntax, formal semantics, abstraction mechanisms, modularity, type systems, naming, polymorphism, closures, continuations, and concurrency. Provides the intellectual tools needed to design, evaluate, choose, and use programming languages. Notes: This course was previously numbered CS 152. Course site: https://locator.tlt.harvard.edu/course/colgsas-119629/2025/spring/12094",
+      "context": "Comprehensive introduction to the principal features and overall design of both traditional and modern programming languages, including syntax, formal semantics, abstraction mechanisms, modularity, type systems, naming, polymorphism, closures, continuations, and concurrency. Provides the intellectual tools needed to design, evaluate, choose, and use programming languages.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/1520/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-119629/2025/spring/12094"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3677,
+      "chunk_id": "COMPSCI 1520#0",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "119629"
+    },
+    {
+      "course_id": "COMPSCI 1870",
+      "title": "Introduction to Computational Linguistics and Natural-language Processing",
+      "term": "2025 Fall",
+      "description": "Natural-language-processing applications are ubiquitous – from digital assistants like Siri or Alexa, to machine translation systems like Google Translate, to fluent conversational systems like ChatGPT, Claude, and Gemini. How do such systems work? This course provides an introduction to the field of computational linguistics, the study of human language using the tools and techniques of computer science, with applications to a variety of natural-language-processing problems such as these. You will work with ideas from linguistics, statistical modeling, machine learning, and neural networks, especially the technologies behind current large language models (LLMs). The course is lab- and project-based, with students working primarily in small teams, and culminates in the building and testing of a full transformer-based question-answering system. Notes: This course was previously numbered CS 187. Course site: https://locator.tlt.harvard.edu/course/colgsas-117372/2025/fall/13744",
+      "context": "Natural-language-processing applications are ubiquitous – from digital assistants like Siri or Alexa, to machine translation systems like Google Translate, to fluent conversational systems like ChatGPT, Claude, and Gemini. How do such systems work? This course provides an introduction to the field of computational linguistics, the study of human language using the tools and techniques of computer science, with applications to a variety of natural-language-processing problems such as these. You will work with ideas from linguistics, statistical modeling, machine learning, and neural networks, especially the technologies behind current large language models (LLMs). The course is lab- and project-based, with students working primarily in small teams, and culminates in the building and testing of a full transformer-based question-answering system.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/1870/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-117372/2025/fall/13744"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3625,
+      "chunk_id": "COMPSCI 1870#0",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "117372"
+    }
+  ]
+}

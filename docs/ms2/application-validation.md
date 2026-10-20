@@ -38,5 +38,5 @@ The first indexer attempt encountered a local file-read `OSError: [Errno 5] Inpu
 - Empty/error browser checks used deliberately synthetic fixtures; they are not tests of backend relevance thresholds or a live backend outage.
 - The shortlist is temporary browser state. It does not persist across refresh, plan semesters, validate prerequisites, or enforce degree requirements.
 - Source links and catalog categories are displayed as returned; this check does not certify the catalog's accuracy or future offerings.
-- Ming's agreed acceptance queries and independent peer reproduction remain separate tasks.
+- Retrieval acceptance is now recorded in [PR #18 results](retrieval-logs/acceptance-report.json), with all three mean metrics at 1.00. This is distinct from the browser checks above. Independent reproduction of the final changed pipeline still needs a recorded run.
 - No public hosting, CI workflow, or deployment was added.

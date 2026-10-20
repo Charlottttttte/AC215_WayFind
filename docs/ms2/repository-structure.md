@@ -9,7 +9,7 @@ Aligned locally on October 18–19, 2026 with the
 | --- | --- | --- |
 | `frontend/` | `src/frontend-app/` | Working UI and same-origin Python search proxy; Akshaya's component |
 | `backend/` | `src/api-service/` | Working FastAPI retrieval and shared indexing code |
-| `harvard_msds_courses/scripts/` | `src/data-collector/scripts/` | Existing collection code; requires a historical snapshot not included here |
+| `harvard_msds_courses/scripts/` | `src/data-collector/scripts/` | Containerized snapshot validation plus optional live collector using the committed CSV |
 | `ingestion/README.md` | `src/data-collector/README.md` | Consolidated collection documentation |
 | `compose.yaml` | `docker-compose.yml` | Root local pipeline; service names and index volume retained |
 
@@ -89,9 +89,11 @@ publishing, obtain its full commit hash with `git rev-parse HEAD` and submit tha
 hash on Canvas by **10:00 PM Eastern, October 20, 2026**, as specified in the
 [MS2 instructions](https://harvard-iacs.github.io/2026-AC215/milestone2/).
 
-The team still needs independent clean-checkout verification and review of any
-outstanding component evidence. Fresh data collection requires the missing
-historical snapshot documented in `src/data-collector/README.md`. The teammate's
-separate `shravya/ms2-acceptance` branch was not merged as part of this frontend
-and repository-layout change; coordinate its acceptance-results integration
-before choosing the final submission hash.
+PR #18 merged the five acceptance results into `milestone2` at
+`4ff0c0ddba90e26a82d888ee6cda2af1453b77a0`; [report](retrieval-logs/acceptance-report.json).
+The collector now validates/stages the committed CSV before indexing; optional
+live collection accepts that CSV instead of the absent historical JSON.
+See [collector documentation](../../src/data-collector/README.md).
+The historical checks above predate this collector addition. Record a fresh
+full-pipeline run and final commit before submission; never replace historical
+run identities with a newer hash that was not actually tested.

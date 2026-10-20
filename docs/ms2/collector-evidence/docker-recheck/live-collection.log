@@ -1,0 +1,11 @@
+ Container wayfind-ac215-collector-run-a3e7960efd88 Creating
+ Container wayfind-ac215-collector-run-a3e7960efd88 Created
+Traceback (most recent call last):
+  File "/app/scripts/ingest_harvard_msds_courses.py", line 347, in <module>
+    main()
+  File "/app/scripts/ingest_harvard_msds_courses.py", line 291, in main
+    default=Path(__file__).resolve().parents[3] / "data/scraped_sheet1.csv",
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 282, in __getitem__
+    raise IndexError(idx)
+IndexError: 3

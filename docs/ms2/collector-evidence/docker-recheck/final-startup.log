@@ -1,0 +1,167 @@
+ Image wayfind-backend:local Building
+ Image wayfind-ac215-frontend Building
+ Image wayfind-ac215-collector Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.63kB 0.1s done
+#1 DONE 0.1s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 610B 0.0s done
+#2 DONE 0.0s
+
+#3 [indexer internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.00kB 0.0s done
+#3 DONE 0.1s
+
+#4 [collector internal] load build definition from Dockerfile
+#4 transferring dockerfile: 461B 0.0s done
+#4 DONE 0.1s
+
+#5 [collector internal] load metadata for docker.io/library/python:3.12.12-slim
+#5 ...
+
+#6 [collector internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#6 DONE 0.4s
+
+#5 [indexer internal] load metadata for docker.io/library/python:3.12.12-slim
+#5 DONE 0.7s
+
+#7 [indexer internal] load .dockerignore
+#7 transferring context: 130B done
+#7 DONE 0.0s
+
+#8 [collector internal] load .dockerignore
+#8 transferring context: 64B done
+#8 DONE 0.0s
+
+#9 [indexer internal] load build context
+#9 DONE 0.0s
+
+#10 [frontend internal] load .dockerignore
+#10 transferring context: 117B done
+#10 DONE 0.1s
+
+#11 [collector internal] load build context
+#11 transferring context: 390B done
+#11 DONE 0.0s
+
+#12 [frontend internal] load build context
+#12 transferring context: 333B done
+#12 DONE 0.0s
+
+#13 [frontend stage-1 1/8] FROM docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+#13 resolve docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+#13 resolve docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c 0.1s done
+#13 DONE 0.1s
+
+#14 [frontend uv 1/1] FROM ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7
+#14 resolve ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7 0.1s done
+#14 DONE 0.1s
+
+#15 [collector stage-1 5/6] RUN uv sync --frozen --no-dev && mkdir /data && chown 10001:10001 /data
+#15 CACHED
+
+#16 [collector stage-1 4/6] COPY pyproject.toml uv.lock ./
+#16 CACHED
+
+#17 [collector stage-1 6/6] COPY scripts ./scripts
+#17 CACHED
+
+#18 [frontend stage-1 6/7] COPY --chown=10001:10001 server.py ./
+#18 CACHED
+
+#19 [frontend stage-1 3/6] WORKDIR /app
+#19 CACHED
+
+#20 [frontend stage-1 4/7] COPY pyproject.toml uv.lock ./
+#20 CACHED
+
+#21 [frontend stage-1 5/7] RUN uv sync --frozen --no-dev
+#21 CACHED
+
+#22 [frontend stage-1 7/7] COPY --chown=10001:10001 static ./static
+#22 CACHED
+
+#9 [indexer internal] load build context
+#9 transferring context: 527B done
+#9 DONE 0.0s
+
+#23 [indexer stage-1 7/8] COPY wayfind_retrieval ./wayfind_retrieval
+#23 CACHED
+
+#24 [indexer stage-1 5/8] COPY pyproject.toml uv.lock ./
+#24 CACHED
+
+#25 [indexer stage-1 6/8] RUN uv sync --frozen --no-dev
+#25 CACHED
+
+#26 [indexer stage-1 4/8] WORKDIR /app
+#26 CACHED
+
+#27 [indexer stage-1 2/8] COPY --from=uv /uv /uvx /bin/
+#27 CACHED
+
+#28 [indexer stage-1 3/8] RUN useradd --uid 10001 --create-home app && mkdir /index && chown 10001:10001 /index
+#28 CACHED
+
+#29 [indexer stage-1 8/8] RUN /app/.venv/bin/python -c "from wayfind_retrieval.embeddings import MiniLMEmbedder; MiniLMEmbedder().embed(['warm up'])"
+#29 CACHED
+
+#30 [indexer] exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:5e678346e02cb4c1196a738cca5e33453b4a49a56f64bdff2a96a5999481a5af 0.0s done
+#30 exporting config sha256:8f289f324b0b3161eef32ffd7d1ccb51fd30ea4eccf8baa51c61b55629a64d86
+#30 exporting config sha256:8f289f324b0b3161eef32ffd7d1ccb51fd30ea4eccf8baa51c61b55629a64d86 0.0s done
+#30 exporting attestation manifest sha256:590a798f7b9be230fa02459f0b70d0743fa1220de7ce47adae5c2c6a5e0c1402
+#30 exporting attestation manifest sha256:590a798f7b9be230fa02459f0b70d0743fa1220de7ce47adae5c2c6a5e0c1402 0.1s done
+#30 exporting manifest list sha256:772211610cb29dbc109adc9d077ea13c1bbcc7dcc5acfd62e6e7464fda0f7e6c
+#30 exporting manifest list sha256:772211610cb29dbc109adc9d077ea13c1bbcc7dcc5acfd62e6e7464fda0f7e6c 0.0s done
+#30 naming to docker.io/library/wayfind-backend:local 0.0s done
+#30 unpacking to docker.io/library/wayfind-backend:local 0.0s done
+#30 DONE 0.4s
+
+#31 [frontend] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:29283e149b4a61e689ac6357bfdee4e6c19aa0314e1a91459fee55541a01ae34 done
+#31 exporting config sha256:b989bb329443c2505ddf1b1d7fa8556df4823b62678df6bbe65ed8fef31d07d1 done
+#31 exporting attestation manifest sha256:3dda0e29f2d74b742fb40f3b68a1a9d57f41ddf04e4749a023f021e1f89343a0 0.1s done
+#31 exporting manifest list sha256:96b0400622c58c856a3e01a941b024c62619503eb86ff7efc4ba4b9a4a907d6e 0.1s done
+#31 naming to docker.io/library/wayfind-ac215-frontend:latest 0.0s done
+#31 unpacking to docker.io/library/wayfind-ac215-frontend:latest 0.0s done
+#31 DONE 0.4s
+
+#32 [collector] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:af6078296a062246640770a00acfe4c2d5f86a493e0e9d74f6d1d5d94917076e done
+#32 exporting config sha256:e95739011e40776706d22debe9a2c38d4bbf3a00c403fd114f60aebb9b8ac610 0.0s done
+#32 exporting attestation manifest sha256:8fb93fe55c7dc6d581e3e302810525721df7c40466de960c53de843bec127657 0.1s done
+#32 exporting manifest list sha256:67c337d42d59575cd27aafdca07c033234edaec0e15c9e31fbeb123efbccd6a3 0.1s done
+#32 naming to docker.io/library/wayfind-ac215-collector:latest 0.0s done
+#32 unpacking to docker.io/library/wayfind-ac215-collector:latest 0.0s done
+#32 DONE 0.4s
+
+#33 [frontend] resolving provenance for metadata file
+#33 DONE 0.1s
+
+#34 [collector] resolving provenance for metadata file
+#34 DONE 0.1s
+
+#35 [indexer] resolving provenance for metadata file
+#35 DONE 0.0s
+ Image wayfind-ac215-collector Built
+ Image wayfind-backend:local Built
+ Image wayfind-ac215-frontend Built
+ Container wayfind-ac215-backend-1 Running
+ Container wayfind-ac215-frontend-1 Running
+ Container wayfind-ac215-collector-1 Recreate
+ Container wayfind-ac215-collector-1 Recreated
+ Container wayfind-ac215-collector-1 Starting
+ Container wayfind-ac215-collector-1 Started
+ Container wayfind-ac215-collector-1 Waiting
+ Container wayfind-ac215-collector-1 Exited
+ Container wayfind-ac215-indexer-1 Starting
+ Container wayfind-ac215-indexer-1 Started
+ Container wayfind-ac215-indexer-1 Waiting
+ Container wayfind-ac215-indexer-1 Exited
+ Container wayfind-ac215-backend-1 Waiting
+ Container wayfind-ac215-backend-1 Healthy

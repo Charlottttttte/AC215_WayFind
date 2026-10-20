@@ -1,0 +1,13 @@
+{
+  "mode": "offline_processed_snapshot",
+  "source_file": "scraped_sheet1.csv",
+  "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+  "dataset_version": "sha256-09fc6649582f",
+  "rows": 37,
+  "unique_courses": 36,
+  "source_dates": [
+    "2026-10-08"
+  ],
+  "output_file": "scraped_sheet1.csv",
+  "note": "Validated byte-preserving replay of a processed snapshot; no live collection performed."
+}

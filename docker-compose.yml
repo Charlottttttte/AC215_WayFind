@@ -1,8 +1,17 @@
 
 services:
+  collector:
+    build: ./src/data-collector
+    volumes:
+      - ./data:/input:ro
+      - course_data:/data
+
   indexer:
     build: ./src/api-service
     image: wayfind-backend:local
+    depends_on:
+      collector:
+        condition: service_completed_successfully
     command:
       - /app/.venv/bin/python
       - -m
@@ -11,7 +20,7 @@ services:
       WAYFIND_DATA_PATH: /data/scraped_sheet1.csv
       WAYFIND_INDEX_DIR: /index
     volumes:
-      - ./data:/data:ro
+      - course_data:/data:ro
       - course_index:/index
 
   backend:
@@ -24,7 +33,7 @@ services:
       WAYFIND_DATA_PATH: /data/scraped_sheet1.csv
       WAYFIND_INDEX_DIR: /index
     volumes:
-      - ./data:/data:ro
+      - course_data:/data:ro
       - course_index:/index
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
@@ -40,4 +49,5 @@ services:
       - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
 
 volumes:
+  course_data:
   course_index:

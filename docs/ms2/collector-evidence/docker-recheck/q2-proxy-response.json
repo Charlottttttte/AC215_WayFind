@@ -1,0 +1,101 @@
+{
+  "dataset_version": "sha256-09fc6649582f",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "results": [
+    {
+      "course_id": "COMPSCI 1870",
+      "title": "Introduction to Computational Linguistics and Natural-language Processing",
+      "term": "2025 Fall",
+      "description": "Natural-language-processing applications are ubiquitous – from digital assistants like Siri or Alexa, to machine translation systems like Google Translate, to fluent conversational systems like ChatGPT, Claude, and Gemini. How do such systems work? This course provides an introduction to the field of computational linguistics, the study of human language using the tools and techniques of computer science, with applications to a variety of natural-language-processing problems such as these. You will work with ideas from linguistics, statistical modeling, machine learning, and neural networks, especially the technologies behind current large language models (LLMs). The course is lab- and project-based, with students working primarily in small teams, and culminates in the building and testing of a full transformer-based question-answering system. Notes: This course was previously numbered CS 187. Course site: https://locator.tlt.harvard.edu/course/colgsas-117372/2025/fall/13744",
+      "context": "Natural-language-processing applications are ubiquitous – from digital assistants like Siri or Alexa, to machine translation systems like Google Translate, to fluent conversational systems like ChatGPT, Claude, and Gemini. How do such systems work? This course provides an introduction to the field of computational linguistics, the study of human language using the tools and techniques of computer science, with applications to a variety of natural-language-processing problems such as these. You will work with ideas from linguistics, statistical modeling, machine learning, and neural networks, especially the technologies behind current large language models (LLMs). The course is lab- and project-based, with students working primarily in small teams, and culminates in the building and testing of a full transformer-based question-answering system.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/1870/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-117372/2025/fall/13744"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.6262,
+      "chunk_id": "COMPSCI 1870#0",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "117372"
+    },
+    {
+      "course_id": "APCOMP 215",
+      "title": "Advanced Practical Data Science",
+      "term": "2026 Fall",
+      "description": "The primary objective of this course is to understand how modern AI systems are built, deployed, and maintained in real-world settings. Beyond developing accurate models, the focus is on turning them into scalable, reliable applications. The course centers on Machine Learning Operations (MLOps) and incorporates modern approaches based on Large Language Models (LLMs), and agent-based systems. Students will learn how to design end-to-end AI workflows, including data pipelines, training, evaluation, deployment, and monitoring. We also introduce key ideas such as prompt design, retrieval-augmented generation (RAG), and how LLMs can interact with tools and APIs in more complex workflows. The course combines conceptual understanding with hands-on implementation, enabling students to build complete AI systems. Course site: https://locator.tlt.harvard.edu/course/colgsas-215121/2026/fall/12915",
+      "context": "The primary objective of this course is to understand how modern AI systems are built, deployed, and maintained in real-world settings. Beyond developing accurate models, the focus is on turning them into scalable, reliable applications. The course centers on Machine Learning Operations (MLOps) and incorporates modern approaches based on Large Language Models (LLMs), and agent-based systems. Students will learn how to design end-to-end AI workflows, including data pipelines, training, evaluation, deployment, and monitoring. We also introduce key ideas such as prompt design, retrieval-augmented generation (RAG), and how LLMs can interact with tools and APIs in more complex workflows. The course combines conceptual understanding with hands-on implementation, enabling students to build complete AI systems.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/APCOMP/215/",
+        "https://seas.harvard.edu/masters-data-science/courses",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-215121/2026/fall/12915"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.4257,
+      "chunk_id": "APCOMP 215#0",
+      "requirement_area": "Computing",
+      "harvard_course_id": "215121"
+    },
+    {
+      "course_id": "COMPSCI 2821R",
+      "title": "Topics in Machine Learning: Compositional AI Systems",
+      "term": "2025 Fall",
+      "description": "This course is a seminar-style course where students will help present papers every other day. We'll survey different compositional AI systems, ranging from classical AI systems such as logic, constraint satisfaction, production systems, to modern compositional AI systems such as multi-agent language models, neural-symbolic systems, and compositional generative models. We'll discuss the unified design choices across each compositional system, as well as tradeoffs between different compositional systems. Finally, we'll talk about how such compositional systems can be applied in diverse applications such as robotics, natural language processing, reasoning, and general artificial intelligence. Notes: This course was previously numbered CS 282BR. Course site: https://locator.tlt.harvard.edu/course/colgsas-213653/2025/fall/24791",
+      "context": "This course is a seminar-style course where students will help present papers every other day. We'll survey different compositional AI systems, ranging from classical AI systems such as logic, constraint satisfaction, production systems, to modern compositional AI systems such as multi-agent language models, neural-symbolic systems, and compositional generative models. We'll discuss the unified design choices across each compositional system, as well as tradeoffs between different compositional systems. Finally, we'll talk about how such compositional systems can be applied in diverse applications such as robotics, natural language processing, reasoning, and general artificial intelligence.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/2821R/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-213653/2025/fall/24791"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.4077,
+      "chunk_id": "COMPSCI 2821R#0",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "213653"
+    },
+    {
+      "course_id": "COMPSCI 2822R",
+      "title": "Topics in Machine Learning: Effective AI Support in Human+AI Settings",
+      "term": "2026 Fall",
+      "description": "Agents are developing capabilities at increasing rates, but do those agent capabilities translate into human capabilities, with respect to creating agents that help us do the things we need to do and be who we want to be? In particular, by doing some short-term task e.g. writing a piece of code, current agents often fail us in longer term tasks e.g. making sure that we can also maintain that code and take responsibility for that code to our teams. As another example, a health assistance agent that is optimized to create engaging visualizations of your health data might be satisfying to look at, but what we really want to evaluate is whether it actually helps you improve your health. In this course, we'll survey the literature and create AI systems that are designed to effectively support human tasks via a combination of reinforcement learning, probabilistic methods, and human factors/design elements. After a few initial assignments, the course will be focused on reading papers, discussion, and a semester-long project. Notes: This course was previously numbered CS 282R. Course site: https://locator.tlt.harvard.edu/course/colgsas-156936/2026/fall/17018",
+      "context": "As another example, a health assistance agent that is optimized to create engaging visualizations of your health data might be satisfying to look at, but what we really want to evaluate is whether it actually helps you improve your health. In this course, we'll survey the literature and create AI systems that are designed to effectively support human tasks via a combination of reinforcement learning, probabilistic methods, and human factors/design elements. After a few initial assignments, the course will be focused on reading papers, discussion, and a semester-long project.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/2822R/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-156936/2026/fall/17018"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3228,
+      "chunk_id": "COMPSCI 2822R#1",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "156936"
+    },
+    {
+      "course_id": "COMPSCI 2823R",
+      "title": "Advanced Topics in Modern Machine Learning",
+      "term": "2025 Fall",
+      "description": "This course explores active research in machine learning and AI, and topics may include probabilistic machine learning, generative AI models and their evaluation, causality, and applications. Students will gain broad exposure to these areas through recent papers, reflecting instructor interests. The course involves student-led weekly discussions of chosen papers, emphasizing motivation, context, and innovation. An instructor will facilitate group discussions and guide presentations. Students will also complete an in-depth course project on a chosen subject. Notes: Interested students should complete the Google form on the course’s Canvas website. Course site: https://locator.tlt.harvard.edu/course/colgsas-227599/2025/fall/24801",
+      "context": "This course explores active research in machine learning and AI, and topics may include probabilistic machine learning, generative AI models and their evaluation, causality, and applications. Students will gain broad exposure to these areas through recent papers, reflecting instructor interests. The course involves student-led weekly discussions of chosen papers, emphasizing motivation, context, and innovation. An instructor will facilitate group discussions and guide presentations. Students will also complete an in-depth course project on a chosen subject.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/2823R/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-227599/2025/fall/24801"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3051,
+      "chunk_id": "COMPSCI 2823R#0",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "227599"
+    }
+  ]
+}

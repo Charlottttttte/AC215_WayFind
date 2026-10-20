@@ -113,7 +113,7 @@ def read_cached_text(source: SourcePage) -> str:
     path = Path(source.cache_path)
     if not path.exists():
         return ""
-    return path.read_text(errors="ignore")
+    return path.read_text(encoding="utf-8", errors="replace")
 
 
 # `split_articles` takes the downloaded HTML text and pulls out each course card from the SEAS courses page. Specifically, it finds every \<article ...> block whose HTML class contains course-teaser.
@@ -229,14 +229,19 @@ def parse_seas_courses(page: SourcePage, dataset_version: str, retrieved_at: str
     return records
 
 
-# Loads previously saved JSON datasets and returns CourseRecord objects.
+# Loads a previously saved CSV or JSON dataset and returns CourseRecord objects.
 def load_snapshot(path: Path, dataset_version: str, retrieved_at: str) -> list[CourseRecord]:
-    rows = json.loads(path.read_text())
+    if path.suffix.lower() == '.csv':
+        with path.open(encoding='utf-8-sig', newline='') as handle:
+            rows = list(csv.DictReader(handle))
+    else:
+        rows = json.loads(path.read_text(encoding='utf-8'))
     records: list[CourseRecord] = []
     for row in rows:
         normalized: dict[str, Any] = {column: row.get(column, "") for column in OUTPUT_COLUMNS}
         normalized["dataset_version"] = dataset_version
-        normalized["retrieved_at"] = retrieved_at
+        # Reusing a snapshot is not a new observation of its source pages.
+        normalized["retrieved_at"] = row.get("retrieved_at") or retrieved_at
         records.append(CourseRecord(**normalized))
     return records
 
@@ -264,7 +269,7 @@ def trim_records(records: list[CourseRecord], max_rows: int) -> list[CourseRecor
 
 
 def write_csv(path: Path, records: list[CourseRecord]) -> None:
-    with path.open("w", newline="") as handle:
+    with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=OUTPUT_COLUMNS)
         writer.writeheader()
         for record in records:
@@ -272,7 +277,13 @@ def write_csv(path: Path, records: list[CourseRecord]) -> None:
 
 
 def write_json(path: Path, payload: Any) -> None:
-    path.write_text(json.dumps(payload, indent=2) + "\n")
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def default_snapshot_path() -> Path:
+    container_input = Path("/input/scraped_sheet1.csv")
+    candidates = [container_input, *(parent / "data/scraped_sheet1.csv" for parent in Path(__file__).resolve().parents)]
+    return next((path for path in candidates if path.is_file()), container_input)
 
 
 def main() -> None:
@@ -282,8 +293,16 @@ def main() -> None:
     parser.add_argument("--retrieved-at", default=date.today().isoformat())
     parser.add_argument("--max-rows", type=int, default=50)
     parser.add_argument("--refresh", action="store_true")
-    parser.add_argument("--snapshot-json", type=Path, default=Path("harvard_msds_courses/v0.2_processed_2026-10-08.json"))
+    parser.add_argument("--snapshot-json", "--snapshot", dest="snapshot_json", type=Path,
+                        default=default_snapshot_path(),
+                        help="Existing CSV or JSON snapshot; --snapshot-json remains a compatibility alias")
     args = parser.parse_args()
+
+    if not args.snapshot_json.is_file():
+        parser.error(f"Snapshot does not exist: {args.snapshot_json}")
+    if args.max_rows < 1:
+        parser.error('--max-rows must be positive')
+    snapshot_records = load_snapshot(args.snapshot_json, args.version, args.retrieved_at)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     cache_dir = args.out_dir / f"{args.version}_raw_source_cache_{args.retrieved_at}"
@@ -293,7 +312,8 @@ def main() -> None:
         fetch_url(SEAS_COURSES_URL, cache_dir, args.refresh),
     ]
     seas_records = parse_seas_courses(source_pages[1], args.version, args.retrieved_at)
-    snapshot_records = load_snapshot(args.snapshot_json, args.version, args.retrieved_at)
+    if source_pages[1].error or not seas_records:
+        raise RuntimeError('Live SEAS collection failed or returned no courses; use the offline snapshot workflow instead')
     records = trim_records(dedupe([*seas_records, *snapshot_records]), args.max_rows)
 
     raw_payload = {
@@ -307,6 +327,7 @@ def main() -> None:
         ),
         "source_pages": [asdict(page) for page in source_pages],
         "snapshot_json": str(args.snapshot_json),
+        "snapshot_sha256": hashlib.sha256(args.snapshot_json.read_bytes()).hexdigest(),
         "live_seas_rows": len(seas_records),
         "snapshot_rows": len(snapshot_records),
         "processed_rows": len(records),
