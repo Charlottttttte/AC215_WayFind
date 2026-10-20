@@ -1,0 +1,8 @@
+ Container wayfind-ac215-collector-run-c8d432515d39 Creating
+ Container wayfind-ac215-collector-run-c8d432515d39 Created
+Wrote 41 processed records
+Live SEAS rows: 9
+Snapshot rows: 37
+/data/live-docker-check/docker-audit_raw_2026-10-19.json
+/data/live-docker-check/docker-audit_processed_2026-10-19.csv
+/data/live-docker-check/docker-audit_processed_2026-10-19.json

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+<title id="title">WayFind: Milestone 1 to Milestone 2 application wireframe</title>
+<desc id="desc">Three screens show the implemented profile and course-discovery flow, a session-only shortlist, and a clearly marked future roadmap design. The footer shows the working local frontend-to-backend request path.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#263d39}.title{font-family:Georgia,serif;font-size:36px}.heading{font-family:Georgia,serif;font-size:25px}.body{font-size:16px}.small{font-size:13px;fill:#626b6b}.label{font-size:12px;letter-spacing:1.2px;fill:#993f35}.tag{font-size:12px;fill:#365349}.box{fill:#fffefa;stroke:#d1d7cb;stroke-width:1.5}.field{fill:#f6f5f0;stroke:#d1d7cb}.line{stroke:#d1d7cb}.button{fill:#993f35}.white{fill:white;font-size:15px}.footer-note{fill:#d6e1d2;font-size:14px}.future{fill:#f6f5f0;stroke:#aeb8a6;stroke-dasharray:6 5}
+</style></defs>
+<rect width="1440" height="1000" fill="#f6f5f0"/>
+<text x="48" y="48" class="label">WAYFIND / APPLICATION DESIGN / MILESTONE 2</text>
+<text x="48" y="99" class="title">From your direction to an informed course shortlist.</text>
+<text x="48" y="132" class="body">Extends the Milestone 1 onboarding and roadmap concept with a working local course-discovery flow.</text>
+<!-- Screen one -->
+<rect x="48" y="168" width="424" height="616" rx="14" class="box"/>
+<text x="72" y="205" class="label">01 / YOUR DIRECTION</text>
+<rect x="347" y="186" width="102" height="26" rx="13" fill="#e6eddf"/><text x="364" y="204" class="tag">WORKING</text>
+<text x="72" y="253" class="heading">Where do you want to go?</text>
+<text x="72" y="291" class="small">Background</text><rect x="72" y="305" width="376" height="57" rx="5" class="field"/><text x="86" y="338" class="body">Statistics, Python, machine learning...</text>
+<text x="72" y="392" class="small">Completed courses</text><rect x="72" y="406" width="376" height="42" rx="5" class="field"/><text x="86" y="433" class="body">Course codes, separated by commas</text>
+<text x="72" y="480" class="small">Career direction</text>
+<rect x="72" y="494" width="112" height="38" rx="5" fill="#fbf0eb" stroke="#993f35"/><text x="86" y="518" class="small">Tech / ML</text>
+<rect x="193" y="494" width="118" height="38" rx="5" class="field"/><text x="204" y="518" class="small">Quant finance</text>
+<rect x="320" y="494" width="128" height="38" rx="5" class="field"/><text x="331" y="518" class="small">PhD / research</text>
+<text x="72" y="564" class="small">Interests</text><rect x="72" y="578" width="376" height="55" rx="5" class="field"/><text x="86" y="611" class="body">Bayesian statistics</text>
+<rect x="72" y="655" width="376" height="43" rx="5" class="button"/><text x="187" y="683" class="white">Explore courses →</text>
+<text x="72" y="733" class="small">Profile provides search context.</text><text x="72" y="754" class="small">Completed courses are not automatic exclusions.</text>
+<!-- Screen two -->
+<rect x="508" y="168" width="424" height="616" rx="14" class="box"/>
+<text x="532" y="205" class="label">02 / DISCOVER + SHORTLIST</text>
+<rect x="807" y="186" width="102" height="26" rx="13" fill="#e6eddf"/><text x="824" y="204" class="tag">WORKING</text>
+<text x="532" y="253" class="heading">Your course discoveries</text>
+<text x="532" y="284" class="small">Live results • dataset version shown</text>
+<rect x="532" y="304" width="376" height="172" rx="8" class="field"/>
+<text x="550" y="332" class="label">RETURNED COURSE ID / TERM</text><text x="550" y="363" class="heading">Course title from the API</text>
+<text x="550" y="392" class="small">Description + supporting retrieved passage</text><text x="550" y="417" class="small">Source links • retrieval date • unknown fields</text>
+<rect x="550" y="433" width="119" height="28" rx="4" fill="#e6eddf" stroke="#a8b7a6"/><text x="565" y="452" class="small">Save course +</text>
+<rect x="532" y="493" width="376" height="90" rx="8" class="field"/><text x="550" y="524" class="body">Additional matching courses</text><text x="550" y="553" class="small">Backend result order is preserved.</text>
+<text x="532" y="620" class="heading">Your shortlist</text>
+<rect x="532" y="638" width="376" height="61" rx="5" class="field"/><text x="550" y="665" class="body">Saved course + source links</text><text x="550" y="686" class="small">Remove • synthetic records stay labeled</text>
+<text x="532" y="733" class="small">Session only; refresh clears saved courses.</text><text x="532" y="754" class="small">Loading / empty / error / retry states included.</text>
+<!-- Screen three -->
+<rect x="968" y="168" width="424" height="616" rx="14" class="future"/>
+<text x="992" y="205" class="label">03 / ROADMAP CONCEPT</text>
+<rect x="1260" y="186" width="108" height="26" rx="13" fill="#eee4d4"/><text x="1274" y="204" class="small">LATER PHASE</text>
+<text x="992" y="253" class="heading">A plan that grows with you</text>
+<text x="992" y="284" class="small">Design only • not generated by the MS2 app</text>
+<rect x="992" y="313" width="112" height="198" rx="6" class="box"/><text x="1003" y="340" class="small">Semester 1</text>
+<rect x="1003" y="358" width="90" height="48" rx="4" class="future"/><text x="1012" y="387" class="small">Course slot</text>
+<rect x="1003" y="421" width="90" height="48" rx="4" class="future"/><text x="1012" y="450" class="small">Course slot</text>
+<rect x="1124" y="313" width="112" height="198" rx="6" class="box"/><text x="1135" y="340" class="small">Semester 2</text>
+<rect x="1135" y="358" width="90" height="48" rx="4" class="future"/><text x="1144" y="387" class="small">Course slot</text>
+<rect x="1135" y="421" width="90" height="48" rx="4" class="future"/><text x="1144" y="450" class="small">Course slot</text>
+<rect x="1256" y="313" width="112" height="198" rx="6" class="box"/><text x="1267" y="340" class="small">Semester 3</text>
+<rect x="1267" y="358" width="90" height="48" rx="4" class="future"/><text x="1276" y="387" class="small">Course slot</text>
+<rect x="1267" y="421" width="90" height="48" rx="4" class="future"/><text x="1276" y="450" class="small">Course slot</text>
+<rect x="992" y="533" width="376" height="68" rx="6" class="future"/><text x="1008" y="561" class="body">Faculty suggestions + research evidence</text><text x="1008" y="583" class="small">Requires verified faculty and publication data</text>
+<rect x="992" y="620" width="376" height="79" rx="6" class="future"/><text x="1008" y="649" class="body">Progress + feedback + replanning</text><text x="1008" y="674" class="small">Depends on planner and rule validation</text>
+<text x="992" y="733" class="small">No degree-validity or mentor-availability claims.</text><text x="992" y="754" class="small">The shortlist is not a validated roadmap.</text>
+<text x="48" y="834" class="label">WORKING LOCAL INTERACTION</text>
+<rect x="48" y="855" width="1344" height="89" rx="9" fill="#263d39"/>
+<text x="74" y="891" class="white">Profile form → same-origin POST /search → Python proxy → FastAPI retrieval → course context + sources → results + shortlist</text>
+<text x="74" y="921" class="footer-note">Runs locally with Docker Compose. Hosting, trained ranking, degree planning and mentor recommendations follow in later milestones.</text>
+<text x="48" y="979" class="small">Wireframe elements describe layout and behavior; course placeholders are not retrieval evidence.</text>
+</svg>

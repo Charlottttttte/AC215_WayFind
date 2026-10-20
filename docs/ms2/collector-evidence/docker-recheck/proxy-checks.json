@@ -1,0 +1,73 @@
+[
+  {
+    "id": "q1",
+    "retrieved": [
+      "STAT 120",
+      "STAT 220",
+      "STAT 111",
+      "APCOMP 209B",
+      "COMPSCI 1810"
+    ],
+    "expected": [
+      "STAT 120",
+      "STAT 220"
+    ],
+    "passed": true
+  },
+  {
+    "id": "q2",
+    "retrieved": [
+      "COMPSCI 1870",
+      "APCOMP 215",
+      "COMPSCI 2821R",
+      "COMPSCI 2822R",
+      "COMPSCI 2823R"
+    ],
+    "expected": [
+      "COMPSCI 1870"
+    ],
+    "passed": true
+  },
+  {
+    "id": "q3",
+    "retrieved": [
+      "APCOMP 297R",
+      "APCOMP 209A",
+      "APCOMP 221",
+      "APCOMP 215",
+      "COMPSCI 1650"
+    ],
+    "expected": [
+      "APCOMP 297R"
+    ],
+    "passed": true
+  },
+  {
+    "id": "q4",
+    "retrieved": [
+      "COMPSCI 1450",
+      "APCOMP 297R",
+      "COMPSCI 2050",
+      "COMPSCI 1870",
+      "APCOMP 215"
+    ],
+    "expected": [
+      "COMPSCI 1450"
+    ],
+    "passed": true
+  },
+  {
+    "id": "q5",
+    "retrieved": [
+      "COMPSCI 2050",
+      "COMPSCI 1450",
+      "APCOMP 297R",
+      "COMPSCI 1520",
+      "COMPSCI 1870"
+    ],
+    "expected": [
+      "COMPSCI 2050"
+    ],
+    "passed": true
+  }
+]

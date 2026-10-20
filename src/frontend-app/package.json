@@ -1,0 +1,9 @@
+{
+  "name": "wayfind-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/shortlist.test.mjs",
+    "check": "node --check static/app.js && node --check static/api.mjs && node --check static/shortlist.mjs"
+  }
+}

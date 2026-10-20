@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.index/
+node_modules/
+.vercel/
+test-results/
+data/generated/
+# Keep committed CSV snapshots, JSON evidence, and uv.lock files versioned.

@@ -1,27 +1,21 @@
 # MS2 evidence index
 
-This index retains the team’s recorded integration evidence. The earlier coordination checklist, demo runbook, and slide outline have been removed. Recorded runs are historical evidence, not a fresh verification of the current checkout.
+Historical evidence retains its original run identity.
 
-## Integrated run identity
-
-| Field | Value |
+| Evidence | Recorded status |
 | --- | --- |
-| Run date and verifier | 2026-10-14T16:10:37-04:00 — Tavish local run; peer pending |
-| Full commit SHA / branch | `daadcb9fdc52acee1a4f13345975656e6276b90c` on `tavish/ms2-integration` — base SHA only; working tree/final milestone commit pending |
-| Environment and running-instance screenshot | Pending |
-| Full pipeline command | `docker compose up -d --build` from repository root; [local run evidence](integration-report.md) |
-| Dataset version / source dates | Pending John |
-| Retrieval model/version and index snapshot | Local `/health`: `all-MiniLM-L6-v2 (onnx)`, dataset `sha256-09fc6649582f`; [run evidence](integration-report.md) (owner sign-off pending) |
-| Input profile/query | Pending Ming's agreed example |
-| Input/output artifact and logs | [Real local search + logs](integration-runs/run-20261014-161037/live-search.json) and [integration summary](integration-report.md); five acceptance queries pending |
-| Peer clean-checkout verification | Pending |
+| October 14 integration | [Report](integration-report.md), base `daadcb9fdc52acee1a4f13345975656e6276b90c`; not the final revision |
+| Container and search screenshots | [Containers](screenshots/integration-containers.png), [search](screenshots/integration-live-search.png) |
+| Dataset | 37 rows, 36 courses, source date 2026-10-08; SHA-256 `09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88` |
+| Model/index | MiniLM ONNX, 46 chunks; [index log](retrieval-logs/index-build.log) |
+| API output/logs | [Response](integration-runs/run-20261014-161037/live-search.json), [logs](integration-runs/run-20261014-161037/docker-compose.log) |
+| Five retrieval cases | Completed in [PR #18](https://github.com/Charlottttttte/WayFind-ac215/pull/18); [inputs](acceptance-queries.json), [results](retrieval-logs/acceptance-report.json); Hit@5/MRR/NDCG@5 all 1.00 |
+| Acceptance identity | Rerun October 19 on `8838a42`; merged at `4ff0c0ddba90e26a82d888ee6cda2af1453b77a0`; [limitations](retrieval-evidence.md#acceptance-queries) |
+| UI/backend and shortlist | [Validation](application-validation.md), [wireframe](application-wireframe.png), [response](application-evidence/bayesian-search.json) |
+| Repository restructure | [Recorded checks](repository-structure.md#validation-and-submission-status), predating the collector addition |
+| Collector-inclusive Docker run | Current working tree passed build/start, 46 backend tests, 6 collector tests, five HTTP proxy cases and the evaluator; [recheck](collector-validation.md#docker-recheck-passed). Final committed clean-checkout verification is still separate |
+| Final submission/Canvas | Not confirmed here; submit the final verified full hash |
 
-## Recorded artifacts
+Collector changes: [current validation and environment limitations](collector-validation.md).
 
-- [Container integration report](integration-report.md): commands, environment, observations, and limitations.
-- [Retrieval evidence](retrieval-evidence.md): the backend retrieval example and its recorded outputs.
-- [Integration logs and sample response](integration-runs/run-20261014-161037/): artifacts from the recorded local run.
-- [Acceptance-query inputs](acceptance-queries.json): the team’s five cases; their presence does not establish that they passed.
-- [Earlier frontend observations](../../frontend/VERIFICATION.md): synthetic interface and component-container checks.
-
-Retain the exact command, commit, dataset version, logs, and sample input/output for each new run. The frontend health endpoint alone does not establish retrieval availability.
+The five tests directly invoke retrieval, not five browser flows. Mobile visual verification and live empty/error behavior remain open as described in application validation. Frontend health alone does not prove retrieval. See [scope and preparation](scope-and-preparation.md).

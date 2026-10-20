@@ -1,0 +1,55 @@
+# WayFind MS2 frontend
+
+Owner: Akshaya. This component implements the proposal's profile form and a course-results screen for the MS2 retrieval slice. It uses plain HTML/CSS/JavaScript with a Python standard-library server, so there is no JavaScript build or runtime dependency installation. The Python server serves public assets and proxies requests to Shravya's retrieval API; it does not perform retrieval itself.
+
+## Run locally
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). From this directory:
+
+```sh
+uv run --frozen server.py
+```
+
+Open http://127.0.0.1:8080. Equivalent dependency-free fallback: `python3 server.py`.
+
+By default the server forwards `POST /search` to `http://127.0.0.1:8000/search`. Override the full endpoint URL:
+
+```sh
+SEARCH_API_URL=http://127.0.0.1:8000/search PORT=8080 uv run --frozen server.py
+```
+
+Enter interests and choose **Explore courses**. Live mode is the default. Under **Preview options**, explicitly select **Use synthetic sample results** to exercise successful, empty, and failed UI states without a backend. The preview fixtures are invented records named SAMPLE-101 and SAMPLE-202, not Harvard courses; they are independent of the query and are not retrieval evidence. Live errors never fall back to mock results.
+
+## Run the component container
+
+From this directory, with Docker Desktop/Engine running:
+
+```sh
+docker compose up --build
+```
+
+Open http://127.0.0.1:8080. Compose reads `.env` if present; `.env.example` shows optional settings. The default backend is on the host at `http://host.docker.internal:8000/search`. On Linux, the Compose `host-gateway` mapping supplies that hostname. Stop with `docker compose down`.
+
+For Tavish's root Compose pipeline, use build context `./src/frontend-app`, container port `8080`, and set `SEARCH_API_URL=http://<backend-service-name>:<backend-port>/search`. Containers must share a network. Confirm the actual service name and port with the backend owner. The browser calls same-origin `/search`, so it does not resolve Docker hostnames or require CORS configuration.
+
+The container has pinned Python/uv image tags, a committed uv lockfile, a non-root user, and a `/health` endpoint. Health confirms only that the frontend serves requests, not that retrieval is available. This standard-library server is intended for the local MS2 demo, not an internet production deployment.
+
+## Milestone 2 scope
+
+Run the frontend locally or with Docker for this milestone. Public hosting and deployment are deferred to a later milestone.
+
+The [application design and wireframe](../../docs/ms2/application-mockup.md) map the Milestone 1 proposal to the working MS2 flow. Students can use example interests, inspect expandable supporting context, and save/remove returned courses in a session-only shortlist. Refreshing clears the shortlist; source and dataset metadata are retained on each saved record, and synthetic records remain labeled. An empty state returns focus to the interests field; retry resends the exact failed request without clearing saved courses.
+
+Run the local shortlist/response checks with `node --test tests/shortlist.test.mjs` from this directory. These are local checks; this change does not add GitHub CI or deployment.
+
+## API and data boundary
+
+See [API_CONTRACT.md](API_CONTRACT.md). The frontend contract is documented alongside the [retrieval backend](../api-service/README.md); see the [integration report](../../docs/ms2/integration-report.md) for the recorded local interaction. The UI preserves the result order and displays returned context, source URLs, dataset version, retrieval date, and uncertainty. Missing metadata stays visibly unknown; it is not inferred.
+
+Profile fields are combined into a query, not enforced as filters. Completed courses do not automatically exclude matches. Degree validation, prerequisite checking, roadmap generation, trained ranking, and mentor matching are outside this MS2 frontend.
+
+## Manual verification
+
+Manual checks: submit a whitespace-only query; run all three synthetic scenarios; retry after error; deselect synthetic mode and verify a backend-unavailable error; repeat at a narrow viewport. Confirm inputs remain editable, old results clear, status is announced, and unsafe source schemes cannot become links.
+
+See [VERIFICATION.md](VERIFICATION.md) for the earlier frontend observations and [the integration report](../../docs/ms2/integration-report.md) for the team’s recorded container run.
