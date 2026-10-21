@@ -1,5 +1,9 @@
 # WayFind — AC215
 
+## MS2 scope
+
+MS2 delivers versioned course-snapshot ingestion, validation, chunking, MiniLM embeddings, Chroma retrieval, and a working local form-to-API application with context, source links and a temporary shortlist. **Agentic search is a later extension, not implemented or required for this submission.** Multi-step tool use, LLM query rewriting, trained reranking, degree planning and hosting are deferred. See [scope, rubric and Q&A preparation](docs/ms2/scope-and-preparation.md).
+
 ## Repository structure
 
 The layout follows the course's [Milestone 2 project template](https://github.com/dlops-io/project-setup-template/tree/milestone2).
@@ -11,12 +15,12 @@ WayFind-ac215/
 ├── .env.example
 ├── .gitignore
 ├── .dockerignore
-├── docker-compose.yml       # Local indexing → API → frontend
+├── docker-compose.yml       # Snapshot validation → indexing → API → frontend
 ├── data/                    # Committed course snapshot
 ├── docs/ms2/                # Wireframe, application design, evidence
 └── src/
     ├── api-service/         # FastAPI + shared retrieval/indexing package
-    ├── data-collector/      # Existing collection script; external snapshot required
+    ├── data-collector/      # Containerized snapshot validation + optional live collection
     ├── data-processor/      # Documents the shared indexer implementation
     ├── frontend-app/        # Working UI, Python proxy, Dockerfile, local tests
     ├── mcp-service/         # Optional; not implemented
@@ -148,8 +152,8 @@ The [application design and wireframe](docs/ms2/application-mockup.md) extend th
 
 ## Run MS2 locally: complete application
 
-The repository-wide [Compose configuration](docker-compose.yml) starts three services using the
-component Dockerfiles: **indexer** (one-time course vector-index build), **backend**
+The repository-wide [Compose configuration](docker-compose.yml) starts four services using the
+component Dockerfiles: **collector** (validate and stage the committed snapshot), **indexer** (one-time course vector-index build), **backend**
 (FastAPI retrieval service), and **frontend** (course explorer website and search proxy).
 
 **Requirements:** Git and Docker Desktop (macOS/Windows) or Docker Engine with Compose
@@ -188,7 +192,7 @@ docker compose up -d             # restart in the background
 ```
 
 The ingestion source is the committed `data/scraped_sheet1.csv`. This Compose workflow
-indexes the snapshot; it **does not** scrape new data. See [API service](src/api-service/README.md) for the
+validates and stages the snapshot in a collector container, then indexes it; it **does not** scrape new data by default. See [collector instructions](src/data-collector/README.md) for the optional containerized live update. See [API service](src/api-service/README.md) for the
 retriever, [frontend](src/frontend-app/README.md) for the UI, and
 [`docs/ms2/integration-report.md`](docs/ms2/integration-report.md) for verified
 local integration evidence and remaining peer-verification steps.

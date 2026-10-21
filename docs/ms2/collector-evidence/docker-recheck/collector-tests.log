@@ -1,0 +1,34 @@
+ Volume wayfind-ac215_course_data Creating
+ Network wayfind-ac215_default Creating
+ Volume wayfind-ac215_course_data Creating
+ Network wayfind-ac215_default Creating
+ Volume wayfind-ac215_course_data Created
+ Volume wayfind-ac215_course_data Created
+ Network wayfind-ac215_default Created
+ Network wayfind-ac215_default Created
+ Container wayfind-ac215-collector-run-a52d1ad4548f Creating
+ Container wayfind-ac215-collector-run-a52d1ad4548f Created
+test_collection (unittest.loader._FailedTest.test_collection) ... ERROR
+
+======================================================================
+ERROR: test_collection (unittest.loader._FailedTest.test_collection)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_collection
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/app/tests/test_collection.py", line 9, in <module>
+    ROOT = Path(__file__).resolve().parents[3]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 282, in __getitem__
+    raise IndexError(idx)
+IndexError: 3
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

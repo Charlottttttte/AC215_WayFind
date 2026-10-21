@@ -1,0 +1,16 @@
+ Container wayfind-ac215-collector-run-44f3e001ac3d Creating
+ Container wayfind-ac215-collector-run-44f3e001ac3d Created
+Wrote 38 processed records
+Live SEAS rows: 1
+Snapshot rows: 37
+/tmp/tmpu2m61mqz/v0.4_raw_2026-10-19.json
+/tmp/tmpu2m61mqz/v0.4_processed_2026-10-19.csv
+/tmp/tmpu2m61mqz/v0.4_processed_2026-10-19.json
+usage: collector [-h] [--out-dir OUT_DIR] [--version VERSION]
+                 [--retrieved-at RETRIEVED_AT] [--max-rows MAX_ROWS]
+                 [--refresh] [--snapshot-json SNAPSHOT_JSON]
+collector: error: Snapshot does not exist: nonexistent-snapshot.json
+----------------------------------------------------------------------
+Ran 6 tests in 0.154s
+
+OK

@@ -1,0 +1,23 @@
+ Container wayfind-ac215-collector-run-20007c7fdf76 Creating
+ Container wayfind-ac215-collector-run-20007c7fdf76 Created
+test_csv_snapshot_keeps_original_observation_dates (test_collection.CollectionTests.test_csv_snapshot_keeps_original_observation_dates) ... ok
+test_invalid_input_does_not_replace_previous_output (test_collection.CollectionTests.test_invalid_input_does_not_replace_previous_output) ... ok
+test_live_failure_cannot_claim_success (test_collection.CollectionTests.test_live_failure_cannot_claim_success) ... ok
+Wrote 38 processed records
+Live SEAS rows: 1
+Snapshot rows: 37
+/tmp/tmp3ppnbupc/v0.4_raw_2026-10-19.json
+/tmp/tmp3ppnbupc/v0.4_processed_2026-10-19.csv
+/tmp/tmp3ppnbupc/v0.4_processed_2026-10-19.json
+test_live_parser_and_snapshot_merge_write_outputs (test_collection.CollectionTests.test_live_parser_and_snapshot_merge_write_outputs) ... ok
+test_missing_snapshot_fails_before_network (test_collection.CollectionTests.test_missing_snapshot_fails_before_network) ... usage: collector [-h] [--out-dir OUT_DIR] [--version VERSION]
+                 [--retrieved-at RETRIEVED_AT] [--max-rows MAX_ROWS]
+                 [--refresh] [--snapshot-json SNAPSHOT_JSON]
+collector: error: Snapshot does not exist: nonexistent-snapshot.json
+ok
+test_real_snapshot_preserves_bytes_dates_and_counts (test_collection.CollectionTests.test_real_snapshot_preserves_bytes_dates_and_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.152s
+
+OK

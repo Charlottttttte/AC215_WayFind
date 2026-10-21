@@ -1,7 +1,7 @@
 # Data processing and indexing
 
 **MS2 status: implemented through the shared retrieval package.** The root Compose
-`indexer` service loads the committed course CSV, merges offerings, chunks course
+`indexer` service loads the CSV staged by the collector after snapshot validation, merges offerings, chunks course
 descriptions, embeds them with MiniLM, and builds the Chroma index.
 
 The implementation currently lives in
@@ -18,5 +18,5 @@ docker compose up -d --build
 
 The `indexer` runs before the API and exits successfully when the index is ready.
 See the [pipeline modules and local indexing commands](../api-service/README.md#pipeline).
-The CSV is mounted read-only at `/data`; the shared `course_index` volume stores
+The collector publishes the CSV to `course_data`, mounted read-only at `/data`; the shared `course_index` volume stores
 the index and manifest. Fresh scraping is separate from this workflow.

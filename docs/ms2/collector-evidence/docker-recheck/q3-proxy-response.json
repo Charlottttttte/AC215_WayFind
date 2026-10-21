@@ -1,0 +1,101 @@
+{
+  "dataset_version": "sha256-09fc6649582f",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "results": [
+    {
+      "course_id": "APCOMP 297R",
+      "title": "Computational Science and Engineering Capstone Project",
+      "term": "2026 Fall; 2027 Spring",
+      "description": "The capstone course is intended to provide students with an opportunity to work in groups of 3-4 on a real-world project. Students will develop novel ideas while applying and enhancing skills they have acquired from their core courses and electives. By requiring students to complete a substantial and challenging collaborative project, the capstone course will prepare students for the professional world and ensure that they are trained to conduct research. There will be no additional homework. There will be several mini-lectures, focusing on supplemental skills such as technical writing, public speaking, reading research papers, using version control software, identifying biases, etc. Since the projects concern real-world projects, datasets will likely be messy, and there is a focus on effectively communicating your progress to both the staff and partner organization. Course site: https://locator.tlt.harvard.edu/course/colgsas-156202/2026/fall/16961",
+      "context": "There will be several mini-lectures, focusing on supplemental skills such as technical writing, public speaking, reading research papers, using version control software, identifying biases, etc. Since the projects concern real-world projects, datasets will likely be messy, and there is a focus on effectively communicating your progress to both the staff and partner organization.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/APCOMP/297R/",
+        "https://seas.harvard.edu/masters-data-science/courses",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-156202/2026/fall/16961"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.5251,
+      "chunk_id": "APCOMP 297R#1",
+      "requirement_area": "Research Experience",
+      "harvard_course_id": "156202"
+    },
+    {
+      "course_id": "APCOMP 209A",
+      "title": "Data Science 1: Introduction to Data Science",
+      "term": "2026 Fall",
+      "description": "Data Science 1 is the first half of a one-year introduction to data science. The course focuses on the analysis of messy, real-life data to make predictions using statistical and machine learning methods. Material covered integrates the five key facets of an investigation using data: (1) data collection – data wrangling and cleaning to obtain a suitable dataset; (2) data management – accessing data quickly and reliably; (3) exploratory data analysis – generating hypotheses and building intuition; (4) prediction or statistical learning – developing and applying models such as linear and logistic regression, k-nearest neighbors, decision trees, and probabilistic approaches based on Bayes’ rule; and (5) communication – summarizing results through visualization, storytelling, and interpretable summaries.This is the first part of a two-course sequence. The curriculum builds throughout the academic year, and students are strongly encouraged to enroll in both the fall and spring courses within the same academic year. Notes: Only one of CS 1090a, CS 109a, AC 209a, Stat 109a, or Stat 121a can be taken for credit. Course site: https://locator.tlt.harvard.edu/course/colgsas-109898/2026/fall/11851",
+      "context": "The course focuses on the analysis of messy, real-life data to make predictions using statistical and machine learning methods. Material covered integrates the five key facets of an investigation using data: (1) data collection – data wrangling and cleaning to obtain a suitable dataset; (2) data management – accessing data quickly and reliably; (3) exploratory data analysis – generating hypotheses and building intuition; (4) prediction or statistical learning – developing and applying models such as linear and logistic regression, k-nearest neighbors, decision trees, and probabilistic approaches based on Bayes’ rule; and (5) communication – summarizing results through visualization, storytelling, and interpretable summaries.This is the first part of a two-course sequence.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/APCOMP/209A/",
+        "https://seas.harvard.edu/masters-data-science/courses",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-109898/2026/fall/11851"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3698,
+      "chunk_id": "APCOMP 209A#1",
+      "requirement_area": "Data Science/Machine Learning",
+      "harvard_course_id": "109898"
+    },
+    {
+      "course_id": "APCOMP 221",
+      "title": "Critical Thinking in Data Science",
+      "term": "2027 Spring",
+      "description": "This course examines the wide-ranging impact data science has on the world and how to think critically about issues of fairness, privacy, ethics, and bias while building algorithms and predictive models that get deployed in the form of products, policy and scientific research. Topics will include algorithmic accountability and discriminatory algorithms, black box algorithms, data privacy and security, ethical frameworks; and experimental and product design. We will work through case studies in a variety of contexts including media, tech and sharing economy platforms; medicine and public health; data science for social good, and politics. We will look at the underlying machine learning algorithms, statistical models, code and data. Threads of history, philosophy, business models and strategy; and regulatory and policy issues will be woven throughout the course. Notes: This does not count as a technical or disciplinary course for SEAS PhD students, nor for SEAS masters-degree students outside of CSE and Data Science. Course site: https://locator.tlt.harvard.edu/course/colgsas-207093/2025/spring/12037",
+      "context": "This course examines the wide-ranging impact data science has on the world and how to think critically about issues of fairness, privacy, ethics, and bias while building algorithms and predictive models that get deployed in the form of products, policy and scientific research. Topics will include algorithmic accountability and discriminatory algorithms, black box algorithms, data privacy and security, ethical frameworks; and experimental and product design. We will work through case studies in a variety of contexts including media, tech and sharing economy platforms; medicine and public health; data science for social good, and politics. We will look at the underlying machine learning algorithms, statistical models, code and data.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/APCOMP/221/",
+        "https://seas.harvard.edu/masters-data-science/courses",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-207093/2025/spring/12037"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3594,
+      "chunk_id": "APCOMP 221#0",
+      "requirement_area": "Ethics",
+      "harvard_course_id": "207093"
+    },
+    {
+      "course_id": "APCOMP 215",
+      "title": "Advanced Practical Data Science",
+      "term": "2026 Fall",
+      "description": "The primary objective of this course is to understand how modern AI systems are built, deployed, and maintained in real-world settings. Beyond developing accurate models, the focus is on turning them into scalable, reliable applications. The course centers on Machine Learning Operations (MLOps) and incorporates modern approaches based on Large Language Models (LLMs), and agent-based systems. Students will learn how to design end-to-end AI workflows, including data pipelines, training, evaluation, deployment, and monitoring. We also introduce key ideas such as prompt design, retrieval-augmented generation (RAG), and how LLMs can interact with tools and APIs in more complex workflows. The course combines conceptual understanding with hands-on implementation, enabling students to build complete AI systems. Course site: https://locator.tlt.harvard.edu/course/colgsas-215121/2026/fall/12915",
+      "context": "The primary objective of this course is to understand how modern AI systems are built, deployed, and maintained in real-world settings. Beyond developing accurate models, the focus is on turning them into scalable, reliable applications. The course centers on Machine Learning Operations (MLOps) and incorporates modern approaches based on Large Language Models (LLMs), and agent-based systems. Students will learn how to design end-to-end AI workflows, including data pipelines, training, evaluation, deployment, and monitoring. We also introduce key ideas such as prompt design, retrieval-augmented generation (RAG), and how LLMs can interact with tools and APIs in more complex workflows. The course combines conceptual understanding with hands-on implementation, enabling students to build complete AI systems.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/APCOMP/215/",
+        "https://seas.harvard.edu/masters-data-science/courses",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-215121/2026/fall/12915"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.31,
+      "chunk_id": "APCOMP 215#0",
+      "requirement_area": "Computing",
+      "harvard_course_id": "215121"
+    },
+    {
+      "course_id": "COMPSCI 1650",
+      "title": "Data Systems",
+      "term": "2025 Fall",
+      "description": "We are in the big data era and data systems sit in the critical path of everything we do. We are going through major transformations in businesses, sciences, as well as everyday life - collecting and analyzing data changes everything and data systems provide the means to store and analyze a massive amount of data. This course is a comprehensive introduction to modern data systems. The primary focus of the course is on the modern trends that are shaping the data management industry right now: column-store and hybrid systems, shared nothing architectures, cache conscious algorithms, hardware/software co-design, main-memory systems, adaptive indexing, stream processing, scientific data management, and key-value stores. We also study the history of data systems, traditional and seminal concepts and ideas such as the relational model, row-store database systems, optimization, indexing, concurrency control, recovery and SQL. In this way, we discuss both how and why data systems evolved over the years, as well as how these concepts apply today and how data systems might evolve in the future. We focus on understanding concepts and trends rather than specific techniques that will soon be outdated - as such the class relies largely on recent research material and on a semi-flipped class model with a lot of hands-on interaction in each class. Notes: This course was previously numbered CS 165. Course site: https://locator.tlt.harvard.edu/course/colgsas-119249/2025/fall/13167",
+      "context": "We are in the big data era and data systems sit in the critical path of everything we do. We are going through major transformations in businesses, sciences, as well as everyday life - collecting and analyzing data changes everything and data systems provide the means to store and analyze a massive amount of data. This course is a comprehensive introduction to modern data systems. The primary focus of the course is on the modern trends that are shaping the data management industry right now: column-store and hybrid systems, shared nothing architectures, cache conscious algorithms, hardware/software co-design, main-memory systems, adaptive indexing, stream processing, scientific data management, and key-value stores.",
+      "source_urls": [
+        "https://www.coursicle.com/harvard/courses/COMPSCI/1650/",
+        "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+        "https://seas.harvard.edu/masters-data-science/degree-requirements",
+        "https://locator.tlt.harvard.edu/course/colgsas-119249/2025/fall/13167"
+      ],
+      "retrieved_at": "2026-10-08",
+      "missing_or_uncertain_fields": [],
+      "score": 0.3019,
+      "chunk_id": "COMPSCI 1650#0",
+      "requirement_area": "Computer Science elective",
+      "harvard_course_id": "119249"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+ Container wayfind-ac215-indexer-run-c8e4b5623c9a Creating
+ Container wayfind-ac215-indexer-run-c8e4b5623c9a Created
+{
+  "dataset_version": "sha256-09fc6649582f",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "k": 5,
+  "queries": 5,
+  "hit@5": 1.0,
+  "mrr": 1.0,
+  "ndcg@5": 1.0,
+  "per_query": [
+    {
+      "id": "q1",
+      "retrieved": [
+        "STAT 120",
+        "STAT 220",
+        "STAT 111",
+        "APCOMP 209B",
+        "COMPSCI 1810"
+      ],
+      "relevant": [
+        "STAT 120",
+        "STAT 220"
+      ],
+      "unknown_relevant": [],
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "ndcg@5": 1.0
+    },
+    {
+      "id": "q2",
+      "retrieved": [
+        "COMPSCI 1870",
+        "APCOMP 215",
+        "COMPSCI 2821R",
+        "COMPSCI 2822R",
+        "COMPSCI 2823R"
+      ],
+      "relevant": [
+        "COMPSCI 1870"
+      ],
+      "unknown_relevant": [],
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "ndcg@5": 1.0
+    },
+    {
+      "id": "q3",
+      "retrieved": [
+        "APCOMP 297R",
+        "APCOMP 209A",
+        "APCOMP 221",
+        "APCOMP 215",
+        "COMPSCI 1650"
+      ],
+      "relevant": [
+        "APCOMP 297R"
+      ],
+      "unknown_relevant": [],
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "ndcg@5": 1.0
+    },
+    {
+      "id": "q4",
+      "retrieved": [
+        "COMPSCI 1450",
+        "APCOMP 297R",
+        "COMPSCI 2050",
+        "COMPSCI 1870",
+        "APCOMP 215"
+      ],
+      "relevant": [
+        "COMPSCI 1450"
+      ],
+      "unknown_relevant": [],
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "ndcg@5": 1.0
+    },
+    {
+      "id": "q5",
+      "retrieved": [
+        "COMPSCI 2050",
+        "COMPSCI 1450",
+        "APCOMP 297R",
+        "COMPSCI 1520",
+        "COMPSCI 1870"
+      ],
+      "relevant": [
+        "COMPSCI 2050"
+      ],
+      "unknown_relevant": [],
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "ndcg@5": 1.0
+    }
+  ]
+}

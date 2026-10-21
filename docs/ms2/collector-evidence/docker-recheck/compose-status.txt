@@ -1,0 +1,5 @@
+NAME                        IMAGE                                                                     COMMAND                  SERVICE     CREATED          STATUS                      PORTS
+wayfind-ac215-backend-1     sha256:cea0e22467b5a441c9c2dcd7a656146f7309d2452a1a41ad50ff3f20dd507f64   "/app/.venv/bin/pyth…"   backend     2 minutes ago    Up 2 minutes (healthy)      127.0.0.1:8000->8000/tcp
+wayfind-ac215-collector-1   wayfind-ac215-collector                                                   "/app/.venv/bin/pyth…"   collector   46 seconds ago   Exited (0) 45 seconds ago
+wayfind-ac215-frontend-1    sha256:a2924ba207fef51d48c5bc83c0ccc11f28c360f867fdd001ea3f139cd75bcc0b   "/app/.venv/bin/pyth…"   frontend    2 minutes ago    Up 2 minutes (healthy)      127.0.0.1:8080->8080/tcp
+wayfind-ac215-indexer-1     sha256:cea0e22467b5a441c9c2dcd7a656146f7309d2452a1a41ad50ff3f20dd507f64   "/app/.venv/bin/pyth…"   indexer     2 minutes ago    Exited (0) 41 seconds ago
