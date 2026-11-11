@@ -1,0 +1,1153 @@
+query_id,student_query,course_id,relevance,split_group_id,review_status
+messy-data-1,I want to clean and analyze messy real-world data.,APCOMP 209A,2,messy-data,provisional
+messy-data-1,I want to clean and analyze messy real-world data.,APCOMP 209B,1,messy-data,provisional
+messy-data-1,I want to clean and analyze messy real-world data.,COMPSCI 1200,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,STAT 149,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,APMTH 215,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,COMPSCI 2821R,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,STAT 244,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,COMPSCI 1520,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,COMPSCI 2822R,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,COMPSCI 1810,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,COMPSCI 1090B,,messy-data,unjudged
+messy-data-1,I want to clean and analyze messy real-world data.,COMPSCI 1650,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,APCOMP 209A,2,messy-data,provisional
+messy-data-2,Which class teaches practical analysis of untidy datasets?,APCOMP 209B,1,messy-data,provisional
+messy-data-2,Which class teaches practical analysis of untidy datasets?,COMPSCI 1200,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,STAT 149,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,APMTH 215,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,COMPSCI 2821R,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,STAT 244,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,COMPSCI 1520,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,COMPSCI 2822R,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,COMPSCI 1810,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,COMPSCI 1090B,,messy-data,unjudged
+messy-data-2,Which class teaches practical analysis of untidy datasets?,COMPSCI 1650,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,APCOMP 209A,2,messy-data,provisional
+ds-foundations-1,I am new to data science and want a broad introduction.,STAT 111,1,messy-data,provisional
+ds-foundations-1,I am new to data science and want a broad introduction.,APCOMP 215,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,COMPSCI 1450,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,COMPSCI 1210,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,COMPSCI 1200,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,COMPSCI 1840,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,APCOMP 299R,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,COMPSCI 1520,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,COMPSCI 1710,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,APCOMP 275,,messy-data,unjudged
+ds-foundations-1,I am new to data science and want a broad introduction.,APMTH 226,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,APCOMP 209A,2,messy-data,provisional
+ds-foundations-2,Where can I learn the foundations of data science?,STAT 111,1,messy-data,provisional
+ds-foundations-2,Where can I learn the foundations of data science?,APCOMP 215,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,COMPSCI 1450,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,COMPSCI 1210,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,COMPSCI 1200,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,COMPSCI 1840,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,APCOMP 299R,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,COMPSCI 1520,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,COMPSCI 1710,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,APCOMP 275,,messy-data,unjudged
+ds-foundations-2,Where can I learn the foundations of data science?,APMTH 226,,messy-data,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,APCOMP 209A,1,advanced-ds,provisional
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,APCOMP 209B,2,advanced-ds,provisional
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,COMPSCI 1090B,2,advanced-ds,provisional
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,STAT 120,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,STAT 131,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,APCOMP 299R,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,COMPSCI 1200,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,COMPSCI 1840,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,APMTH 226,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,COMPSCI 1650,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,APCOMP 221,,advanced-ds,unjudged
+advanced-ds-1,I have completed introductory data science and want advanced techniques.,STAT 111,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,APCOMP 209A,1,advanced-ds,provisional
+advanced-ds-2,What follows a first course in data science?,APCOMP 209B,2,advanced-ds,provisional
+advanced-ds-2,What follows a first course in data science?,COMPSCI 1090B,2,advanced-ds,provisional
+advanced-ds-2,What follows a first course in data science?,STAT 120,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,STAT 131,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,APCOMP 299R,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,COMPSCI 1200,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,COMPSCI 1840,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,APMTH 226,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,COMPSCI 1650,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,APCOMP 221,,advanced-ds,unjudged
+advanced-ds-2,What follows a first course in data science?,STAT 111,,advanced-ds,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,COMPSCI 1810,2,ml-probabilistic,provisional
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,STAT 120,1,ml-probabilistic,provisional
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,STAT 220,1,ml-probabilistic,provisional
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,STAT 230,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,APMTH 120,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,APMTH 226,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,COMPSCI 1710,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,APCOMP 221,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,COMPSCI 1090B,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,COMPSCI 1210,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,COMPSCI 1450,,ml-probabilistic,unjudged
+ml-probabilistic-1,I want a probabilistic introduction to machine learning.,COMPSCI 1870,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,COMPSCI 1810,2,ml-probabilistic,provisional
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,STAT 120,1,ml-probabilistic,provisional
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,STAT 220,1,ml-probabilistic,provisional
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,STAT 230,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,APMTH 120,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,APMTH 226,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,COMPSCI 1710,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,APCOMP 221,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,COMPSCI 1090B,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,COMPSCI 1210,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,COMPSCI 1450,,ml-probabilistic,unjudged
+ml-probabilistic-2,Which course teaches machine learning and uncertainty?,COMPSCI 1870,,ml-probabilistic,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,APCOMP 215,2,ml-production,provisional
+ml-production-1,I want to deploy and maintain machine learning systems.,COMPSCI 1650,1,ml-production,provisional
+ml-production-1,I want to deploy and maintain machine learning systems.,STAT 111,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,COMPSCI 1520,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,COMPSCI 1090B,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,STAT 120,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,COMPSCI 1200,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,STAT 149,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,COMPSCI 1810,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,COMPSCI 2822R,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,COMPSCI 1840,,ml-production,unjudged
+ml-production-1,I want to deploy and maintain machine learning systems.,STAT 244,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,APCOMP 215,2,ml-production,provisional
+ml-production-2,Which course covers AI systems in production?,COMPSCI 1650,1,ml-production,provisional
+ml-production-2,Which course covers AI systems in production?,STAT 111,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,COMPSCI 1520,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,COMPSCI 1090B,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,STAT 120,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,COMPSCI 1200,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,STAT 149,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,COMPSCI 1810,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,COMPSCI 2822R,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,COMPSCI 1840,,ml-production,unjudged
+ml-production-2,Which course covers AI systems in production?,STAT 244,,ml-production,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,APMTH 120,2,linear-algebra,provisional
+linear-algebra-1,I need linear algebra for analyzing large datasets.,STAT 230,1,linear-algebra,provisional
+linear-algebra-1,I need linear algebra for analyzing large datasets.,APCOMP 215,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,COMPSCI 1240,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,COMPSCI 1450,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,COMPSCI 1710,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,APMTH 205,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,APCOMP 221,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,COMPSCI 1520,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,STAT 120,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,COMPSCI 1650,,linear-algebra,unjudged
+linear-algebra-1,I need linear algebra for analyzing large datasets.,COMPSCI 1810,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,APMTH 120,2,linear-algebra,provisional
+linear-algebra-2,What class covers matrices and big data?,STAT 230,1,linear-algebra,provisional
+linear-algebra-2,What class covers matrices and big data?,APCOMP 215,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,COMPSCI 1240,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,COMPSCI 1450,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,COMPSCI 1710,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,APMTH 205,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,APCOMP 221,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,COMPSCI 1520,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,STAT 120,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,COMPSCI 1650,,linear-algebra,unjudged
+linear-algebra-2,What class covers matrices and big data?,COMPSCI 1810,,linear-algebra,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,STAT 111,2,stat-inference,provisional
+stat-inference-1,I want to learn statistical inference from the basics.,STAT 120,1,stat-inference,provisional
+stat-inference-1,I want to learn statistical inference from the basics.,COMPSCI 1870,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,STAT 244,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,COMPSCI 2822R,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,APCOMP 299R,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,COMPSCI 2821R,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,APCOMP 275,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,APCOMP 297R,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,COMPSCI 1650,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,COMPSCI 1090B,,stat-inference,unjudged
+stat-inference-1,I want to learn statistical inference from the basics.,APMTH 120,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,STAT 111,2,stat-inference,provisional
+stat-inference-2,Which class introduces estimation and statistical inference?,STAT 120,1,stat-inference,provisional
+stat-inference-2,Which class introduces estimation and statistical inference?,COMPSCI 1870,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,STAT 244,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,COMPSCI 2822R,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,APCOMP 299R,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,COMPSCI 2821R,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,APCOMP 275,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,APCOMP 297R,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,COMPSCI 1650,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,COMPSCI 1090B,,stat-inference,unjudged
+stat-inference-2,Which class introduces estimation and statistical inference?,APMTH 120,,stat-inference,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,STAT 139,2,linear-regression,provisional
+linear-regression-1,I want to understand linear regression and linear models.,STAT 244,1,linear-regression,provisional
+linear-regression-1,I want to understand linear regression and linear models.,COMPSCI 1820,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,COMPSCI 1710,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,APMTH 215,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,COMPSCI 1840,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,APCOMP 221,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,APCOMP 209B,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,COMPSCI 1450,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,COMPSCI 1251,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,COMPSCI 1810,,linear-regression,unjudged
+linear-regression-1,I want to understand linear regression and linear models.,COMPSCI 1210,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,STAT 139,2,linear-regression,provisional
+linear-regression-2,Where can I study inference with linear models?,STAT 244,1,linear-regression,provisional
+linear-regression-2,Where can I study inference with linear models?,COMPSCI 1820,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,COMPSCI 1710,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,APMTH 215,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,COMPSCI 1840,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,APCOMP 221,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,APCOMP 209B,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,COMPSCI 1450,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,COMPSCI 1251,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,COMPSCI 1810,,linear-regression,unjudged
+linear-regression-2,Where can I study inference with linear models?,COMPSCI 1210,,linear-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,STAT 139,1,logistic-regression,provisional
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,STAT 149,2,logistic-regression,provisional
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,STAT 244,2,logistic-regression,provisional
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,STAT 220,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,APMTH 215,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,COMPSCI 1210,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,COMPSCI 1520,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,COMPSCI 2822R,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,STAT 111,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,COMPSCI 2050,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,APCOMP 297R,,logistic-regression,unjudged
+logistic-regression-1,I want to model categorical outcomes with logistic regression.,COMPSCI 1090B,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,STAT 139,1,logistic-regression,provisional
+logistic-regression-2,Which class covers generalized linear models for classification?,STAT 149,2,logistic-regression,provisional
+logistic-regression-2,Which class covers generalized linear models for classification?,STAT 244,2,logistic-regression,provisional
+logistic-regression-2,Which class covers generalized linear models for classification?,STAT 220,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,APMTH 215,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,COMPSCI 1210,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,COMPSCI 1520,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,COMPSCI 2822R,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,STAT 111,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,COMPSCI 2050,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,APCOMP 297R,,logistic-regression,unjudged
+logistic-regression-2,Which class covers generalized linear models for classification?,COMPSCI 1090B,,logistic-regression,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,STAT 139,1,advanced-linear,provisional
+advanced-linear-1,I want the theory behind linear and generalized linear models.,STAT 149,1,advanced-linear,provisional
+advanced-linear-1,I want the theory behind linear and generalized linear models.,STAT 244,2,advanced-linear,provisional
+advanced-linear-1,I want the theory behind linear and generalized linear models.,APMTH 120,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,APCOMP 215,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,COMPSCI 2821R,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,APCOMP 299R,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,STAT 230,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,STAT 111,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,COMPSCI 1710,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,COMPSCI 2050,,advanced-linear,unjudged
+advanced-linear-1,I want the theory behind linear and generalized linear models.,COMPSCI 2823R,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,STAT 139,1,advanced-linear,provisional
+advanced-linear-2,Which advanced class studies linear model inference?,STAT 149,1,advanced-linear,provisional
+advanced-linear-2,Which advanced class studies linear model inference?,STAT 244,2,advanced-linear,provisional
+advanced-linear-2,Which advanced class studies linear model inference?,APMTH 120,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,APCOMP 215,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,COMPSCI 2821R,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,APCOMP 299R,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,STAT 230,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,STAT 111,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,COMPSCI 1710,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,COMPSCI 2050,,advanced-linear,unjudged
+advanced-linear-2,Which advanced class studies linear model inference?,COMPSCI 2823R,,advanced-linear,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,STAT 120,2,bayes-advanced,provisional
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,STAT 220,1,bayes-advanced,provisional
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,APCOMP 209A,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,APCOMP 297R,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,COMPSCI 2821R,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,APCOMP 209B,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,COMPSCI 1870,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,APMTH 205,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,APCOMP 275,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,COMPSCI 2050,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,COMPSCI 1810,,bayes-advanced,unjudged
+bayes-intro-1,I want an introduction to Bayesian inference and applications.,COMPSCI 1840,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,STAT 120,2,bayes-advanced,provisional
+bayes-intro-2,Where can I learn Bayesian models for the first time?,STAT 220,1,bayes-advanced,provisional
+bayes-intro-2,Where can I learn Bayesian models for the first time?,APCOMP 209A,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,APCOMP 297R,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,COMPSCI 2821R,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,APCOMP 209B,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,COMPSCI 1870,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,APMTH 205,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,APCOMP 275,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,COMPSCI 2050,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,COMPSCI 1810,,bayes-advanced,unjudged
+bayes-intro-2,Where can I learn Bayesian models for the first time?,COMPSCI 1840,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,STAT 120,1,bayes-advanced,provisional
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,STAT 220,2,bayes-advanced,provisional
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,COMPSCI 1650,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,COMPSCI 1251,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,COMPSCI 1200,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,STAT 111,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,STAT 139,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,COMPSCI 1840,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,COMPSCI 1870,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,APMTH 120,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,APCOMP 275,,bayes-advanced,unjudged
+bayes-advanced-1,I want advanced Bayesian regression and hierarchical models.,APCOMP 297R,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,STAT 120,1,bayes-advanced,provisional
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,STAT 220,2,bayes-advanced,provisional
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,COMPSCI 1650,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,COMPSCI 1251,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,COMPSCI 1200,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,STAT 111,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,STAT 139,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,COMPSCI 1840,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,COMPSCI 1870,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,APMTH 120,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,APCOMP 275,,bayes-advanced,unjudged
+bayes-advanced-2,Which course covers Bayesian mixtures and hierarchical inference?,APCOMP 297R,,bayes-advanced,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,STAT 131,2,forecasting,provisional
+forecasting-1,I want to forecast time series with ARIMA models.,STAT 139,1,forecasting,provisional
+forecasting-1,I want to forecast time series with ARIMA models.,COMPSCI 1520,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,COMPSCI 2823R,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,COMPSCI 1210,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,STAT 149,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,COMPSCI 1450,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,APMTH 120,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,APCOMP 209B,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,COMPSCI 1090B,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,STAT 220,,forecasting,unjudged
+forecasting-1,I want to forecast time series with ARIMA models.,APMTH 205,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,STAT 131,2,forecasting,provisional
+forecasting-2,Which course teaches temporal prediction and time series?,STAT 139,1,forecasting,provisional
+forecasting-2,Which course teaches temporal prediction and time series?,COMPSCI 1520,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,COMPSCI 2823R,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,COMPSCI 1210,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,STAT 149,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,COMPSCI 1450,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,APMTH 120,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,APCOMP 209B,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,COMPSCI 1090B,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,STAT 220,,forecasting,unjudged
+forecasting-2,Which course teaches temporal prediction and time series?,APMTH 205,,forecasting,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,APMTH 120,1,multivariate,provisional
+multivariate-1,I want to analyze multivariate data and covariance structure.,STAT 230,2,multivariate,provisional
+multivariate-1,I want to analyze multivariate data and covariance structure.,COMPSCI 1520,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,APCOMP 299R,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,COMPSCI 1251,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,COMPSCI 2823R,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,APCOMP 209B,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,COMPSCI 1090B,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,STAT 139,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,COMPSCI 1810,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,COMPSCI 2821R,,multivariate,unjudged
+multivariate-1,I want to analyze multivariate data and covariance structure.,COMPSCI 1870,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,APMTH 120,1,multivariate,provisional
+multivariate-2,Where can I study multivariate statistical inference?,STAT 230,2,multivariate,provisional
+multivariate-2,Where can I study multivariate statistical inference?,COMPSCI 1520,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,APCOMP 299R,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,COMPSCI 1251,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,COMPSCI 2823R,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,APCOMP 209B,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,COMPSCI 1090B,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,STAT 139,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,COMPSCI 1810,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,COMPSCI 2821R,,multivariate,unjudged
+multivariate-2,Where can I study multivariate statistical inference?,COMPSCI 1870,,multivariate,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,APCOMP 209A,1,data-visualization,provisional
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 1710,2,data-visualization,provisional
+data-visualization-1,I want to design clear visualizations of datasets.,APCOMP 221,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 1450,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 1840,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 1240,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 1870,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 2050,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,APMTH 226,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 1200,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,COMPSCI 1520,,data-visualization,unjudged
+data-visualization-1,I want to design clear visualizations of datasets.,APCOMP 275,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,APCOMP 209A,1,data-visualization,provisional
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 1710,2,data-visualization,provisional
+data-visualization-2,Which course teaches visual representation and data perception?,APCOMP 221,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 1450,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 1840,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 1240,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 1870,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 2050,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,APMTH 226,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 1200,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,COMPSCI 1520,,data-visualization,unjudged
+data-visualization-2,Which course teaches visual representation and data perception?,APCOMP 275,,data-visualization,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,APCOMP 215,1,data-systems,provisional
+data-systems-1,I want to understand large-scale data storage and processing systems.,COMPSCI 1650,2,data-systems,provisional
+data-systems-1,I want to understand large-scale data storage and processing systems.,COMPSCI 2823R,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,COMPSCI 1840,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,APMTH 215,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,STAT 120,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,APCOMP 221,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,COMPSCI 1090B,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,STAT 131,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,STAT 139,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,APCOMP 209A,,data-systems,unjudged
+data-systems-1,I want to understand large-scale data storage and processing systems.,STAT 220,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,APCOMP 215,1,data-systems,provisional
+data-systems-2,Which class covers modern data systems for big data?,COMPSCI 1650,2,data-systems,provisional
+data-systems-2,Which class covers modern data systems for big data?,COMPSCI 2823R,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,COMPSCI 1840,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,APMTH 215,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,STAT 120,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,APCOMP 221,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,COMPSCI 1090B,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,STAT 131,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,STAT 139,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,APCOMP 209A,,data-systems,unjudged
+data-systems-2,Which class covers modern data systems for big data?,STAT 220,,data-systems,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 1200,1,algorithms,provisional
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 1240,2,algorithms,provisional
+algorithms-1,I want to learn efficient algorithms and data structures.,STAT 120,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 1650,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 2823R,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 1210,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,APCOMP 297R,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,STAT 111,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,STAT 244,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 1870,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 1450,,algorithms,unjudged
+algorithms-1,I want to learn efficient algorithms and data structures.,COMPSCI 1820,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 1200,1,algorithms,provisional
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 1240,2,algorithms,provisional
+algorithms-2,Which course covers algorithm design and analysis?,STAT 120,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 1650,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 2823R,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 1210,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,APCOMP 297R,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,STAT 111,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,STAT 244,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 1870,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 1450,,algorithms,unjudged
+algorithms-2,Which course covers algorithm design and analysis?,COMPSCI 1820,,algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,COMPSCI 1200,2,theory-algorithms,provisional
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,COMPSCI 1210,2,theory-algorithms,provisional
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,COMPSCI 1240,1,theory-algorithms,provisional
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,STAT 111,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,COMPSCI 1251,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,COMPSCI 1840,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,APCOMP 221,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,APMTH 205,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,APCOMP 297R,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,STAT 149,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,COMPSCI 1450,,theory-algorithms,unjudged
+theory-algorithms-1,I want mathematical proofs of algorithmic limits.,APCOMP 209B,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,COMPSCI 1200,2,theory-algorithms,provisional
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,COMPSCI 1210,2,theory-algorithms,provisional
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,COMPSCI 1240,1,theory-algorithms,provisional
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,STAT 111,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,COMPSCI 1251,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,COMPSCI 1840,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,APCOMP 221,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,APMTH 205,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,APCOMP 297R,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,STAT 149,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,COMPSCI 1450,,theory-algorithms,unjudged
+theory-algorithms-2,Which theoretical computer science class emphasizes rigorous proofs?,APCOMP 209B,,theory-algorithms,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,COMPSCI 1240,1,graphs,provisional
+graphs-1,I want to study graph theory and graph connectivity.,COMPSCI 1251,2,graphs,provisional
+graphs-1,I want to study graph theory and graph connectivity.,STAT 131,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,COMPSCI 1820,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,APMTH 205,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,APMTH 226,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,STAT 230,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,COMPSCI 1090B,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,APCOMP 297R,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,STAT 244,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,STAT 220,,graphs,unjudged
+graphs-1,I want to study graph theory and graph connectivity.,APCOMP 209A,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",COMPSCI 1240,1,graphs,provisional
+graphs-2,"Which class covers graph minors, matchings, and graphs?",COMPSCI 1251,2,graphs,provisional
+graphs-2,"Which class covers graph minors, matchings, and graphs?",STAT 131,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",COMPSCI 1820,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",APMTH 205,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",APMTH 226,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",STAT 230,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",COMPSCI 1090B,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",APCOMP 297R,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",STAT 244,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",STAT 220,,graphs,unjudged
+graphs-2,"Which class covers graph minors, matchings, and graphs?",APCOMP 209A,,graphs,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 1450,2,network-systems,provisional
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 1650,1,network-systems,provisional
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 1251,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 1520,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,STAT 120,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 1820,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 2823R,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 2050,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,APMTH 226,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,APCOMP 215,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,STAT 131,,network-systems,unjudged
+network-systems-1,I want to study routing and traffic engineering in computer networks.,COMPSCI 2822R,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 1450,2,network-systems,provisional
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 1650,1,network-systems,provisional
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 1251,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 1520,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,STAT 120,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 1820,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 2823R,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 2050,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,APMTH 226,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,APCOMP 215,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,STAT 131,,network-systems,unjudged
+network-systems-2,Which class covers large-scale computer networking?,COMPSCI 2822R,,network-systems,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 1200,1,programming-languages,provisional
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 1520,2,programming-languages,provisional
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 2821R,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,APMTH 120,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 2822R,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,APCOMP 275,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,APCOMP 209B,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 1870,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 2823R,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,STAT 230,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 1450,,programming-languages,unjudged
+programming-languages-1,I want to understand programming language design and syntax.,COMPSCI 1240,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 1200,1,programming-languages,provisional
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 1520,2,programming-languages,provisional
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 2821R,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,APMTH 120,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 2822R,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,APCOMP 275,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,APCOMP 209B,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 1870,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 2823R,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,STAT 230,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 1450,,programming-languages,unjudged
+programming-languages-2,Which course studies programming language semantics?,COMPSCI 1240,,programming-languages,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 1820,1,reinforcement,provisional
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 1840,2,reinforcement,provisional
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 2823R,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,APCOMP 275,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 1810,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 1450,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,STAT 111,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,APMTH 226,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 1210,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 1251,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,STAT 139,,reinforcement,unjudged
+reinforcement-1,I want to learn reinforcement learning for sequential decisions.,COMPSCI 2822R,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 1820,1,reinforcement,provisional
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 1840,2,reinforcement,provisional
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 2823R,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,APCOMP 275,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 1810,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 1450,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,STAT 111,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,APMTH 226,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 1210,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 1251,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,STAT 139,,reinforcement,unjudged
+reinforcement-2,Which class studies agents learning from reward?,COMPSCI 2822R,,reinforcement,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,COMPSCI 1820,2,ai-planning,provisional
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,COMPSCI 1840,1,ai-planning,provisional
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,STAT 220,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,STAT 111,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,STAT 230,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,COMPSCI 1710,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,COMPSCI 1240,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,COMPSCI 1210,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,APCOMP 297R,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,APMTH 226,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,STAT 149,,ai-planning,unjudged
+ai-planning-1,I want to study planning and learning methods in artificial intelligence.,COMPSCI 2822R,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,COMPSCI 1820,2,ai-planning,provisional
+ai-planning-2,Which class combines AI planning with learning?,COMPSCI 1840,1,ai-planning,provisional
+ai-planning-2,Which class combines AI planning with learning?,STAT 220,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,STAT 111,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,STAT 230,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,COMPSCI 1710,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,COMPSCI 1240,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,COMPSCI 1210,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,APCOMP 297R,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,APMTH 226,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,STAT 149,,ai-planning,unjudged
+ai-planning-2,Which class combines AI planning with learning?,COMPSCI 2822R,,ai-planning,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,COMPSCI 1810,1,language-models,provisional
+language-models-1,I want to learn natural language processing and computational linguistics.,COMPSCI 1870,2,language-models,provisional
+language-models-1,I want to learn natural language processing and computational linguistics.,STAT 120,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,COMPSCI 1840,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,COMPSCI 1251,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,STAT 111,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,APMTH 215,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,COMPSCI 1710,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,STAT 131,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,APMTH 226,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,STAT 230,,language-models,unjudged
+language-models-1,I want to learn natural language processing and computational linguistics.,STAT 139,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,COMPSCI 1810,1,language-models,provisional
+language-models-2,Which course covers NLP and language technology?,COMPSCI 1870,2,language-models,provisional
+language-models-2,Which course covers NLP and language technology?,STAT 120,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,COMPSCI 1840,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,COMPSCI 1251,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,STAT 111,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,APMTH 215,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,COMPSCI 1710,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,STAT 131,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,APMTH 226,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,STAT 230,,language-models,unjudged
+language-models-2,Which course covers NLP and language technology?,STAT 139,,language-models,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,APMTH 226,2,neural-theory,provisional
+neural-theory-1,I want theory of artificial and biological neural networks.,COMPSCI 1810,1,neural-theory,provisional
+neural-theory-1,I want theory of artificial and biological neural networks.,COMPSCI 1090B,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,APCOMP 215,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,APCOMP 209A,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,APCOMP 297R,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,APCOMP 275,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,APMTH 215,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,COMPSCI 1710,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,COMPSCI 2050,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,STAT 220,,neural-theory,unjudged
+neural-theory-1,I want theory of artificial and biological neural networks.,COMPSCI 1840,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,APMTH 226,2,neural-theory,provisional
+neural-theory-2,Which class studies neural computation mathematically?,COMPSCI 1810,1,neural-theory,provisional
+neural-theory-2,Which class studies neural computation mathematically?,COMPSCI 1090B,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,APCOMP 215,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,APCOMP 209A,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,APCOMP 297R,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,APCOMP 275,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,APMTH 215,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,COMPSCI 1710,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,COMPSCI 2050,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,STAT 220,,neural-theory,unjudged
+neural-theory-2,Which class studies neural computation mathematically?,COMPSCI 1840,,neural-theory,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,COMPSCI 2821R,1,human-ai,provisional
+human-ai-1,I want to study how AI systems support human capabilities.,COMPSCI 2822R,2,human-ai,provisional
+human-ai-1,I want to study how AI systems support human capabilities.,STAT 120,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,COMPSCI 1450,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,COMPSCI 1820,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,STAT 111,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,STAT 230,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,APCOMP 209B,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,STAT 220,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,APMTH 205,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,COMPSCI 2050,,human-ai,unjudged
+human-ai-1,I want to study how AI systems support human capabilities.,APCOMP 297R,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,COMPSCI 2821R,1,human-ai,provisional
+human-ai-2,Which seminar examines human and AI collaboration?,COMPSCI 2822R,2,human-ai,provisional
+human-ai-2,Which seminar examines human and AI collaboration?,STAT 120,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,COMPSCI 1450,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,COMPSCI 1820,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,STAT 111,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,STAT 230,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,APCOMP 209B,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,STAT 220,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,APMTH 205,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,COMPSCI 2050,,human-ai,unjudged
+human-ai-2,Which seminar examines human and AI collaboration?,APCOMP 297R,,human-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,COMPSCI 2821R,2,compositional-ai,provisional
+compositional-ai-1,I want to read research on compositional AI systems.,COMPSCI 2823R,1,compositional-ai,provisional
+compositional-ai-1,I want to read research on compositional AI systems.,STAT 131,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,COMPSCI 2050,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,COMPSCI 1520,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,COMPSCI 1820,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,STAT 230,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,COMPSCI 1200,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,APCOMP 299R,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,STAT 149,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,COMPSCI 1650,,compositional-ai,unjudged
+compositional-ai-1,I want to read research on compositional AI systems.,APCOMP 221,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,COMPSCI 2821R,2,compositional-ai,provisional
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,COMPSCI 2823R,1,compositional-ai,provisional
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,STAT 131,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,COMPSCI 2050,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,COMPSCI 1520,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,COMPSCI 1820,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,STAT 230,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,COMPSCI 1200,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,APCOMP 299R,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,STAT 149,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,COMPSCI 1650,,compositional-ai,unjudged
+compositional-ai-2,Which seminar surveys compositional approaches to AI?,APCOMP 221,,compositional-ai,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,COMPSCI 2821R,1,modern-ml,provisional
+modern-ml-1,I want a research seminar on current machine learning topics.,COMPSCI 2823R,2,modern-ml,provisional
+modern-ml-1,I want a research seminar on current machine learning topics.,APCOMP 209B,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,STAT 111,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,COMPSCI 1810,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,APCOMP 275,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,APCOMP 209A,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,APMTH 226,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,APMTH 215,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,COMPSCI 1210,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,APMTH 120,,modern-ml,unjudged
+modern-ml-1,I want a research seminar on current machine learning topics.,COMPSCI 1870,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,COMPSCI 2821R,1,modern-ml,provisional
+modern-ml-2,Which course explores advanced modern ML research?,COMPSCI 2823R,2,modern-ml,provisional
+modern-ml-2,Which course explores advanced modern ML research?,APCOMP 209B,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,STAT 111,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,COMPSCI 1810,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,APCOMP 275,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,APCOMP 209A,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,APMTH 226,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,APMTH 215,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,COMPSCI 1210,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,APMTH 120,,modern-ml,unjudged
+modern-ml-2,Which course explores advanced modern ML research?,COMPSCI 1870,,modern-ml,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,APCOMP 221,2,fairness,provisional
+fairness-1,I want to examine fairness and ethics in data science.,COMPSCI 2822R,1,fairness,provisional
+fairness-1,I want to examine fairness and ethics in data science.,COMPSCI 1090B,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,COMPSCI 1200,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,APCOMP 209A,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,COMPSCI 2823R,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,APMTH 215,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,APMTH 120,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,APCOMP 215,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,COMPSCI 1870,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,COMPSCI 1820,,fairness,unjudged
+fairness-1,I want to examine fairness and ethics in data science.,APMTH 226,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,APCOMP 221,2,fairness,provisional
+fairness-2,Which class considers social impacts of data science?,COMPSCI 2822R,1,fairness,provisional
+fairness-2,Which class considers social impacts of data science?,COMPSCI 1090B,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,COMPSCI 1200,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,APCOMP 209A,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,COMPSCI 2823R,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,APMTH 215,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,APMTH 120,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,APCOMP 215,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,COMPSCI 1870,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,COMPSCI 1820,,fairness,unjudged
+fairness-2,Which class considers social impacts of data science?,APMTH 226,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,APCOMP 215,1,fairness,provisional
+privacy-1,I want to think critically about privacy in data-driven systems.,APCOMP 221,2,fairness,provisional
+privacy-1,I want to think critically about privacy in data-driven systems.,STAT 149,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,APCOMP 209B,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,COMPSCI 1251,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,COMPSCI 1200,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,APCOMP 297R,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,COMPSCI 2822R,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,COMPSCI 1840,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,APMTH 205,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,COMPSCI 1650,,fairness,unjudged
+privacy-1,I want to think critically about privacy in data-driven systems.,STAT 131,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,APCOMP 215,1,fairness,provisional
+privacy-2,Where can I study data science and privacy concerns?,APCOMP 221,2,fairness,provisional
+privacy-2,Where can I study data science and privacy concerns?,STAT 149,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,APCOMP 209B,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,COMPSCI 1251,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,COMPSCI 1200,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,APCOMP 297R,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,COMPSCI 2822R,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,COMPSCI 1840,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,APMTH 205,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,COMPSCI 1650,,fairness,unjudged
+privacy-2,Where can I study data science and privacy concerns?,STAT 131,,fairness,unjudged
+team-capstone-1,I want a group capstone project in computational science.,APCOMP 215,1,team-capstone,provisional
+team-capstone-1,I want a group capstone project in computational science.,APCOMP 297R,2,team-capstone,provisional
+team-capstone-1,I want a group capstone project in computational science.,STAT 220,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,COMPSCI 1210,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,APCOMP 209B,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,APCOMP 275,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,COMPSCI 1520,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,APMTH 226,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,STAT 244,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,STAT 111,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,COMPSCI 2050,,team-capstone,unjudged
+team-capstone-1,I want a group capstone project in computational science.,COMPSCI 1810,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,APCOMP 215,1,team-capstone,provisional
+team-capstone-2,Which class involves a team working on a real-world computational project?,APCOMP 297R,2,team-capstone,provisional
+team-capstone-2,Which class involves a team working on a real-world computational project?,STAT 220,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,COMPSCI 1210,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,APCOMP 209B,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,APCOMP 275,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,COMPSCI 1520,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,APMTH 226,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,STAT 244,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,STAT 111,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,COMPSCI 2050,,team-capstone,unjudged
+team-capstone-2,Which class involves a team working on a real-world computational project?,COMPSCI 1810,,team-capstone,unjudged
+independent-research-1,I want supervised independent research in applied computation.,APCOMP 297R,1,independent-research,provisional
+independent-research-1,I want supervised independent research in applied computation.,APCOMP 299R,2,independent-research,provisional
+independent-research-1,I want supervised independent research in applied computation.,COMPSCI 1210,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,COMPSCI 1710,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,COMPSCI 2050,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,COMPSCI 2821R,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,APCOMP 221,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,COMPSCI 1820,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,STAT 120,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,APCOMP 215,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,COMPSCI 1520,,independent-research,unjudged
+independent-research-1,I want supervised independent research in applied computation.,APCOMP 209A,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,APCOMP 297R,1,independent-research,provisional
+independent-research-2,Which course supports directed research or reading in computation?,APCOMP 299R,2,independent-research,provisional
+independent-research-2,Which course supports directed research or reading in computation?,COMPSCI 1210,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,COMPSCI 1710,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,COMPSCI 2050,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,COMPSCI 2821R,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,APCOMP 221,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,COMPSCI 1820,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,STAT 120,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,APCOMP 215,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,COMPSCI 1520,,independent-research,unjudged
+independent-research-2,Which course supports directed research or reading in computation?,APCOMP 209A,,independent-research,unjudged
+materials-modeling-1,I want to model materials using computational methods.,APCOMP 275,2,materials-modeling,provisional
+materials-modeling-1,I want to model materials using computational methods.,APMTH 205,1,materials-modeling,provisional
+materials-modeling-1,I want to model materials using computational methods.,COMPSCI 2821R,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,APMTH 120,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,COMPSCI 1251,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,STAT 230,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,COMPSCI 1840,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,STAT 220,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,COMPSCI 1210,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,APCOMP 209A,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,COMPSCI 1520,,materials-modeling,unjudged
+materials-modeling-1,I want to model materials using computational methods.,COMPSCI 1710,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,APCOMP 275,2,materials-modeling,provisional
+materials-modeling-2,Which course studies computational materials design?,APMTH 205,1,materials-modeling,provisional
+materials-modeling-2,Which course studies computational materials design?,COMPSCI 2821R,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,APMTH 120,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,COMPSCI 1251,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,STAT 230,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,COMPSCI 1840,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,STAT 220,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,COMPSCI 1210,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,APCOMP 209A,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,COMPSCI 1520,,materials-modeling,unjudged
+materials-modeling-2,Which course studies computational materials design?,COMPSCI 1710,,materials-modeling,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,APMTH 205,2,scientific-numerics,provisional
+scientific-numerics-1,I want numerical algorithms for scientific computing.,COMPSCI 2050,1,scientific-numerics,provisional
+scientific-numerics-1,I want numerical algorithms for scientific computing.,COMPSCI 1450,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,STAT 111,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,STAT 131,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,STAT 244,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,STAT 149,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,COMPSCI 2821R,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,COMPSCI 1200,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,COMPSCI 1870,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,COMPSCI 1240,,scientific-numerics,unjudged
+scientific-numerics-1,I want numerical algorithms for scientific computing.,STAT 220,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,APMTH 205,2,scientific-numerics,provisional
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,COMPSCI 2050,1,scientific-numerics,provisional
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,COMPSCI 1450,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,STAT 111,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,STAT 131,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,STAT 244,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,STAT 149,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,COMPSCI 2821R,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,COMPSCI 1200,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,COMPSCI 1870,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,COMPSCI 1240,,scientific-numerics,unjudged
+scientific-numerics-2,Which course teaches numerical methods for engineering computation?,STAT 220,,scientific-numerics,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,APMTH 205,1,mathematical-modeling,provisional
+mathematical-modeling-1,I want to build mathematical models for computational science.,APMTH 215,2,mathematical-modeling,provisional
+mathematical-modeling-1,I want to build mathematical models for computational science.,COMPSCI 1200,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,COMPSCI 2050,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,STAT 244,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,APCOMP 215,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,COMPSCI 1650,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,STAT 139,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,COMPSCI 1820,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,COMPSCI 1450,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,APCOMP 209A,,mathematical-modeling,unjudged
+mathematical-modeling-1,I want to build mathematical models for computational science.,STAT 131,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,APMTH 205,1,mathematical-modeling,provisional
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,APMTH 215,2,mathematical-modeling,provisional
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,COMPSCI 1200,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,COMPSCI 2050,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,STAT 244,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,APCOMP 215,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,COMPSCI 1650,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,STAT 139,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,COMPSCI 1820,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,COMPSCI 1450,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,APCOMP 209A,,mathematical-modeling,unjudged
+mathematical-modeling-2,Which course focuses on modeling scientific problems?,STAT 131,,mathematical-modeling,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,APMTH 205,1,parallel-computing,provisional
+parallel-computing-1,I want high-performance parallel computing for science.,COMPSCI 2050,2,parallel-computing,provisional
+parallel-computing-1,I want high-performance parallel computing for science.,APMTH 226,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,COMPSCI 1520,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,APCOMP 209B,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,COMPSCI 1650,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,STAT 131,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,APCOMP 275,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,STAT 139,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,APCOMP 221,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,APCOMP 297R,,parallel-computing,unjudged
+parallel-computing-1,I want high-performance parallel computing for science.,APCOMP 299R,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,APMTH 205,1,parallel-computing,provisional
+parallel-computing-2,Which class teaches scalable scientific computation?,COMPSCI 2050,2,parallel-computing,provisional
+parallel-computing-2,Which class teaches scalable scientific computation?,APMTH 226,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,COMPSCI 1520,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,APCOMP 209B,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,COMPSCI 1650,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,STAT 131,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,APCOMP 275,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,STAT 139,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,APCOMP 221,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,APCOMP 297R,,parallel-computing,unjudged
+parallel-computing-2,Which class teaches scalable scientific computation?,APCOMP 299R,,parallel-computing,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,COMPSCI 1810,2,ml-probabilistic,provisional
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,STAT 220,1,ml-probabilistic,provisional
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,COMPSCI 1200,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,APMTH 120,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,APCOMP 215,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,COMPSCI 2050,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,APCOMP 297R,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,COMPSCI 2823R,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,COMPSCI 1710,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,COMPSCI 1840,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,STAT 120,,ml-probabilistic,unjudged
+stochastic-learning-1,I want machine learning methods that reason under uncertainty.,STAT 244,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,COMPSCI 1810,2,ml-probabilistic,provisional
+stochastic-learning-2,Where can I study probabilistic machine learning?,STAT 220,1,ml-probabilistic,provisional
+stochastic-learning-2,Where can I study probabilistic machine learning?,COMPSCI 1200,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,APMTH 120,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,APCOMP 215,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,COMPSCI 2050,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,APCOMP 297R,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,COMPSCI 2823R,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,COMPSCI 1710,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,COMPSCI 1840,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,STAT 120,,ml-probabilistic,unjudged
+stochastic-learning-2,Where can I study probabilistic machine learning?,STAT 244,,ml-probabilistic,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,APCOMP 209A,1,data-visualization,provisional
+visual-storytelling-1,I want to communicate data patterns through visual design.,COMPSCI 1710,2,data-visualization,provisional
+visual-storytelling-1,I want to communicate data patterns through visual design.,STAT 149,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,APMTH 226,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,APCOMP 299R,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,COMPSCI 1650,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,COMPSCI 1450,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,STAT 220,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,APCOMP 297R,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,COMPSCI 2050,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,COMPSCI 1870,,data-visualization,unjudged
+visual-storytelling-1,I want to communicate data patterns through visual design.,STAT 139,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,APCOMP 209A,1,data-visualization,provisional
+visual-storytelling-2,Which class teaches effective charts and visual perception?,COMPSCI 1710,2,data-visualization,provisional
+visual-storytelling-2,Which class teaches effective charts and visual perception?,STAT 149,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,APMTH 226,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,APCOMP 299R,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,COMPSCI 1650,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,COMPSCI 1450,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,STAT 220,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,APCOMP 297R,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,COMPSCI 2050,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,COMPSCI 1870,,data-visualization,unjudged
+visual-storytelling-2,Which class teaches effective charts and visual perception?,STAT 139,,data-visualization,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,APCOMP 209B,1,ml-production,provisional
+real-world-ai-1,I want practical experience building maintainable AI applications.,APCOMP 215,2,ml-production,provisional
+real-world-ai-1,I want practical experience building maintainable AI applications.,COMPSCI 2821R,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,STAT 111,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,STAT 131,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,APCOMP 275,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,COMPSCI 1650,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,COMPSCI 2822R,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,APCOMP 299R,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,APMTH 120,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,COMPSCI 2823R,,ml-production,unjudged
+real-world-ai-1,I want practical experience building maintainable AI applications.,STAT 149,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,APCOMP 209B,1,ml-production,provisional
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,APCOMP 215,2,ml-production,provisional
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,COMPSCI 2821R,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,STAT 111,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,STAT 131,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,APCOMP 275,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,COMPSCI 1650,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,COMPSCI 2822R,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,APCOMP 299R,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,APMTH 120,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,COMPSCI 2823R,,ml-production,unjudged
+real-world-ai-2,Which class discusses real-world AI development beyond model training?,STAT 149,,ml-production,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,STAT 111,2,stat-inference,provisional
+experimental-design-1,I want a statistical foundation for analyzing experiments.,STAT 139,1,stat-inference,provisional
+experimental-design-1,I want a statistical foundation for analyzing experiments.,COMPSCI 1090B,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,APCOMP 221,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,COMPSCI 1820,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,STAT 149,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,APMTH 205,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,APCOMP 299R,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,STAT 120,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,APMTH 120,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,STAT 131,,stat-inference,unjudged
+experimental-design-1,I want a statistical foundation for analyzing experiments.,APCOMP 297R,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,STAT 111,2,stat-inference,provisional
+experimental-design-2,Which course covers basic inference for research data?,STAT 139,1,stat-inference,provisional
+experimental-design-2,Which course covers basic inference for research data?,COMPSCI 1090B,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,APCOMP 221,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,COMPSCI 1820,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,STAT 149,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,APMTH 205,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,APCOMP 299R,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,STAT 120,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,APMTH 120,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,STAT 131,,stat-inference,unjudged
+experimental-design-2,Which course covers basic inference for research data?,APCOMP 297R,,stat-inference,unjudged
+classification-models-1,I want statistical models for binary outcomes.,COMPSCI 1810,1,logistic-regression,provisional
+classification-models-1,I want statistical models for binary outcomes.,STAT 149,2,logistic-regression,provisional
+classification-models-1,I want statistical models for binary outcomes.,STAT 244,1,logistic-regression,provisional
+classification-models-1,I want statistical models for binary outcomes.,APCOMP 209A,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,STAT 120,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,APCOMP 299R,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,COMPSCI 1870,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,COMPSCI 1820,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,APMTH 215,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,APCOMP 221,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,STAT 220,,logistic-regression,unjudged
+classification-models-1,I want statistical models for binary outcomes.,APMTH 205,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,COMPSCI 1810,1,logistic-regression,provisional
+classification-models-2,Where can I learn logistic models for categorical responses?,STAT 149,2,logistic-regression,provisional
+classification-models-2,Where can I learn logistic models for categorical responses?,STAT 244,1,logistic-regression,provisional
+classification-models-2,Where can I learn logistic models for categorical responses?,APCOMP 209A,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,STAT 120,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,APCOMP 299R,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,COMPSCI 1870,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,COMPSCI 1820,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,APMTH 215,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,APCOMP 221,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,STAT 220,,logistic-regression,unjudged
+classification-models-2,Where can I learn logistic models for categorical responses?,APMTH 205,,logistic-regression,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,APMTH 120,2,linear-algebra,provisional
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,STAT 230,1,linear-algebra,provisional
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,APCOMP 275,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,APMTH 226,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,APMTH 215,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,STAT 120,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,COMPSCI 1810,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,COMPSCI 1251,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,STAT 139,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,APCOMP 215,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,COMPSCI 1200,,linear-algebra,unjudged
+matrix-methods-1,I want eigenvalues and matrix methods for data analysis.,STAT 131,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,APMTH 120,2,linear-algebra,provisional
+matrix-methods-2,Which course applies matrix algebra to large datasets?,STAT 230,1,linear-algebra,provisional
+matrix-methods-2,Which course applies matrix algebra to large datasets?,APCOMP 275,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,APMTH 226,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,APMTH 215,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,STAT 120,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,COMPSCI 1810,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,COMPSCI 1251,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,STAT 139,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,APCOMP 215,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,COMPSCI 1200,,linear-algebra,unjudged
+matrix-methods-2,Which course applies matrix algebra to large datasets?,STAT 131,,linear-algebra,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,COMPSCI 1820,1,reinforcement,provisional
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,COMPSCI 1840,2,reinforcement,provisional
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,COMPSCI 1450,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,COMPSCI 2050,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,APMTH 215,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,COMPSCI 1520,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,COMPSCI 1090B,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,STAT 244,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,STAT 139,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,COMPSCI 1240,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,APCOMP 299R,,reinforcement,unjudged
+ai-sequential-decisions-1,I want algorithms for choosing actions in uncertain environments.,STAT 149,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,COMPSCI 1820,1,reinforcement,provisional
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,COMPSCI 1840,2,reinforcement,provisional
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,COMPSCI 1450,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,COMPSCI 2050,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,APMTH 215,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,COMPSCI 1520,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,COMPSCI 1090B,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,STAT 244,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,STAT 139,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,COMPSCI 1240,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,APCOMP 299R,,reinforcement,unjudged
+ai-sequential-decisions-2,Where can I learn about sequential decision-making in AI?,STAT 149,,reinforcement,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,COMPSCI 1450,1,data-systems,provisional
+distributed-data-1,I want the systems foundations behind big-data applications.,COMPSCI 1650,2,data-systems,provisional
+distributed-data-1,I want the systems foundations behind big-data applications.,STAT 244,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,COMPSCI 1710,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,COMPSCI 1240,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,COMPSCI 2050,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,COMPSCI 1090B,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,STAT 149,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,APCOMP 215,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,APCOMP 299R,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,APCOMP 221,,data-systems,unjudged
+distributed-data-1,I want the systems foundations behind big-data applications.,APMTH 226,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,COMPSCI 1450,1,data-systems,provisional
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,COMPSCI 1650,2,data-systems,provisional
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,STAT 244,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,COMPSCI 1710,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,COMPSCI 1240,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,COMPSCI 2050,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,COMPSCI 1090B,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,STAT 149,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,APCOMP 215,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,APCOMP 299R,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,APCOMP 221,,data-systems,unjudged
+distributed-data-2,Where can I learn the infrastructure of modern data systems?,APMTH 226,,data-systems,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,COMPSCI 2821R,2,compositional-ai,provisional
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,COMPSCI 2822R,1,compositional-ai,provisional
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,COMPSCI 2823R,2,compositional-ai,provisional
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,APMTH 215,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,STAT 111,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,APCOMP 299R,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,APMTH 120,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,APCOMP 209B,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,APCOMP 215,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,COMPSCI 1820,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,COMPSCI 1240,,compositional-ai,unjudged
+research-papers-ml-1,I want to discuss papers about emerging AI methods.,APCOMP 297R,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,COMPSCI 2821R,2,compositional-ai,provisional
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,COMPSCI 2822R,1,compositional-ai,provisional
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,COMPSCI 2823R,2,compositional-ai,provisional
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,APMTH 215,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,STAT 111,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,APCOMP 299R,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,APMTH 120,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,APCOMP 209B,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,APCOMP 215,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,COMPSCI 1820,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,COMPSCI 1240,,compositional-ai,unjudged
+research-papers-ml-2,Which advanced course is based on machine learning research topics?,APCOMP 297R,,compositional-ai,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,APMTH 205,2,scientific-numerics,provisional
+scientific-simulation-1,I want to compute simulations for engineering and science.,APMTH 215,1,scientific-numerics,provisional
+scientific-simulation-1,I want to compute simulations for engineering and science.,COMPSCI 2050,2,scientific-numerics,provisional
+scientific-simulation-1,I want to compute simulations for engineering and science.,APCOMP 297R,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,COMPSCI 2823R,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,COMPSCI 1810,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,APCOMP 215,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,STAT 244,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,APMTH 120,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,COMPSCI 1870,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,STAT 111,,scientific-numerics,unjudged
+scientific-simulation-1,I want to compute simulations for engineering and science.,COMPSCI 1210,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,APMTH 205,2,scientific-numerics,provisional
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,APMTH 215,1,scientific-numerics,provisional
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,COMPSCI 2050,2,scientific-numerics,provisional
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,APCOMP 297R,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,COMPSCI 2823R,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,COMPSCI 1810,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,APCOMP 215,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,STAT 244,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,APMTH 120,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,COMPSCI 1870,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,STAT 111,,scientific-numerics,unjudged
+scientific-simulation-2,Which courses support numerical simulation of scientific systems?,COMPSCI 1210,,scientific-numerics,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,COMPSCI 1810,1,bayes-advanced,provisional
+bayes-applications-1,I want to use Bayesian models for real data problems.,STAT 120,2,bayes-advanced,provisional
+bayes-applications-1,I want to use Bayesian models for real data problems.,STAT 220,2,bayes-advanced,provisional
+bayes-applications-1,I want to use Bayesian models for real data problems.,APMTH 120,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,APCOMP 275,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,STAT 111,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,COMPSCI 1650,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,COMPSCI 2821R,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,APMTH 226,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,COMPSCI 1520,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,COMPSCI 1090B,,bayes-advanced,unjudged
+bayes-applications-1,I want to use Bayesian models for real data problems.,COMPSCI 1870,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,COMPSCI 1810,1,bayes-advanced,provisional
+bayes-applications-2,Which classes connect Bayesian inference with applications?,STAT 120,2,bayes-advanced,provisional
+bayes-applications-2,Which classes connect Bayesian inference with applications?,STAT 220,2,bayes-advanced,provisional
+bayes-applications-2,Which classes connect Bayesian inference with applications?,APMTH 120,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,APCOMP 275,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,STAT 111,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,COMPSCI 1650,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,COMPSCI 2821R,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,APMTH 226,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,COMPSCI 1520,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,COMPSCI 1090B,,bayes-advanced,unjudged
+bayes-applications-2,Which classes connect Bayesian inference with applications?,COMPSCI 1870,,bayes-advanced,unjudged
+language-applications-1,I want to build applications that process human language.,COMPSCI 1810,1,language-models,provisional
+language-applications-1,I want to build applications that process human language.,COMPSCI 1870,2,language-models,provisional
+language-applications-1,I want to build applications that process human language.,APMTH 120,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,COMPSCI 2822R,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,APCOMP 299R,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,APCOMP 297R,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,COMPSCI 2821R,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,COMPSCI 2823R,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,APMTH 215,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,COMPSCI 1710,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,COMPSCI 1200,,language-models,unjudged
+language-applications-1,I want to build applications that process human language.,COMPSCI 1251,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 1810,1,language-models,provisional
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 1870,2,language-models,provisional
+language-applications-2,Which course is relevant to text processing and NLP?,APMTH 120,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 2822R,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,APCOMP 299R,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,APCOMP 297R,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 2821R,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 2823R,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,APMTH 215,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 1710,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 1200,,language-models,unjudged
+language-applications-2,Which course is relevant to text processing and NLP?,COMPSCI 1251,,language-models,unjudged
