@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2026-11-05T22:20:40.884588Z",
+    "revision": "wayfind-api-00002-fbk",
+    "message": "2026-11-05 22:20:40,884 INFO wayfind.api: Serving dataset sha256-09fc6649582f"
+  },
+  {
+    "timestamp": "2026-11-05T22:20:47.166339Z",
+    "revision": "wayfind-api-00002-fbk",
+    "method": "POST",
+    "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app/search",
+    "status": 200
+  },
+  {
+    "timestamp": "2026-11-05T22:20:49.684613Z",
+    "revision": "wayfind-api-00002-fbk",
+    "message": "2026-11-05 22:20:49,685 INFO wayfind.api: search dataset_version=sha256-09fc6649582f query_chars=42 top_k=3 results=['COMPSCI 1810', 'STAT 111', 'COMPSCI 2823R'] latency_ms=2514"
+  },
+  {
+    "timestamp": "2026-11-05T22:20:49.731060Z",
+    "revision": "wayfind-api-00002-fbk",
+    "method": "POST",
+    "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app/search",
+    "status": 422
+  }
+]

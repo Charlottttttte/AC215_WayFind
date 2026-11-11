@@ -1,0 +1,79 @@
+{
+  "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app",
+  "health": {
+    "status": "ok",
+    "component": "backend",
+    "dataset_version": "sha256-09fc6649582f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "courses": 36,
+    "chunks": 46
+  },
+  "request": {
+    "query": "machine learning and statistical inference",
+    "top_k": 3
+  },
+  "response": {
+    "dataset_version": "sha256-09fc6649582f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "results": [
+      {
+        "course_id": "COMPSCI 1810",
+        "title": "Machine Learning",
+        "term": "2026 Spring",
+        "description": "Introduction to machine learning, providing a probabilistic view on artificial intelligence and reasoning under uncertainty. Topics include: supervised learning, ensemble methods and boosting, neural networks, support vector machines, kernel methods, clustering and unsupervised learning, maximum likelihood, graphical models, hidden Markov models, inference methods, and computational learning theory. Students should feel comfortable with multivariate calculus, linear algebra, probability theory, and complexity theory. Students will be required to produce non-trivial programs in Python. Notes: This course was previously numbered CS 181. Course site: https://locator.tlt.harvard.edu/course/colgsas-148156/2025/spring/12095",
+        "context": "Introduction to machine learning, providing a probabilistic view on artificial intelligence and reasoning under uncertainty. Topics include: supervised learning, ensemble methods and boosting, neural networks, support vector machines, kernel methods, clustering and unsupervised learning, maximum likelihood, graphical models, hidden Markov models, inference methods, and computational learning theory. Students should feel comfortable with multivariate calculus, linear algebra, probability theory, and complexity theory. Students will be required to produce non-trivial programs in Python.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/COMPSCI/1810/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-148156/2025/spring/12095"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.61,
+        "chunk_id": "COMPSCI 1810#0",
+        "requirement_area": "Data Science/Machine Learning",
+        "harvard_course_id": "148156"
+      },
+      {
+        "course_id": "STAT 111",
+        "title": "Introduction to Statistical Inference",
+        "term": "2027 Spring",
+        "description": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data. Notes: The following STAT 111 sections will meet in Maxwell-Dworkin in Spring 2026: D001: M 10:30-11:45am MD 234 D008: T 3-4:15pm MD 234 D014: Th 3-4:15pm MD 234 D017: F 1:30-2:45pm MD 234 Course site: https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018",
+        "context": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/111/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.5804,
+        "chunk_id": "STAT 111#0",
+        "requirement_area": "Data Science/Machine Learning",
+        "harvard_course_id": "111036"
+      },
+      {
+        "course_id": "COMPSCI 2823R",
+        "title": "Advanced Topics in Modern Machine Learning",
+        "term": "2025 Fall",
+        "description": "This course explores active research in machine learning and AI, and topics may include probabilistic machine learning, generative AI models and their evaluation, causality, and applications. Students will gain broad exposure to these areas through recent papers, reflecting instructor interests. The course involves student-led weekly discussions of chosen papers, emphasizing motivation, context, and innovation. An instructor will facilitate group discussions and guide presentations. Students will also complete an in-depth course project on a chosen subject. Notes: Interested students should complete the Google form on the course\u2019s Canvas website. Course site: https://locator.tlt.harvard.edu/course/colgsas-227599/2025/fall/24801",
+        "context": "This course explores active research in machine learning and AI, and topics may include probabilistic machine learning, generative AI models and their evaluation, causality, and applications. Students will gain broad exposure to these areas through recent papers, reflecting instructor interests. The course involves student-led weekly discussions of chosen papers, emphasizing motivation, context, and innovation. An instructor will facilitate group discussions and guide presentations. Students will also complete an in-depth course project on a chosen subject.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/COMPSCI/2823R/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-227599/2025/fall/24801"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.5611,
+        "chunk_id": "COMPSCI 2823R#0",
+        "requirement_area": "Computer Science elective",
+        "harvard_course_id": "227599"
+      }
+    ]
+  },
+  "invalid_input_status": 422
+}

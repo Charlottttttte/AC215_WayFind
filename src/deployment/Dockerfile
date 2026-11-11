@@ -1,0 +1,22 @@
+# Build from the repository root. No local volumes or separately running indexer.
+FROM ghcr.io/astral-sh/uv:0.9.5 AS uv
+FROM python:3.12.12-slim
+COPY --from=uv /uv /uvx /bin/
+RUN useradd --uid 10001 --create-home app && mkdir /index /data && chown 10001:10001 /index /data
+WORKDIR /app
+COPY src/api-service/pyproject.toml src/api-service/uv.lock ./
+RUN uv sync --frozen --no-dev
+COPY src/api-service/wayfind_retrieval ./wayfind_retrieval
+COPY src/data-collector/scripts/prepare_snapshot.py /tmp/prepare_snapshot.py
+COPY data/scraped_sheet1.csv /tmp/snapshot.csv
+ENV HOME=/home/app HOST=0.0.0.0 PORT=8080 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    WAYFIND_DATA_PATH=/data/scraped_sheet1.csv WAYFIND_INDEX_DIR=/index WAYFIND_EMBEDDER=minilm \
+    OMP_NUM_THREADS=1
+USER 10001:10001
+RUN /app/.venv/bin/python /tmp/prepare_snapshot.py --source /tmp/snapshot.csv --out-dir /data
+# The existing MiniLM implementation verifies its downloaded model. Model cache and
+# the resulting index remain in this same image; no model download at startup.
+RUN /app/.venv/bin/python -m wayfind_retrieval.index
+RUN /app/.venv/bin/python -c "from wayfind_retrieval.cloud import create_cloud_app; create_cloud_app()"
+EXPOSE 8080
+CMD ["/app/.venv/bin/python", "-m", "wayfind_retrieval.cloud"]
