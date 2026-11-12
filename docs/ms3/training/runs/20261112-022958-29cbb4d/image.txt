@@ -1,0 +1,1 @@
+us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:979b38c46a0b0d9ad24186c64b7da4cf5040c67ac144c6d4b9049e0f58c0e21b
