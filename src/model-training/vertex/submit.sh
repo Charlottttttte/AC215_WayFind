@@ -45,9 +45,10 @@ IMAGE_BY_DIGEST="${IMAGE%:*}@$DIGEST"
 echo "$IMAGE_BY_DIGEST" > "$EVIDENCE/image.txt"
 
 # 3. Job spec (JSON is valid YAML for --config).
-WANDB_ENV=""
+WANDB_ENV=""  # Vertex AI rejects empty env values, so optional ones are added only when set
+[[ -z "${WANDB_ENTITY:-}" ]] || WANDB_ENV=",{\"name\":\"WANDB_ENTITY\",\"value\":\"$WANDB_ENTITY\"}"
 if gcloud secrets describe "$WANDB_SECRET" --project="$PROJECT_ID" >/dev/null 2>&1; then
-  WANDB_ENV=",{\"name\":\"WANDB_API_KEY_SECRET\",\"value\":\"projects/$PROJECT_ID/secrets/$WANDB_SECRET/versions/latest\"}"
+  WANDB_ENV="$WANDB_ENV,{\"name\":\"WANDB_API_KEY_SECRET\",\"value\":\"projects/$PROJECT_ID/secrets/$WANDB_SECRET/versions/latest\"}"
 fi
 cat > "$EVIDENCE/job-spec.yaml" <<EOF
 {
@@ -63,7 +64,6 @@ cat > "$EVIDENCE/job-spec.yaml" <<EOF
                "--export-dir", "/gcs/$BUCKET/models/$TAG",
                "--run-name", "vertex-$TAG"],
       "env": [{"name": "WANDB_PROJECT", "value": "${WANDB_PROJECT:-wayfind-ranker}"},
-              {"name": "WANDB_ENTITY", "value": "${WANDB_ENTITY:-}"},
               {"name": "WANDB_RUN_GROUP", "value": "vertex"}$WANDB_ENV]
     }
   }],
