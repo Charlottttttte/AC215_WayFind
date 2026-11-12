@@ -6,25 +6,33 @@ Owner: Shravya. The code and how-to are in [src/model-training](../../../src/mod
 
 | | |
 |---|---|
-| Vertex AI CustomJob | `projects/629812124305/locations/us-central1/customJobs/4301857188046962688` (`wayfind-ranker-20261112-022958-29cbb4d`) |
-| State | `JOB_STATE_SUCCEEDED`. Created 02:31:33Z, started 02:46:10Z (first-use provisioning), ended 02:49:42Z on 2026-11-12. Training took about 3.5 min. |
+| Vertex AI CustomJob | `projects/629812124305/locations/us-central1/customJobs/1396613215927926784` (`wayfind-ranker-20261112-032457-66262ba`) |
+| State | `JOB_STATE_SUCCEEDED`. Created 03:25:59Z, started 03:29:01Z, ended 03:31:33Z on 2026-11-12 (about 2.5 min of training). |
 | Project / region / machine | `macro-truck-514502-n9` / `us-central1` / `n1-standard-4` (CPU) |
 | Runtime identity | `wayfind-training@macro-truck-514502-n9.iam.gserviceaccount.com` |
-| Image (by digest) | `us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:979b38c4…e21b` |
-| Code | commit `29cbb4db204730e13112c6eb396abad72ff96b52`, clean tree (baked into the image) |
-| Labels | `ms3-labels-v0.1` (John). Split files are hashed in [split_manifest.json](runs/20261112-022958-29cbb4d/split_manifest.json). |
+| Image (by digest) | `us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:e682401b…5e2f` |
+| Code | commit `66262ba7ea165cd623a6a5a25dc19d13d21265e8`, clean tree (baked into the image) |
+| Labels | `ms3-labels-v0.1` (John). Split files are hashed in [split_manifest.json](runs/20261112-032457-66262ba/split_manifest.json). |
 | Courses | `data/scraped_sheet1.csv`, dataset `sha256-09fc6649582f` (36 courses, 46 chunks) |
 | Embeddings | `all-MiniLM-L6-v2 (onnx)`, frozen |
-| Model artifact | `gs://macro-truck-514502-n9-wayfind/models/20261112-022958-29cbb4d/model/ranker.json`, with a copy in [runs/…/model/ranker.json](runs/20261112-022958-29cbb4d/model/ranker.json) |
+| Model artifact | `gs://macro-truck-514502-n9-wayfind/models/20261112-032457-66262ba/model/ranker.json`; also W&B artifact `wayfind-ranker:v0`, and a copy in [runs/…/model/ranker.json](runs/20261112-032457-66262ba/model/ranker.json) |
 | Model version | `linear-ms3-labels-v0.1-e0c44f31f1` |
-| W&B | [run `khcz01iu`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/khcz01iu) (`vertex-20261112-022958-29cbb4d`) in project `wayfind-ranker`. Logged offline on Vertex AI (no key in Secret Manager yet) and uploaded with `wandb sync` on 2026-11-12. |
+| W&B | [run `76k7ri53`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/76k7ri53) (`vertex-20261112-032457-66262ba`), project `wayfind-ranker`. Logged **online** from the job: the key is read from Secret Manager (`wandb-api-key`) by the job's service account. |
 
-Everything the job produced is in [runs/20261112-022958-29cbb4d/](runs/20261112-022958-29cbb4d/):
+Everything the job produced is in [runs/20261112-032457-66262ba/](runs/20261112-032457-66262ba/):
 - the job spec and job record (`job-spec.yaml`, `job.json`);
 - the Cloud Build record (`build.json`);
 - the training log from Cloud Logging (`job-logs.txt`);
 - `training_report.json`, with every grid point and the provenance;
 - `evaluation_report.json`, with per-query test rankings.
+
+An earlier Vertex run, [runs/20261112-022958-29cbb4d/](runs/20261112-022958-29cbb4d/) (commit `29cbb4d`, W&B
+[`khcz01iu`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/khcz01iu)),
+is kept as a reproducibility check. It logged offline and was uploaded with `wandb sync`. Two problems with it,
+both fixed in the run above:
+- its model artifact was lost, because offline W&B stages artifact files outside the run folder and that
+  staging folder disappeared with the container;
+- its run summary showed the last grid step's settings rather than the selected model's.
 
 ## Results
 
@@ -78,6 +86,8 @@ behind a config switch.
 - **Same inputs, same platform → identical model.** Training is Newton's method from zero
   weights with no sampling, and `test_training_is_reproducible` checks that two runs give the same
   `model_version` and metrics.
+- **Two Vertex runs, different commits (training code unchanged):** identical `model_version`
+  (`…e0c44f31f1`), selection and metrics.
 - **Local Mac (ARM) vs Vertex (Linux x86):** the same commit gave **identical metrics and
   selection**, and the weights differ by at most 5×10⁻⁸. ONNX Runtime's MiniLM output
   differs at about the 8th decimal across CPU architectures, so the content-hash version also differs
@@ -97,7 +107,7 @@ Or locally in about 30 s, with no cloud needed: see [src/model-training/README.m
 ## Monitoring and logs
 
 - Live: `gcloud ai custom-jobs stream-logs <job> --region=us-central1 --project=<project>`.
-- Cloud Logging filter: `resource.type="ml_job" AND resource.labels.job_id="4301857188046962688"`.
+- Cloud Logging filter: `resource.type="ml_job" AND resource.labels.job_id="1396613215927926784"`.
 - The job logs the index build, feature computation, each grid point's validation metrics,
   the selected configuration, the export location and the final summary.
 - Earlier attempts that failed before training, kept for the record:
@@ -108,13 +118,10 @@ Or locally in about 30 s, with no cloud needed: see [src/model-training/README.m
 
 ## Pending
 
-- [x] W&B run uploaded (`wandb sync` of the offline run, which is gitignored locally and also in the bucket
-      under `models/<tag>/wandb/`).
-- [ ] **W&B screenshots** of the run page (config, `grid_results` table, test summary, `wayfind-ranker`
-      artifact) into `docs/ms3/screenshots/`. The W&B project may be private, so the screenshots
-      are the evidence teaching staff can always see.
-- [ ] Optional: store the W&B key in Secret Manager (`wandb-api-key`), rerun `setup.sh`, then
-      `submit.sh`, so the Vertex run logs to W&B online by itself.
+- [ ] **W&B screenshots** of [run `76k7ri53`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/76k7ri53):
+      the Overview (config + `selected/*` and `test/*` summary) and the Artifacts tab (`wayfind-ranker:v0`),
+      saved to `docs/ms3/screenshots/`. The W&B project may be private, so the screenshots are the
+      evidence teaching staff can always see.
 - [ ] Akshaya: wire `Reranker` into `/search` and return `model_version` in responses.
 - [ ] Tavish: run train → evaluate as Vertex AI Pipeline steps after John's preprocess step
       (component arguments are in the training README), and deploy with this artifact.
