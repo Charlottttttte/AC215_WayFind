@@ -73,11 +73,32 @@ Learned weights on standardized features: `chunk_cos` 0.37, `title_cos` 0.36,
 training pairs almost perfectly (pair accuracy 0.9996) but scored lower on validation (≤ 0.807),
 so it overfits and wasn't selected.
 
+### Cross-validation check: code or data?
+
+With only 5 test groups, one question is whether the test loss comes from a bug or from the data.
+[`wayfind_training.crossval`](../../../src/model-training/wayfind_training/crossval.py) runs two checks
+with the selected settings (base features, L2 0.1, unjudged weight 0.25). The test split is not used.
+Results are in [crossval_report.json](crossval_report.json).
+
+| Check | Queries (groups) | Baseline NDCG@5 | Reranker NDCG@5 | Δ, 95% group-bootstrap interval | Reranker better / worse / tied |
+|---|---|---|---|---|---|
+| Train queries, in-sample | 64 (23) | 0.811 | **0.828** | +0.018 [−0.012, +0.048] | 19 / 8 / 37 |
+| 5-fold grouped CV over train + validation | 76 (28) | 0.814 | **0.829** | +0.015 [−0.012, +0.040] | 19 / 11 / 46 |
+
+MRR in CV: baseline 0.962, reranker 0.982.
+
+- The reranker improves on the queries it was fit on. A broken model (wrong signs, misaligned
+  features, scoring bug) would not, and the unit tests also check that a chunk-cosine-only model
+  reproduces the baseline order exactly. **So the test result is not explained by a code bug.**
+- On 28 held-out scenario groups the reranker is slightly *better*. On the 5 test groups it is slightly
+  *worse*. Both intervals include zero.
+
 ### What this means
 
-**The trained reranker doesn't improve on the MS2 embedding baseline.** On test it's
-slightly worse, and the interval's upper end is 0, so we can't claim even a tie with
-confidence. Why:
+**The trained reranker is on par with the MS2 embedding baseline: no reliable improvement.**
+Cross-validation leans slightly positive (+0.015 NDCG@5) and the held-out test leans slightly
+negative (−0.036). Neither difference is distinguishable from zero. The official test numbers above
+remain the headline result, because the cross-validation was run after seeing them. Why the gain is small:
 
 - **The baseline is already strong on these labels.** Hit@5 is 1.0 for both systems, so every test
   query already has a relevant course in the top 5. The only room left is the order within the top 5.
@@ -87,8 +108,9 @@ confidence. Why:
   little room for a reranker. The metrics measure agreement with the LLM's judgments, not real
   student relevance; human-reviewed labels (`review_status = reviewed`) would make the comparison
   stronger.
-- **The data is small.** About 210 judged pairs, all graded 1 or 2 (no verified negatives),
-  and the test set has just 5 scenario groups. Changes of ±0.03 come down to 3–4 queries.
+- **The data is small, and so is the test set.** About 210 judged pairs, all graded 1 or 2 (no verified
+  negatives), and the test set has just 5 scenario groups. Changes of ±0.03 come down to 3–4 queries,
+  which is why test and cross-validation point in opposite directions.
 - **Error analysis** (from `evaluation_report.json`). The ranker loses on applied-AI and
   production queries (`ml-production-*`, `real-world-ai-*`, `language-models-1`), where it promotes
   research seminars (COMPSCI 2821R/2822R/2823R) whose titles share words like "AI" and "machine

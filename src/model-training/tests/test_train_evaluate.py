@@ -149,3 +149,19 @@ def test_tracker_summary_reports_selected_model_not_last_grid_step(splits_dir, t
     assert all(all(key.startswith("grid/") for key in step) for step in logged)
     assert {key[len("selected/"):]: value for key, value in summary.items() if key.startswith("selected/")} == report["selected"]
     assert summary["model_version"] == report["model_version"]
+
+
+def test_grouped_crossval_scores_every_pooled_query_once(splits_dir, tmp_path):
+    from wayfind_training import crossval
+
+    report_path = tmp_path / "cv.json"
+    crossval.main(["--splits", str(splits_dir), "--courses", str(COURSES), "--index-dir", str(tmp_path / "index"),
+                   "--embedder", "hashing", "--min-score", "0", "--candidate-k", "4", "--folds", "3",
+                   "--out", str(report_path)])
+    report = json.loads(report_path.read_text())
+    cv = report["grouped_cv"]
+    # train (4 queries) + validation (1) are pooled; test is never touched.
+    assert cv["queries"] == 5 and cv["groups"] == 3
+    assert sorted(r["query_id"] for r in report["per_query"]) == ["bayes-1", "bayes-2", "nlp-1", "nlp-2", "team-1"]
+    assert sum(cv["per_query_ndcg"].values()) == 5
+    assert report["train_in_sample"]["queries"] == 4

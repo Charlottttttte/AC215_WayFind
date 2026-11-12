@@ -81,6 +81,9 @@ Outputs in `--out`:
 | `evaluation_report.json` | test comparison with per-query rankings, label coverage and the bootstrap interval |
 | `wandb/` | the W&B run (offline runs: upload with `wandb sync <dir>`) |
 
+Grouped cross-validation over train + validation (a second check besides the small test split; it doesn't touch test):
+`PYTHONPATH=../api-service uv run python -m wayfind_training.crossval --splits /tmp/wayfind-splits --courses ../../data/scraped_sheet1.csv --out /tmp/crossval.json`
+
 Tests (hashing embedder, offline, about 4 s): `uv run pytest --cov`. The shared loader's tests are
 in `src/api-service/tests/test_ranker.py`.
 
