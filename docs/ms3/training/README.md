@@ -34,6 +34,23 @@ both fixed in the run above:
   staging folder disappeared with the container;
 - its run summary showed the last grid step's settings rather than the selected model's.
 
+## W&B screenshots (run `76k7ri53`)
+
+Captured on 2026-11-12, because the W&B project may not be visible to teaching staff.
+
+| Screenshot | What it shows |
+|---|---|
+| [Overview 1](../screenshots/wandb-run-overview-1.png) | the run ran on Vertex AI: hostname `cmle-training-workerpool0-…`, Linux x86, `/app/.venv/bin/python` |
+| [Overview 2](../screenshots/wandb-run-overview-2.png) | the exact command (`/gcs/...` inputs and outputs) and config `code.commit = 66262ba…`, `dirty: false` |
+| [Overview 3](../screenshots/wandb-run-overview-3.png) | data versions and the grid in the config; `model_version` and the `selected/*` model in the summary |
+| [Overview 4](../screenshots/wandb-run-overview-4.png) | the run's output artifacts, including `wayfind-ranker:v0` (type `model`) |
+| [Model artifact](../screenshots/wandb-model-artifact.png) | `wayfind-ranker` v0: 3 files, 23.9 KB, created by `vertex-20261112-032457-66262ba` |
+| [Grid results](../screenshots/wandb-grid-results.png) | every grid point's train loss, pair accuracy and validation Hit@5 / MRR / NDCG@5 |
+| [Grid charts](../screenshots/wandb-grid-charts.png) | the same grid metrics plotted by grid step |
+| [Test per query](../screenshots/wandb-test-per-query.png) | test-set rankings and NDCG@5 for the baseline vs the reranker, per query |
+
+![W&B run overview: config and selected model](../screenshots/wandb-run-overview-3.png)
+
 ## Results
 
 The selected model uses the base features, L2 = 0.1, and unjudged-pair weight 0.25. It was refit on train + validation.
@@ -118,10 +135,7 @@ Or locally in about 30 s, with no cloud needed: see [src/model-training/README.m
 
 ## Pending
 
-- [ ] **W&B screenshots** of [run `76k7ri53`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/76k7ri53):
-      the Overview (config + `selected/*` and `test/*` summary) and the Artifacts tab (`wayfind-ranker:v0`),
-      saved to `docs/ms3/screenshots/`. The W&B project may be private, so the screenshots are the
-      evidence teaching staff can always see.
+- [x] W&B screenshots: see [W&B screenshots](#wb-screenshots-run-76k7ri53).
 - [ ] Akshaya: wire `Reranker` into `/search` and return `model_version` in responses.
 - [ ] Tavish: run train → evaluate as Vertex AI Pipeline steps after John's preprocess step
       (component arguments are in the training README), and deploy with this artifact.
