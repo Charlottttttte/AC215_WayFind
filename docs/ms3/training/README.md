@@ -17,7 +17,7 @@ Owner: Shravya. The code and how-to are in [src/model-training](../../../src/mod
 | Embeddings | `all-MiniLM-L6-v2 (onnx)`, frozen |
 | Model artifact | `gs://macro-truck-514502-n9-wayfind/models/20261112-022958-29cbb4d/model/ranker.json`, with a copy in [runs/…/model/ranker.json](runs/20261112-022958-29cbb4d/model/ranker.json) |
 | Model version | `linear-ms3-labels-v0.1-e0c44f31f1` |
-| W&B | project `wayfind-ranker`, run `khcz01iu` (`vertex-20261112-022958-29cbb4d`). Logged offline because the W&B key isn't in Secret Manager yet; see [Pending](#pending). |
+| W&B | [run `khcz01iu`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/khcz01iu) (`vertex-20261112-022958-29cbb4d`) in project `wayfind-ranker`. Logged offline on Vertex AI (no key in Secret Manager yet) and uploaded with `wandb sync` on 2026-11-12. |
 
 Everything the job produced is in [runs/20261112-022958-29cbb4d/](runs/20261112-022958-29cbb4d/):
 - the job spec and job record (`job-spec.yaml`, `job.json`);
@@ -108,11 +108,11 @@ Or locally in about 30 s, with no cloud needed: see [src/model-training/README.m
 
 ## Pending
 
-- [ ] **W&B screenshot.** Run `wandb login`, then
-      `wandb sync docs/ms3/training/runs/20261112-022958-29cbb4d/wandb/offline-run-*`
-      (the folder is gitignored; it's also in the bucket under `models/<tag>/wandb/`). Screenshot the
-      run page (config, `grid_results` table, test summary, `wayfind-ranker` artifact) into
-      `docs/ms3/screenshots/`.
+- [x] W&B run uploaded (`wandb sync` of the offline run, which is gitignored locally and also in the bucket
+      under `models/<tag>/wandb/`).
+- [ ] **W&B screenshots** of the run page (config, `grid_results` table, test summary, `wayfind-ranker`
+      artifact) into `docs/ms3/screenshots/`. The W&B project may be private, so the screenshots
+      are the evidence teaching staff can always see.
 - [ ] Optional: store the W&B key in Secret Manager (`wandb-api-key`), rerun `setup.sh`, then
       `submit.sh`, so the Vertex run logs to W&B online by itself.
 - [ ] Akshaya: wire `Reranker` into `/search` and return `model_version` in responses.

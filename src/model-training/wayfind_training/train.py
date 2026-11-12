@@ -105,7 +105,7 @@ def train(args: argparse.Namespace) -> dict:
                "train_pair_accuracy": round(stats["pair_accuracy"], 4),
                **{f"val_{key}": value for key, value in report["ranker"].items()}}
         results.append(row)
-        tracker.log({"grid_step": step, **row})
+        tracker.log({"grid/step": step, **{f"grid/{key}": value for key, value in row.items()}})
         log.info("grid %s", row)
     baseline_val = report["baseline"]  # identical for every grid point: same candidates, retrieval order
 
@@ -131,7 +131,9 @@ def train(args: argparse.Namespace) -> dict:
         "test": {key: test[key] for key in ("queries", "baseline", "ranker", "delta", "delta_bootstrap", "label_coverage")},
         "weights": dict(zip(model.feature_names[: len(BASE_FEATURES)], model.weights[: len(BASE_FEATURES)])),
     }
+    # Explicit keys, so the run page shows the *selected* model, not the last grid step.
     tracker.summary({"model_version": model.model_version,
+                     **{f"selected/{key}": value for key, value in best.items()},
                      **{f"test/baseline_{k}": v for k, v in test["baseline"].items()},
                      **{f"test/ranker_{k}": v for k, v in test["ranker"].items()},
                      **{f"val/baseline_{k}": v for k, v in baseline_val.items()},

@@ -138,3 +138,14 @@ def test_offline_wandb_run_is_written(splits_dir, tmp_path, monkeypatch, mode):
     assert report["tracking"]["mode"] == "offline"
     assert report["tracking"]["run_id"]
     assert list((tmp_path / "run" / "wandb").glob("offline-run-*"))
+
+
+def test_tracker_summary_reports_selected_model_not_last_grid_step(splits_dir, tmp_path, monkeypatch):
+    logged, summary = [], {}
+    monkeypatch.setattr(train.Tracker, "__init__", lambda self, *a, **k: setattr(self, "run", None) or setattr(self, "mode", "disabled"))
+    monkeypatch.setattr(train.Tracker, "log", lambda self, metrics: logged.append(metrics))
+    monkeypatch.setattr(train.Tracker, "summary", lambda self, metrics: summary.update(metrics))
+    report = run_training(splits_dir, tmp_path / "run")
+    assert all(all(key.startswith("grid/") for key in step) for step in logged)
+    assert {key[len("selected/"):]: value for key, value in summary.items() if key.startswith("selected/")} == report["selected"]
+    assert summary["model_version"] == report["model_version"]
