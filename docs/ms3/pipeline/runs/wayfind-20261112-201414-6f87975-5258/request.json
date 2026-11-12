@@ -1,0 +1,147 @@
+{
+  "displayName": "wayfind-20261112-201414-6f87975-5258",
+  "pipelineSpec": {
+    "components": {
+      "comp-evaluate": {
+        "executorLabel": "exec-evaluate"
+      },
+      "comp-preprocess": {
+        "executorLabel": "exec-preprocess"
+      },
+      "comp-train": {
+        "executorLabel": "exec-train"
+      }
+    },
+    "deploymentSpec": {
+      "executors": {
+        "exec-evaluate": {
+          "container": {
+            "args": [
+              "--model",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/trained/model",
+              "--split",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits/test.jsonl",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--index-dir",
+              "/tmp/eval-index",
+              "--out",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/evaluation_report.json"
+            ],
+            "command": [
+              "/app/.venv/bin/python",
+              "-m",
+              "wayfind_training.evaluate"
+            ],
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:47ba4d9e72c75802e283f1804d6a3165ae1a338597672739ef6c59b7e4873fd6",
+            "resources": {
+              "cpuLimit": 4.0,
+              "memoryLimit": 17.179869184,
+              "resourceCpuLimit": "4",
+              "resourceMemoryLimit": "16Gi"
+            }
+          }
+        },
+        "exec-preprocess": {
+          "container": {
+            "args": [
+              "--labels",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/labels.csv",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--out",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits",
+              "--dataset-version",
+              "ms3-labels-v0.1"
+            ],
+            "command": [
+              "python",
+              "/app/preprocess.py"
+            ],
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/preprocess@sha256:e02019c9253d0a627ff1fadc266d6c68ec6ff114ff5979d6c7dae941c94a9e36"
+          }
+        },
+        "exec-train": {
+          "container": {
+            "args": [
+              "--splits",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--out",
+              "/tmp/train",
+              "--export-dir",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/trained"
+            ],
+            "command": [
+              "/app/.venv/bin/python",
+              "-m",
+              "wayfind_training.train"
+            ],
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:47ba4d9e72c75802e283f1804d6a3165ae1a338597672739ef6c59b7e4873fd6",
+            "resources": {
+              "cpuLimit": 4.0,
+              "memoryLimit": 17.179869184,
+              "resourceCpuLimit": "4",
+              "resourceMemoryLimit": "16Gi"
+            }
+          }
+        }
+      }
+    },
+    "pipelineInfo": {
+      "name": "wayfind-ms3"
+    },
+    "root": {
+      "dag": {
+        "tasks": {
+          "evaluate": {
+            "cachingOptions": {
+              "enableCache": false
+            },
+            "componentRef": {
+              "name": "comp-evaluate"
+            },
+            "dependentTasks": [
+              "train"
+            ],
+            "taskInfo": {
+              "name": "evaluate"
+            }
+          },
+          "preprocess": {
+            "cachingOptions": {
+              "enableCache": false
+            },
+            "componentRef": {
+              "name": "comp-preprocess"
+            },
+            "taskInfo": {
+              "name": "preprocess"
+            }
+          },
+          "train": {
+            "cachingOptions": {
+              "enableCache": false
+            },
+            "componentRef": {
+              "name": "comp-train"
+            },
+            "dependentTasks": [
+              "preprocess"
+            ],
+            "taskInfo": {
+              "name": "train"
+            }
+          }
+        }
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "sdkVersion": "kfp-2.18.0"
+  },
+  "serviceAccount": "wayfind-pipeline@ac215-508223.iam.gserviceaccount.com",
+  "runtimeConfig": {
+    "gcsOutputDirectory": "gs://ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/vertex"
+  }
+}
