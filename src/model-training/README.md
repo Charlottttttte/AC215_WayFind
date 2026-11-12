@@ -96,7 +96,8 @@ versioned W&B **artifact** `wayfind-ranker` (metadata includes `model_version`).
 | unset, key present | `online` |
 | `disabled` | no tracking (used by the tests) |
 
-Optional: `WANDB_PROJECT` (default `wayfind-ranker`), `WANDB_ENTITY`, `WANDB_RUN_GROUP`.
+Optional: `WANDB_PROJECT` (default `wayfind-ranker`), `WANDB_ENTITY`, `WANDB_RUN_GROUP`, and
+`WANDB_BASE_URL` if your account is not on `api.wandb.ai` (`submit.sh` passes these to the job when set).
 
 To log online: `uv run wandb login`, then rerun. On Vertex AI the key is never in the image
 or job spec. It's stored in Secret Manager and read at run time by the job's service account:

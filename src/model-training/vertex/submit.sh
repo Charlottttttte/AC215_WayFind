@@ -47,6 +47,8 @@ echo "$IMAGE_BY_DIGEST" > "$EVIDENCE/image.txt"
 # 3. Job spec (JSON is valid YAML for --config).
 WANDB_ENV=""  # Vertex AI rejects empty env values, so optional ones are added only when set
 [[ -z "${WANDB_ENTITY:-}" ]] || WANDB_ENV=",{\"name\":\"WANDB_ENTITY\",\"value\":\"$WANDB_ENTITY\"}"
+# W&B server, e.g. https://api.forge.coreweave.com for accounts not on api.wandb.ai
+[[ -z "${WANDB_BASE_URL:-}" ]] || WANDB_ENV="$WANDB_ENV,{\"name\":\"WANDB_BASE_URL\",\"value\":\"$WANDB_BASE_URL\"}"
 if gcloud secrets describe "$WANDB_SECRET" --project="$PROJECT_ID" >/dev/null 2>&1; then
   WANDB_ENV="$WANDB_ENV,{\"name\":\"WANDB_API_KEY_SECRET\",\"value\":\"projects/$PROJECT_ID/secrets/$WANDB_SECRET/versions/latest\"}"
 fi
