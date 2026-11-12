@@ -1,0 +1,424 @@
+{
+  "name": "projects/761715295725/locations/us-central1/pipelineJobs/wayfind-20261112-201414-6f87975-5258",
+  "displayName": "wayfind-20261112-201414-6f87975-5258",
+  "createTime": "2026-11-12T20:16:39.897616Z",
+  "startTime": "2026-11-12T20:19:01.019423Z",
+  "endTime": "2026-11-12T20:32:20.585135Z",
+  "updateTime": "2026-11-12T20:32:20.585135Z",
+  "pipelineSpec": {
+    "deploymentConfig": {
+      "@type": "type.googleapis.com/ml_pipelines.PipelineDeploymentConfig",
+      "executors": {
+        "exec-evaluate": {
+          "container": {
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:47ba4d9e72c75802e283f1804d6a3165ae1a338597672739ef6c59b7e4873fd6",
+            "command": [
+              "/app/.venv/bin/python",
+              "-m",
+              "wayfind_training.evaluate"
+            ],
+            "args": [
+              "--model",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/trained/model",
+              "--split",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits/test.jsonl",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--index-dir",
+              "/tmp/eval-index",
+              "--out",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/evaluation_report.json"
+            ],
+            "resources": {
+              "cpuLimit": 4,
+              "memoryLimit": 17.179869184,
+              "resourceCpuLimit": "4",
+              "resourceMemoryLimit": "16Gi"
+            }
+          }
+        },
+        "exec-preprocess": {
+          "container": {
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/preprocess@sha256:e02019c9253d0a627ff1fadc266d6c68ec6ff114ff5979d6c7dae941c94a9e36",
+            "command": [
+              "python",
+              "/app/preprocess.py"
+            ],
+            "args": [
+              "--labels",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/labels.csv",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--out",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits",
+              "--dataset-version",
+              "ms3-labels-v0.1"
+            ]
+          }
+        },
+        "exec-train": {
+          "container": {
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:47ba4d9e72c75802e283f1804d6a3165ae1a338597672739ef6c59b7e4873fd6",
+            "command": [
+              "/app/.venv/bin/python",
+              "-m",
+              "wayfind_training.train"
+            ],
+            "args": [
+              "--splits",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--out",
+              "/tmp/train",
+              "--export-dir",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/trained"
+            ],
+            "resources": {
+              "cpuLimit": 4,
+              "memoryLimit": 17.179869184,
+              "resourceCpuLimit": "4",
+              "resourceMemoryLimit": "16Gi"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "comp-evaluate": {
+        "executorLabel": "exec-evaluate"
+      },
+      "comp-preprocess": {
+        "executorLabel": "exec-preprocess"
+      },
+      "comp-train": {
+        "executorLabel": "exec-train"
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "root": {
+      "dag": {
+        "tasks": {
+          "evaluate": {
+            "taskInfo": {
+              "name": "evaluate"
+            },
+            "dependentTasks": [
+              "train"
+            ],
+            "cachingOptions": {},
+            "componentRef": {
+              "name": "comp-evaluate"
+            }
+          },
+          "preprocess": {
+            "taskInfo": {
+              "name": "preprocess"
+            },
+            "cachingOptions": {},
+            "componentRef": {
+              "name": "comp-preprocess"
+            }
+          },
+          "train": {
+            "taskInfo": {
+              "name": "train"
+            },
+            "dependentTasks": [
+              "preprocess"
+            ],
+            "cachingOptions": {},
+            "componentRef": {
+              "name": "comp-train"
+            }
+          }
+        }
+      }
+    },
+    "sdkVersion": "kfp-2.18.0",
+    "pipelineInfo": {
+      "name": "wayfind-ms3"
+    },
+    "deploymentSpec": {
+      "executors": {
+        "exec-evaluate": {
+          "container": {
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:47ba4d9e72c75802e283f1804d6a3165ae1a338597672739ef6c59b7e4873fd6",
+            "command": [
+              "/app/.venv/bin/python",
+              "-m",
+              "wayfind_training.evaluate"
+            ],
+            "args": [
+              "--model",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/trained/model",
+              "--split",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits/test.jsonl",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--index-dir",
+              "/tmp/eval-index",
+              "--out",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/evaluation_report.json"
+            ],
+            "resources": {
+              "cpuLimit": 4,
+              "memoryLimit": 17.179869184,
+              "resourceCpuLimit": "4",
+              "resourceMemoryLimit": "16Gi"
+            }
+          }
+        },
+        "exec-preprocess": {
+          "container": {
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/preprocess@sha256:e02019c9253d0a627ff1fadc266d6c68ec6ff114ff5979d6c7dae941c94a9e36",
+            "command": [
+              "python",
+              "/app/preprocess.py"
+            ],
+            "args": [
+              "--labels",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/labels.csv",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--out",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits",
+              "--dataset-version",
+              "ms3-labels-v0.1"
+            ]
+          }
+        },
+        "exec-train": {
+          "container": {
+            "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:47ba4d9e72c75802e283f1804d6a3165ae1a338597672739ef6c59b7e4873fd6",
+            "command": [
+              "/app/.venv/bin/python",
+              "-m",
+              "wayfind_training.train"
+            ],
+            "args": [
+              "--splits",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/splits",
+              "--courses",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/inputs/scraped_sheet1.csv",
+              "--out",
+              "/tmp/train",
+              "--export-dir",
+              "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/trained"
+            ],
+            "resources": {
+              "cpuLimit": 4,
+              "memoryLimit": 17.179869184,
+              "resourceCpuLimit": "4",
+              "resourceMemoryLimit": "16Gi"
+            }
+          }
+        }
+      }
+    }
+  },
+  "state": "PIPELINE_STATE_SUCCEEDED",
+  "jobDetail": {
+    "pipelineContext": {
+      "name": "projects/761715295725/locations/us-central1/metadataStores/default/contexts/wayfind-ms3",
+      "displayName": "wayfind-ms3",
+      "etag": "1794514741132",
+      "createTime": "2026-11-12T20:19:01.132Z",
+      "updateTime": "2026-11-12T20:19:01.132Z",
+      "schemaTitle": "system.Pipeline",
+      "schemaVersion": "0.0.1",
+      "metadata": {}
+    },
+    "pipelineRunContext": {
+      "name": "projects/761715295725/locations/us-central1/metadataStores/default/contexts/wayfind-20261112-201414-6f87975-5258",
+      "displayName": "wayfind-20261112-201414-6f87975-5258",
+      "etag": "1794514741255",
+      "createTime": "2026-11-12T20:19:01.255Z",
+      "updateTime": "2026-11-12T20:19:01.255Z",
+      "parentContexts": [
+        "projects/761715295725/locations/us-central1/metadataStores/default/contexts/wayfind-ms3"
+      ],
+      "schemaTitle": "system.PipelineRun",
+      "schemaVersion": "0.0.1",
+      "metadata": {}
+    },
+    "taskDetails": [
+      {
+        "taskId": "-8016472809200943104",
+        "taskName": "preprocess",
+        "createTime": "2026-11-12T20:19:01.595663Z",
+        "startTime": "2026-11-12T20:19:02.120087Z",
+        "endTime": "2026-11-12T20:24:19.252801Z",
+        "executorDetail": {
+          "containerDetail": {
+            "mainJob": "projects/761715295725/locations/us-central1/customJobs/2131623544956649472"
+          }
+        },
+        "state": "SUCCEEDED",
+        "execution": {
+          "name": "projects/761715295725/locations/us-central1/metadataStores/default/executions/8116377746643360320",
+          "displayName": "preprocess",
+          "state": "COMPLETE",
+          "etag": "1794515059222",
+          "createTime": "2026-11-12T20:19:01.800Z",
+          "updateTime": "2026-11-12T20:24:19.222Z",
+          "schemaTitle": "system.ContainerExecution",
+          "schemaVersion": "0.0.1",
+          "metadata": {
+            "vmlmd_lineage_integration": {
+              "pipeline_run_component": {
+                "pipeline_run_id": "wayfind-20261112-201414-6f87975-5258",
+                "project_id": "ac215-508223",
+                "parent_task_names": [
+                  "wayfind-20261112-201414-6f87975-5258"
+                ],
+                "task_name": "preprocess",
+                "location_id": "us-central1"
+              }
+            }
+          }
+        },
+        "parentTaskId": "1477115205296062464",
+        "pipelineTaskStatus": [
+          {
+            "updateTime": "2026-11-12T20:24:19.062991718Z",
+            "state": "SUCCEEDED"
+          }
+        ],
+        "taskUniqueName": "preprocess"
+      },
+      {
+        "taskId": "1206899227653832704",
+        "taskName": "evaluate",
+        "createTime": "2026-11-12T20:19:01.595663Z",
+        "startTime": "2026-11-12T20:29:57.063352Z",
+        "endTime": "2026-11-12T20:32:20.363945Z",
+        "executorDetail": {
+          "containerDetail": {
+            "mainJob": "projects/761715295725/locations/us-central1/customJobs/5925906231016292352"
+          }
+        },
+        "state": "SUCCEEDED",
+        "execution": {
+          "name": "projects/761715295725/locations/us-central1/metadataStores/default/executions/12857472474340065554",
+          "displayName": "evaluate",
+          "state": "COMPLETE",
+          "etag": "1794515540335",
+          "createTime": "2026-11-12T20:29:56.808Z",
+          "updateTime": "2026-11-12T20:32:20.335Z",
+          "schemaTitle": "system.ContainerExecution",
+          "schemaVersion": "0.0.1",
+          "metadata": {
+            "vmlmd_lineage_integration": {
+              "pipeline_run_component": {
+                "pipeline_run_id": "wayfind-20261112-201414-6f87975-5258",
+                "location_id": "us-central1",
+                "parent_task_names": [
+                  "wayfind-20261112-201414-6f87975-5258"
+                ],
+                "project_id": "ac215-508223",
+                "task_name": "evaluate"
+              }
+            }
+          }
+        },
+        "parentTaskId": "1477115205296062464",
+        "pipelineTaskStatus": [
+          {
+            "updateTime": "2026-11-12T20:32:20.171103700Z",
+            "state": "SUCCEEDED"
+          }
+        ],
+        "taskUniqueName": "evaluate"
+      },
+      {
+        "taskId": "1477115205296062464",
+        "taskName": "wayfind-20261112-201414-6f87975-5258",
+        "createTime": "2026-11-12T20:19:01.019423Z",
+        "startTime": "2026-11-12T20:19:01.595663Z",
+        "endTime": "2026-11-12T20:32:20.572691Z",
+        "executorDetail": {},
+        "state": "SUCCEEDED",
+        "execution": {
+          "name": "projects/761715295725/locations/us-central1/metadataStores/default/executions/16799070892571189538",
+          "displayName": "wayfind-20261112-201414-6f87975-5258",
+          "state": "COMPLETE",
+          "etag": "1794515540540",
+          "createTime": "2026-11-12T20:19:01.476Z",
+          "updateTime": "2026-11-12T20:32:20.540Z",
+          "schemaTitle": "system.Run",
+          "schemaVersion": "0.0.1",
+          "metadata": {
+            "vmlmd_lineage_integration": {
+              "pipeline_run_component": {
+                "pipeline_run_id": "wayfind-20261112-201414-6f87975-5258",
+                "parent_task_names": [],
+                "location_id": "us-central1",
+                "task_name": "wayfind-20261112-201414-6f87975-5258",
+                "project_id": "ac215-508223"
+              }
+            }
+          }
+        },
+        "pipelineTaskStatus": [
+          {
+            "updateTime": "2026-11-12T20:32:20.395819406Z",
+            "state": "SUCCEEDED"
+          }
+        ],
+        "taskUniqueName": "wayfind-20261112-201414-6f87975-5258"
+      },
+      {
+        "taskId": "5818585246081220608",
+        "taskName": "train",
+        "createTime": "2026-11-12T20:19:01.595663Z",
+        "startTime": "2026-11-12T20:24:19.672355Z",
+        "endTime": "2026-11-12T20:29:56.615671Z",
+        "executorDetail": {
+          "containerDetail": {
+            "mainJob": "projects/761715295725/locations/us-central1/customJobs/3293552248818237440"
+          }
+        },
+        "state": "SUCCEEDED",
+        "execution": {
+          "name": "projects/761715295725/locations/us-central1/metadataStores/default/executions/5008700598027203200",
+          "displayName": "train",
+          "state": "COMPLETE",
+          "etag": "1794515396589",
+          "createTime": "2026-11-12T20:24:19.388Z",
+          "updateTime": "2026-11-12T20:29:56.589Z",
+          "schemaTitle": "system.ContainerExecution",
+          "schemaVersion": "0.0.1",
+          "metadata": {
+            "vmlmd_lineage_integration": {
+              "pipeline_run_component": {
+                "task_name": "train",
+                "project_id": "ac215-508223",
+                "parent_task_names": [
+                  "wayfind-20261112-201414-6f87975-5258"
+                ],
+                "pipeline_run_id": "wayfind-20261112-201414-6f87975-5258",
+                "location_id": "us-central1"
+              }
+            }
+          }
+        },
+        "parentTaskId": "1477115205296062464",
+        "pipelineTaskStatus": [
+          {
+            "updateTime": "2026-11-12T20:29:56.429715319Z",
+            "state": "SUCCEEDED"
+          }
+        ],
+        "taskUniqueName": "train"
+      }
+    ]
+  },
+  "labels": {
+    "vertex-ai-pipelines-run-billing-id": "7572653858317402112"
+  },
+  "runtimeConfig": {
+    "gcsOutputDirectory": "gs://ac215-508223-wayfind/pipeline-runs/wayfind-20261112-201414-6f87975-5258/vertex"
+  },
+  "serviceAccount": "wayfind-pipeline@ac215-508223.iam.gserviceaccount.com"
+}
