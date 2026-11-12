@@ -1,5 +1,15 @@
 # WayFind — AC215
 
+## MS3 cloud deployment
+
+The November 5 deployment of the MS2 retrieval backend passed a live search on two fresh Cloud Run revisions. An authorized user can repeat the recorded search from Cloud Shell:
+
+```bash
+python3 src/deployment/smoke_test.py --authenticated --url https://wayfind-api-ploiejf4oq-uc.a.run.app
+```
+
+See the [request, response and logs](docs/ms3/cloud-run.md) and [deployment instructions](src/deployment/README.md).
+
 ## MS2 scope
 
 MS2 delivers versioned course-snapshot ingestion, validation, chunking, MiniLM embeddings, Chroma retrieval, and a working local form-to-API application with context, source links and a temporary shortlist. **Agentic search is a later extension, not implemented or required for this submission.** Multi-step tool use, LLM query rewriting, trained reranking, degree planning and hosting are deferred. See [scope, rubric and Q&A preparation](docs/ms2/scope-and-preparation.md).

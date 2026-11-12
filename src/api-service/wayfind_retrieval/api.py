@@ -110,8 +110,8 @@ def create_app(settings: Settings | None = None, build_index: bool = True) -> Fa
             log.exception("Search failed")
             return JSONResponse(status_code=503, content={"error": "Search service unavailable"})
         log.info(
-            "search query_chars=%d top_k=%d results=%s latency_ms=%.0f",
-            len(body.query), body.top_k, [h.course.course_id for h in hits],
+            "search dataset_version=%s query_chars=%d top_k=%d results=%s latency_ms=%.0f",
+            retriever.dataset_version, len(body.query), body.top_k, [h.course.course_id for h in hits],
             (time.perf_counter() - started) * 1000,
         )
         return SearchResponse(

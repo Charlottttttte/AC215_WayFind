@@ -1,0 +1,15 @@
+09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88  ./data/scraped_sheet1.csv
+f1913ddbd742693d9de7f22a09384dced904159731ebc558e975ce210e56914a  ./src/api-service/pyproject.toml
+cfd37a2a134ce7c48964429494574c595055462c46cbd086939065d615903cdc  ./src/api-service/uv.lock
+8a21f407353ea4efb3b1e138e858fa26291cbe3310f61b5fc1f012f35511c1f2  ./src/api-service/wayfind_retrieval/api.py
+15fb94c1a00c83d32e40ff035fc3747758d34dec9eeb8d587f562456e592ea45  ./src/api-service/wayfind_retrieval/chunking.py
+afb5c5174145445ac6e5fc51eb5caa484ed8e3a7aaa61ac3030c54ef71bf9c23  ./src/api-service/wayfind_retrieval/cloud.py
+a592c55249ba45334aa5c81c72493a450053286d1be9c4a75bc78c7857e2b000  ./src/api-service/wayfind_retrieval/config.py
+1ecbf11ae765fe94d2b81ed2fbad0a3b7674bdb9f6cd2f73df9155f6cfd3ffc3  ./src/api-service/wayfind_retrieval/data.py
+88fce5810b50f2faa01284371ec171373b6f4413b5d5dfd36a45ddf735bd8e41  ./src/api-service/wayfind_retrieval/embeddings.py
+304801591d4a09f2172e90d6aadddfd307b7f00a82e83caf073b53714642f769  ./src/api-service/wayfind_retrieval/evaluate.py
+3b551a1c384a710734a4976715e89f684f2ead03390ae0868eb5554d33e9fccb  ./src/api-service/wayfind_retrieval/index.py
+bdb5e21b36742ecb1b599a4e6ba792ab243c7998e52fd68011c80355e362911e  ./src/api-service/wayfind_retrieval/__init__.py
+9e0592f0a627f7313a0cee7c2a4d603ae73146978a914b415fc29023ef5e38b8  ./src/api-service/wayfind_retrieval/search.py
+419a5aa30bd46db3292db173ff957545210ea6a1625219c2e656f3bbac7707f7  ./src/data-collector/scripts/prepare_snapshot.py
+d4655af921c9f190c4de859f6be75190d3fd6b7bf9ff6f8f0fef458925a4a78e  ./src/deployment/Dockerfile

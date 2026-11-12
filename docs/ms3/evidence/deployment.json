@@ -1,0 +1,31 @@
+{
+  "build_id": "a63d56af-c2b8-4ae9-b596-862ce5130c98",
+  "build_status": "SUCCESS",
+  "build_url": "https://console.cloud.google.com/cloud-build/builds;region=us-central1/a63d56af-c2b8-4ae9-b596-862ce5130c98?project=761715295725",
+  "revisions": [
+    {
+      "revision": "wayfind-api-00001-72w",
+      "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/backend@sha256:c94c7fa57cc7523c47faa2a5163640c5ca92d5c5ba220e38ce09c7e717dbf75d",
+      "traffic": [
+        {
+          "latestRevision": true,
+          "percent": 100,
+          "revisionName": "wayfind-api-00001-72w"
+        }
+      ],
+      "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app"
+    },
+    {
+      "revision": "wayfind-api-00002-fbk",
+      "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/backend@sha256:c94c7fa57cc7523c47faa2a5163640c5ca92d5c5ba220e38ce09c7e717dbf75d",
+      "traffic": [
+        {
+          "latestRevision": true,
+          "percent": 100,
+          "revisionName": "wayfind-api-00002-fbk"
+        }
+      ],
+      "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app"
+    }
+  ]
+}
