@@ -1,0 +1,28 @@
+[project]
+name = "wayfind-training"
+version = "0.1.0"
+description = "WayFind MS3 reranker training and evaluation (reuses src/api-service/wayfind_retrieval)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "chromadb>=1.5.9",
+    "numpy>=2.0",
+    "wandb>=0.22",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+# wayfind_retrieval lives in the API service and is shared, not copied.
+pythonpath = [".", "../api-service"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["wayfind_training"]

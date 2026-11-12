@@ -1,0 +1,9 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'src/model-training/Dockerfile',
+           '--build-arg', 'GIT_COMMIT=${_GIT_COMMIT}', '--build-arg', 'GIT_DIRTY=${_GIT_DIRTY}',
+           '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1800s
