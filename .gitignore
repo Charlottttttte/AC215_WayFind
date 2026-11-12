@@ -14,3 +14,6 @@ node_modules/
 test-results/
 data/generated/
 # Keep committed CSV snapshots, JSON evidence, and uv.lock files versioned.
+
+# W&B offline runs (upload with `wandb sync`; never commit)
+wandb/

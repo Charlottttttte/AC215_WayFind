@@ -93,7 +93,10 @@ done
 gcloud ai custom-jobs describe "$JOB" --region="$REGION" --project="$PROJECT_ID" --format=json > "$EVIDENCE/job.json"
 gcloud storage cp -r "gs://$BUCKET/models/$TAG/model" "gs://$BUCKET/models/$TAG/training_report.json" \
   "gs://$BUCKET/models/$TAG/evaluation_report.json" "$EVIDENCE/" --project="$PROJECT_ID" --quiet
-gcloud logging read "resource.type=ml_job AND resource.labels.job_id=${JOB##*/}" --project="$PROJECT_ID" \
-  --limit=200 --order=asc --format='value(timestamp,jsonPayload.message,textPayload)' > "$EVIDENCE/job-logs.txt" || true
+# The W&B run (offline unless the secret exists) stays local and gitignored; upload with `wandb sync`.
+mkdir -p "$EVIDENCE/wandb"
+gcloud storage cp -r "gs://$BUCKET/models/$TAG/wandb/offline-run-*" "$EVIDENCE/wandb/" --project="$PROJECT_ID" --quiet || true
+gcloud logging read "resource.type=ml_job AND resource.labels.job_id=${JOB##*/} AND NOT textPayload:provisioning" \
+  --project="$PROJECT_ID" --limit=1000 --order=asc --format='value(timestamp,jsonPayload.message,textPayload)' > "$EVIDENCE/job-logs.txt" || true
 echo "Model: gs://$BUCKET/models/$TAG/model/ranker.json"
 echo "Evidence: $EVIDENCE"

@@ -1,0 +1,18 @@
+{
+  "workerPoolSpecs": [{
+    "machineSpec": {"machineType": "n1-standard-4"},
+    "replicaCount": 1,
+    "containerSpec": {
+      "imageUri": "us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:979b38c46a0b0d9ad24186c64b7da4cf5040c67ac144c6d4b9049e0f58c0e21b",
+      "args": ["wayfind_training.train",
+               "--splits", "/gcs/macro-truck-514502-n9-wayfind/data/ms3-labels-v0.1/splits",
+               "--courses", "/gcs/macro-truck-514502-n9-wayfind/data/ms3-labels-v0.1/courses/scraped_sheet1.csv",
+               "--out", "/tmp/wayfind-run",
+               "--export-dir", "/gcs/macro-truck-514502-n9-wayfind/models/20261112-022958-29cbb4d",
+               "--run-name", "vertex-20261112-022958-29cbb4d"],
+      "env": [{"name": "WANDB_PROJECT", "value": "wayfind-ranker"},
+              {"name": "WANDB_RUN_GROUP", "value": "vertex"}]
+    }
+  }],
+  "serviceAccount": "wayfind-training@macro-truck-514502-n9.iam.gserviceaccount.com"
+}

@@ -1,0 +1,120 @@
+# MS3 ranker training: evidence and results
+
+Owner: Shravya. The code and how-to are in [src/model-training](../../../src/model-training/README.md).
+
+## Recorded Vertex AI run
+
+| | |
+|---|---|
+| Vertex AI CustomJob | `projects/629812124305/locations/us-central1/customJobs/4301857188046962688` (`wayfind-ranker-20261112-022958-29cbb4d`) |
+| State | `JOB_STATE_SUCCEEDED`. Created 02:31:33Z, started 02:46:10Z (first-use provisioning), ended 02:49:42Z on 2026-11-12. Training took about 3.5 min. |
+| Project / region / machine | `macro-truck-514502-n9` / `us-central1` / `n1-standard-4` (CPU) |
+| Runtime identity | `wayfind-training@macro-truck-514502-n9.iam.gserviceaccount.com` |
+| Image (by digest) | `us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:979b38c4…e21b` |
+| Code | commit `29cbb4db204730e13112c6eb396abad72ff96b52`, clean tree (baked into the image) |
+| Labels | `ms3-labels-v0.1` (John). Split files are hashed in [split_manifest.json](runs/20261112-022958-29cbb4d/split_manifest.json). |
+| Courses | `data/scraped_sheet1.csv`, dataset `sha256-09fc6649582f` (36 courses, 46 chunks) |
+| Embeddings | `all-MiniLM-L6-v2 (onnx)`, frozen |
+| Model artifact | `gs://macro-truck-514502-n9-wayfind/models/20261112-022958-29cbb4d/model/ranker.json`, with a copy in [runs/…/model/ranker.json](runs/20261112-022958-29cbb4d/model/ranker.json) |
+| Model version | `linear-ms3-labels-v0.1-e0c44f31f1` |
+| W&B | project `wayfind-ranker`, run `khcz01iu` (`vertex-20261112-022958-29cbb4d`). Logged offline because the W&B key isn't in Secret Manager yet; see [Pending](#pending). |
+
+Everything the job produced is in [runs/20261112-022958-29cbb4d/](runs/20261112-022958-29cbb4d/):
+- the job spec and job record (`job-spec.yaml`, `job.json`);
+- the Cloud Build record (`build.json`);
+- the training log from Cloud Logging (`job-logs.txt`);
+- `training_report.json`, with every grid point and the provenance;
+- `evaluation_report.json`, with per-query test rankings.
+
+## Results
+
+The selected model uses the base features, L2 = 0.1, and unjudged-pair weight 0.25. It was refit on train + validation.
+
+| Split | Queries (groups) | System | Hit@5 | MRR | NDCG@5 |
+|---|---|---|---|---|---|
+| Validation | 12 (5) | MS2 baseline | 1.000 | 1.000 | **0.831** |
+| | | Reranker (fit on train) | 1.000 | 1.000 | 0.828 |
+| Test | 20 (5) | MS2 baseline | 1.000 | **0.875** | **0.668** |
+| | | Reranker | 1.000 | 0.843 | 0.632 |
+
+Test difference (reranker − baseline), with a 95% bootstrap interval over scenario groups:
+NDCG@5 −0.036 [−0.074, 0.000] and MRR −0.033 [−0.098, 0.000].
+
+Label coverage: 33 of the 40 judged-relevant test pairs (82.5%) are among the 20 candidates
+above the 0.25 threshold. The other 7 can't be ranked by *either* system.
+
+Learned weights on standardized features: `chunk_cos` 0.37, `title_cos` 0.36,
+`doc_cos` 0.38, `lex_title` 0.20, `lex_doc` 0.19. The 384-dim `interaction` set fit
+training pairs almost perfectly (pair accuracy 0.9996) but scored lower on validation (≤ 0.807),
+so it overfits and wasn't selected.
+
+### What this means
+
+**The trained reranker doesn't improve on the MS2 embedding baseline.** On test it's
+slightly worse, and the interval's upper end is 0, so we can't claim even a tie with
+confidence. Why:
+
+- **The baseline is already strong on these labels.** Hit@5 is 1.0 for both systems, so every test
+  query already has a relevant course in the top 5. The only room left is the order within the top 5.
+- **The data is small.** About 210 judged pairs, all graded 1 or 2 (no verified negatives),
+  and the test set has just 5 scenario groups. Changes of ±0.03 come down to 3–4 queries.
+- **Error analysis** (from `evaluation_report.json`). The ranker loses on applied-AI and
+  production queries (`ml-production-*`, `real-world-ai-*`, `language-models-1`), where it promotes
+  research seminars (COMPSCI 2821R/2822R/2823R) whose titles share words like "AI" and "machine
+  learning" with the query. It wins on `data-systems-1`, where it lifts APCOMP 215 into the top 3. The
+  lexical features are the most likely cause.
+
+Possible next steps (not in MS3 scope): more labels with explicit non-relevant judgments; a
+held-out set with more scenario groups; and dropping or re-weighting the lexical features, or training
+a cross-encoder once there's enough data.
+
+**Serving decision (team):** the plan requires the deployed API to use the trained artifact,
+and the loader supports that. The numbers above should be stated in the slides and README
+next to it. Because the ranker is within noise of the baseline, the API could also keep the MS2 order
+behind a config switch.
+
+## Reproducibility
+
+- **Same inputs, same platform → identical model.** Training is Newton's method from zero
+  weights with no sampling, and `test_training_is_reproducible` checks that two runs give the same
+  `model_version` and metrics.
+- **Local Mac (ARM) vs Vertex (Linux x86):** the same commit gave **identical metrics and
+  selection**, and the weights differ by at most 5×10⁻⁸. ONNX Runtime's MiniLM output
+  differs at about the 8th decimal across CPU architectures, so the content-hash version also differs
+  (`…9776823d7e` locally vs `…e0c44f31f1` on Vertex). To reproduce this exact version, run the
+  container image above.
+
+To repeat the run (needs an Owner on a GCP project with billing):
+
+```sh
+export PROJECT_ID=<project>
+src/model-training/vertex/setup.sh
+src/model-training/vertex/submit.sh
+```
+
+Or locally in about 30 s, with no cloud needed: see [src/model-training/README.md](../../../src/model-training/README.md#run-locally).
+
+## Monitoring and logs
+
+- Live: `gcloud ai custom-jobs stream-logs <job> --region=us-central1 --project=<project>`.
+- Cloud Logging filter: `resource.type="ml_job" AND resource.labels.job_id="4301857188046962688"`.
+- The job logs the index build, feature computation, each grid point's validation metrics,
+  the selected configuration, the export location and the final summary.
+- Earlier attempts that failed before training, kept for the record:
+  - Cloud Build's default service account couldn't read the staged source. Fixed with a dedicated
+    `wayfind-build` SA that stages source in our bucket.
+  - Vertex AI rejected an empty `WANDB_ENTITY` env value. Optional variables are now added only when set.
+  - One job in another project was cancelled before it started.
+
+## Pending
+
+- [ ] **W&B screenshot.** Run `wandb login`, then
+      `wandb sync docs/ms3/training/runs/20261112-022958-29cbb4d/wandb/offline-run-*`
+      (the folder is gitignored; it's also in the bucket under `models/<tag>/wandb/`). Screenshot the
+      run page (config, `grid_results` table, test summary, `wayfind-ranker` artifact) into
+      `docs/ms3/screenshots/`.
+- [ ] Optional: store the W&B key in Secret Manager (`wandb-api-key`), rerun `setup.sh`, then
+      `submit.sh`, so the Vertex run logs to W&B online by itself.
+- [ ] Akshaya: wire `Reranker` into `/search` and return `model_version` in responses.
+- [ ] Tavish: run train → evaluate as Vertex AI Pipeline steps after John's preprocess step
+      (component arguments are in the training README), and deploy with this artifact.
