@@ -1,6 +1,7 @@
 # Model training: course reranker (MS3)
 
-Owner: Shravya. Data comes from John's label preprocessor (`src/data-processor/ms3-labels`).
+Owner: Shravya. Data comes from John's label preprocessor (`src/data-processor/ms3-labels`). The labels
+are LLM-generated and provisional (see [the evidence page](../../docs/ms3/training/README.md#what-this-means)).
 API integration belongs to Akshaya and the Vertex AI pipeline and Cloud Run deployment belong to Tavish.
 
 ## What is trained and why

@@ -12,7 +12,7 @@ Owner: Shravya. The code and how-to are in [src/model-training](../../../src/mod
 | Runtime identity | `wayfind-training@macro-truck-514502-n9.iam.gserviceaccount.com` |
 | Image (by digest) | `us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:e682401b…5e2f` |
 | Code | commit `66262ba7ea165cd623a6a5a25dc19d13d21265e8`, clean tree (baked into the image) |
-| Labels | `ms3-labels-v0.1` (John). Split files are hashed in [split_manifest.json](runs/20261112-032457-66262ba/split_manifest.json). |
+| Labels | `ms3-labels-v0.1` (John, PR #22): **LLM-generated, provisional** (Codex judged each course from its title and the first 145 characters of its description; 2 = direct match, 1 = related, blank = not judged). Split files are hashed in [split_manifest.json](runs/20261112-032457-66262ba/split_manifest.json). |
 | Courses | `data/scraped_sheet1.csv`, dataset `sha256-09fc6649582f` (36 courses, 46 chunks) |
 | Embeddings | `all-MiniLM-L6-v2 (onnx)`, frozen |
 | Model artifact | `gs://macro-truck-514502-n9-wayfind/models/20261112-032457-66262ba/model/ranker.json`; also W&B artifact `wayfind-ranker:v0`, and a copy in [runs/…/model/ranker.json](runs/20261112-032457-66262ba/model/ranker.json) |
@@ -81,6 +81,12 @@ confidence. Why:
 
 - **The baseline is already strong on these labels.** Hit@5 is 1.0 for both systems, so every test
   query already has a relevant course in the top 5. The only room left is the order within the top 5.
+- **The labels come from an LLM reading course text.** Codex judged relevance from each course's title
+  and the first 145 characters of its description. The baseline is also a similarity score over
+  course descriptions, so it is likely to agree with labels built from the same text, which leaves
+  little room for a reranker. The metrics measure agreement with the LLM's judgments, not real
+  student relevance; human-reviewed labels (`review_status = reviewed`) would make the comparison
+  stronger.
 - **The data is small.** About 210 judged pairs, all graded 1 or 2 (no verified negatives),
   and the test set has just 5 scenario groups. Changes of ±0.03 come down to 3–4 queries.
 - **Error analysis** (from `evaluation_report.json`). The ranker loses on applied-AI and
