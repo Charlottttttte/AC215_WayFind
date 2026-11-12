@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-time, rerunnable setup for Vertex AI training in an existing project with billing.
-# Creates only what training needs: APIs, an Artifact Registry repo, a bucket, and a
-# least-privilege service account for the job.
+# Creates only what training needs: APIs, an Artifact Registry repo, a bucket, and
+# least-privilege service accounts for the image build and the job.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 
@@ -15,8 +15,18 @@ gcloud storage buckets describe "gs://$BUCKET" --project="$PROJECT_ID" >/dev/nul
   gcloud storage buckets create "gs://$BUCKET" --location="$REGION" --uniform-bucket-level-access \
     --public-access-prevention --project="$PROJECT_ID"
 
-gcloud iam service-accounts describe "$TRAINING_SA" --project="$PROJECT_ID" >/dev/null 2>&1 ||
-  gcloud iam service-accounts create wayfind-training --display-name="WayFind ranker training" --project="$PROJECT_ID"
+for name in wayfind-training wayfind-build; do
+  gcloud iam service-accounts describe "$name@$PROJECT_ID.iam.gserviceaccount.com" --project="$PROJECT_ID" >/dev/null 2>&1 ||
+    gcloud iam service-accounts create "$name" --project="$PROJECT_ID"
+done
+
+# Cloud Build runs as its own SA: read staged source from the bucket, push images, write logs.
+gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$BUILD_SA" \
+  --role=roles/storage.objectViewer --quiet >/dev/null
+gcloud artifacts repositories add-iam-policy-binding "$REPOSITORY" --location="$REGION" --project="$PROJECT_ID" \
+  --member="serviceAccount:$BUILD_SA" --role=roles/artifactregistry.writer --quiet >/dev/null
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$BUILD_SA" \
+  --role=roles/logging.logWriter --condition=None --quiet >/dev/null
 
 # The job reads inputs and writes the model under this bucket, and writes logs. Nothing else.
 gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$TRAINING_SA" \

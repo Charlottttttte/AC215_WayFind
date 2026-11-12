@@ -8,6 +8,7 @@ REGION="${REGION:-us-central1}"
 REPOSITORY="${REPOSITORY:-wayfind}"
 BUCKET="${BUCKET:-${PROJECT_ID}-wayfind}"
 TRAINING_SA="wayfind-training@${PROJECT_ID}.iam.gserviceaccount.com"
+BUILD_SA="wayfind-build@${PROJECT_ID}.iam.gserviceaccount.com"  # same name as src/deployment
 WANDB_SECRET="${WANDB_SECRET:-wandb-api-key}"
 LABEL_VERSION="${LABEL_VERSION:-ms3-labels-v0.1}"
 MACHINE_TYPE="${MACHINE_TYPE:-n1-standard-4}"

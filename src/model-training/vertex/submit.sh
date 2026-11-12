@@ -37,7 +37,9 @@ cp -R "$REPO_ROOT/src/model-training/wayfind_training" "$REPO_ROOT/src/model-tra
 find "$STAGE/src" -type d -name __pycache__ -prune -exec rm -rf {} +
 rm -rf "$STAGE/splits"
 gcloud builds submit "$STAGE" --project="$PROJECT_ID" --region="$REGION" --config="$VERTEX_DIR/cloudbuild.yaml" \
-  --substitutions="_IMAGE=$IMAGE,_GIT_COMMIT=$COMMIT,_GIT_DIRTY=$DIRTY" --format=json > "$EVIDENCE/build.json"
+  --substitutions="_IMAGE=$IMAGE,_GIT_COMMIT=$COMMIT,_GIT_DIRTY=$DIRTY" \
+  --service-account="projects/$PROJECT_ID/serviceAccounts/$BUILD_SA" \
+  --gcs-source-staging-dir="gs://$BUCKET/build-source" --format=json > "$EVIDENCE/build.json"
 DIGEST="$(gcloud artifacts docker images describe "$IMAGE" --project="$PROJECT_ID" --format='value(image_summary.digest)')"
 IMAGE_BY_DIGEST="${IMAGE%:*}@$DIGEST"
 echo "$IMAGE_BY_DIGEST" > "$EVIDENCE/image.txt"
