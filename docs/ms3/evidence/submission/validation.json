@@ -1,0 +1,22 @@
+{
+  "recorded_at_eastern": "2026-11-12",
+  "base_commit": "6b8d497e850215587d172938231cd2d9a6413a05",
+  "backend_tests": 105,
+  "backend_line_coverage_percent": 95,
+  "frontend_tests": 12,
+  "frontend_syntax_passed": true,
+  "deployment_checks": 7,
+  "clean_compose_startup": true,
+  "root_and_src_compose_identical": true,
+  "local_real_model_smoke": true,
+  "frontend_live_proxy_verified": true,
+  "browser_shortlist_verified": true,
+  "cloud_source_files_match_submission": 19,
+  "cloud_log_verification_repeated_offline": true,
+  "verified_cloud_revision": "wayfind-api-00003-vmj",
+  "tested_source_manifest": "tested-source-sha256.json",
+  "test_environment": "Existing Python 3.12 and Node development images; unchanged source copied to /tmp because workspace bind mounts returned EIO. Source hashes verified. No new training job.",
+  "new_finance_catalog_served": false,
+  "verified_invoker_account": "akshaya_jayakanth@brown.edu",
+  "other_staff_identity_verified": false
+}

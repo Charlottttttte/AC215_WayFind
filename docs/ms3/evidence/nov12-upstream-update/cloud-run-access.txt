@@ -1,0 +1,67 @@
+Browser tab: 15, Title: "Metrics – …yfind-api – Cloud Run – Wayfind AC215 – Google Cloud console", URL: "https://console.cloud.google.com/run/detail/us-central1/wayfind-api/observability/metrics?project=ac215-508223&authuser=1".
+1 AXWebArea Metrics – …yfind-api – Cloud Run – Wayfind AC215 – Google Cloud console, URL: console.cloud.google.com/run/detail/us-central1/wayfind-api/observability/metrics?project=ac215-508223&authuser=1
+	2 container
+		3 container ocb-root-page
+			4 container ocb-center-panel
+				5 container ocb-central-page
+					6 container
+						7 container
+							8 container Skip links
+								9 link Description: Skip to main content, Value: console.cloud.google.com/
+								10 button Keyboard shortcuts
+								11 link Description: Accessibility Help external, opens new window, Value: cloud.google.com/docs/accessibility?hl=en_US&authuser=1
+								12 link Description: Accessibility Feedback external, opens new window, Value: support.google.com/accessibility/contact/feedback?hl=en_US&authuser=1
+							13 pop up button (collapsed) Description: Navigation menu (.), Secondary Actions: Expand
+							14 link Description: Google Cloud Platform Home, Value: console.cloud.google.com/?project=ac215-508223
+							15 button Open search
+							16 pop up button Open notifications
+							17 pop up button Description: Settings and utilities, ID: pcc-utilities-menu-trigger
+						18 container Breadcrumb
+							19 button (collapsed) Description: Toggle "Cloud Run" navigation, Secondary Actions: Expand
+							20 link Description: Cloud Run, Value: console.cloud.google.com/run?authuser=1&project=ac215-508223
+						21 container
+							22 container
+								23 toolbar
+									24 button Description: Open testing subtask, ID: toolbar-element-qYcYjDsa
+										25 text Test
+									26 button Description: Refresh, ID: toolbar-element-A3gQ94LG
+										27 text Refresh
+									28 button Description: Delete service, ID: toolbar-element-4iHd0KCY
+										29 text Delete
+									30 pop up button (collapsed) Description: More actions, ID: toolbar-element-UdtcwC8u, Secondary Actions: Expand
+									31 button Redeploy, ID: toolbar-element-jcp1kTxq
+								32 image Service is healthy and serving traffic.
+								33 text wayfind-api URL: https://wayfind-api-761715295725.us-central1.run.app
+								34 button Copy to clipboard: https://wayfind-api-761715295725.us-central1.run.app
+								35 text Region: us-central1
+								36 tab group Top tab navigation bar
+									37 container
+										38 tab (selected, settable, boolean) Observability, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id0, Value: 1
+Observability
+										39 tab (selectable, settable, boolean) Revision History, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id1, Value: 0
+Revision History
+										40 tab (selectable, settable, boolean) Containers, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id2, Value: 0
+Containers
+										41 tab (selectable, settable, boolean) Networking, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id3, Value: 0
+Networking
+										42 tab (selectable, settable, boolean) Security, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id4, Value: 0
+Security
+										43 tab (selectable, settable, boolean) Scaling, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id5, Value: 0
+Scaling
+										44 tab (selectable, settable, boolean) Triggers, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id6, Value: 0
+Triggers
+										45 tab (selectable, settable, boolean) Source, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id7, Value: 0
+Source
+										46 tab (selectable, settable, boolean) YAML, ID: mat-tab-link-pantheon-host-app-id__pantheon-host-binary-id8, Value: 0
+YAML
+								47 container Description: Observability, ID: mat-tab-nav-panel-pantheon-host-app-id__pantheon-host-binary-id0
+									48 container
+										49 container Cloud Run navigation
+											50 link Description: Metrics, Value: console.cloud.google.com/run/detail/us-central1/wayfind-api/observability/metrics?authuser=1&project=ac215-508223
+											51 link Description: Logs, Value: console.cloud.google.com/run/detail/us-central1/wayfind-api/observability/logs?authuser=1&project=ac215-508223
+											52 link Description: SLOs, Value: console.cloud.google.com/run/detail/us-central1/wayfind-api/observability/slos?authuser=1&project=ac215-508223
+											53 link Description: Errors, Value: console.cloud.google.com/run/detail/us-central1/wayfind-api/observability/errors?authuser=1&project=ac215-508223
+											54 link Description: Cost, Value: console.cloud.google.com/run/detail/us-central1/wayfind-api/observability/cost?authuser=1&project=ac215-508223
+		55 text Settings and utilities (G then M)
+
+The focused UI element is 24 button Description: Open testing subtask, ID: toolbar-element-qYcYjDsa

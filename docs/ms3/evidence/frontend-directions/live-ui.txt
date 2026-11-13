@@ -1,0 +1,151 @@
+Browser tab: 14, Title: "WayFind · Course explorer", URL: "http://127.0.0.1:8091/".
+1 AXWebArea WayFind · Course explorer, URL: 127.0.0.1:8091/
+	2 container
+		3 link Description: WayFind home, Value: 127.0.0.1:8091/
+		4 text HARVARD SEAS · DATA SCIENCE Course explorer
+	5 container
+		6 text YOUR NEXT CHAPTER STARTS HERE
+		7 heading Find courses. Follow your curiosity., Value: 1
+			8 text Find courses.
+			9 text Follow your curiosity.
+		10 text Bring your background and ambitions. Explore courses with the context and sources to make an informed next step.
+		11 container Course exploration steps
+			12 link Description: 01 Your direction, Value: 127.0.0.1:8091/#profile-title
+			13 link Description: 02 Discover courses, Value: 127.0.0.1:8091/#results-title
+			14 link Description: 03 Build a shortlist, Value: 127.0.0.1:8091/#shortlist-title
+		15 text Take a look around.
+		16 text Try the interface with clearly labeled sample courses.
+		17 button Try a sample search, ID: try-demo
+		18 container Where do you want to go?
+			19 text 01
+			20 text A LITTLE ABOUT YOU
+			21 heading Where do you want to go?, Value: 2, ID: profile-title
+				22 text Where do you want to go?
+			23 container search-form
+				24 container
+					25 text Your background Optional
+				26 text entry area (settable) Your background Optional, ID: background
+				27 container
+					28 text Completed courses Optional
+				29 text field (settable) Completed courses Optional, ID: completed
+				30 text Separate course codes with commas.
+				31 container
+					32 text What is your direction? Optional
+				33 pop up button (collapsed, settable) What is your direction? Optional, Value: Statistics & Statistical Modeling, ID: goal, Secondary Actions: Expand
+					34 menu
+						35 Still exploring
+						36 AI & Machine Learning
+						37 (selected) Statistics & Statistical Modeling
+						38 Applied Data Science
+						39 Data Engineering & Computing Systems
+						40 Scientific Computing & Mathematical Modeling
+						41 Algorithms & Computer Science Foundations
+						42 Responsible & Human-Centered AI
+						43 Data Visualization
+						44 Other — describe your direction
+				45 text These areas reflect our course collection; coverage varies. Direction is used only when you include profile context below.
+				46 text What would you like to explore?
+				47 text entry area (settable) What would you like to explore?, Value: Bayesian statistics, ID: interests
+				48 checkbox (settable, integer) Description: Include my background, direction and completed courses in the search, Value: 1, ID: include-profile
+				49 text Search uses your interests by default. Adding profile context can change the matches; it does not check course level, prerequisites or exclude completed courses.
+				50 container Example interests
+					51 text Start with an idea
+					52 button Bayesian statistics
+					53 button Deep learning
+					54 button Responsible AI
+				55 button (collapsed) Preview options, Secondary Actions: Expand
+					56 text Preview options
+				57 button Explore courses, ID: submit
+		58 container Your course discoveries
+			59 text 02
+			60 text MAKE YOUR NEXT MOVE
+			61 heading Your course discoveries, Value: 2, ID: results-title
+				62 text Your course discoveries
+			95 text Live search
+			96 text 5 courses returned. Review the sources and save courses that interest you.
+			97 text Dataset: sha256-09fc6649582f · Ranker: linear-ms3-labels-v0.1-e0c44f31f1
+			98 text Exploring: Bayesian statistics · With profile context
+			94 container results
+				99 container
+					100 text STAT 120 2026 Fall
+					101 heading Introduction to Bayesian Inference and Applications, Value: 3
+						102 text Introduction to Bayesian Inference and Applications
+					103 text Catalog category: Statistics elective Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis. Course site: https://locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188
+					104 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						105 text Read supporting course context
+					106 text Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis.
+					107 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/STAT/120/
+					108 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					109 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					110 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188
+					111 text Source retrieved: 2026-10-08
+					112 checkbox Description: Save or unsave STAT 120, Value: 0
+				113 container
+					114 text STAT 220 2026 Spring
+					115 heading Bayesian Inference, Value: 3
+						116 text Bayesian Inference
+					117 text Catalog category: Statistics elective Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison. Notes: For Spring 2026, STAT 220 D001 (M 4:30-5:45pm) will meet in Maxwell-Dworkin 223. Course site: https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174
+					118 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						119 text Read supporting course context
+					120 text Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison.
+					121 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/STAT/220/
+					122 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					123 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					124 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174
+					125 text Source retrieved: 2026-10-08
+					126 checkbox Description: Save or unsave STAT 220, Value: 0
+				127 container
+					128 text STAT 111 2027 Spring
+					129 heading Introduction to Statistical Inference, Value: 3
+						130 text Introduction to Statistical Inference
+					131 text Catalog category: Data Science/Machine Learning Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data. Notes: The following STAT 111 sections will meet in Maxwell-Dworkin in Spring 2026: D001: M 10:30-11:45am MD 234 D008: T 3-4:15pm MD 234 D014: Th 3-4:15pm MD 234 D017: F 1:30-2:45pm MD 234 Course site: https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018
+					132 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						133 text Read supporting course context
+					134 text Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data.
+					135 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/STAT/111/
+					136 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					137 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					138 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018
+					139 text Source retrieved: 2026-10-08
+					140 checkbox Description: Save or unsave STAT 111, Value: 0
+				141 container
+					142 text STAT 149 2026 Spring
+					143 heading Introduction to Generalized Linear Models, Value: 3
+						144 text Introduction to Generalized Linear Models
+					145 text Catalog category: Data Science/Machine Learning Sequel to Statistics 139, emphasizing common methods for analyzing continuous non-normal and categorical data. Topics include logistic regression, log-linear models, multinomial logit models, proportional odds models for ordinal data, Gamma and inverse-Gaussian models, over-dispersion, analysis of deviance, model selection and criticism, model diagnostics, and an introduction to non-parametric regression methods. Notes: Examples will be drawn from several fields, particularly from biology and social sciences. For Spring 2026, STAT 149 D002 will meet in Maxwell-Dworkin 206. Course site: https://locator.tlt.harvard.edu/course/colgsas-118974/2025/spring/10449
+					146 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						147 text Read supporting course context
+					148 text Sequel to Statistics 139, emphasizing common methods for analyzing continuous non-normal and categorical data. Topics include logistic regression, log-linear models, multinomial logit models, proportional odds models for ordinal data, Gamma and inverse-Gaussian models, over-dispersion, analysis of deviance, model selection and criticism, model diagnostics, and an introduction to non-parametric regression methods.
+					149 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/STAT/149/
+					150 link Description: Source 2 ↗, Value: beta.my.harvard.edu/course/STAT149/2026-Spring/001
+					151 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					152 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-118974/2025/spring/10449
+					153 text Source retrieved: 2026-10-08
+					154 checkbox Description: Save or unsave STAT 149, Value: 0
+				155 container
+					156 text STAT 230 2027 Spring
+					157 heading Multivariate Statistical Analysis, Value: 3
+						158 text Multivariate Statistical Analysis
+					159 text Catalog category: Statistics elective Multivariate inference and data analysis. Advanced matrix theory and distributions, including Multivariate Normal, Wishart, and multilevel models. Supervised learning: multivariate regression, classification, and discriminant analysis. Unsupervised learning: dimension reduction, principal components, clustering, and factor analysis. Course site: https://locator.tlt.harvard.edu/course/colgsas-119940/2023/fall/17728
+					160 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						161 text Read supporting course context
+					162 text Multivariate inference and data analysis. Advanced matrix theory and distributions, including Multivariate Normal, Wishart, and multilevel models. Supervised learning: multivariate regression, classification, and discriminant analysis. Unsupervised learning: dimension reduction, principal components, clustering, and factor analysis.
+					163 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/STAT/230/
+					164 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					165 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					166 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-119940/2023/fall/17728
+					167 text Source retrieved: 2026-10-08 Missing or uncertain: instructors; meeting_days; meeting_time
+					168 checkbox Description: Save or unsave STAT 230, Value: 0
+			74 text Search covers a limited data science course snapshot, not the full Harvard catalog. Your subject may be missing; returned courses can teach related methods without covering the subject itself. Confirm degree requirements, prerequisites, course level and future offerings with your program advisor.
+			75 container Your course shortlist
+				76 text 03
+				77 text KEEP WHAT SPARKS AN IDEA
+				78 heading Your course shortlist, Value: 2, ID: shortlist-title
+					79 text Your course shortlist
+				80 text 0 saved
+				81 text Save courses to revisit during this session. Refreshing clears the list. Saving a course does not add it to a validated degree plan.
+				82 text See something interesting? Choose “Save course” on a result to keep it here.
+	83 container
+		84 text WayFind · A clearer view of what’s next. Course discovery · Roadmap planning comes later
+
+The focused UI element is 1 AXWebArea WayFind · Course explorer, URL: 127.0.0.1:8091/

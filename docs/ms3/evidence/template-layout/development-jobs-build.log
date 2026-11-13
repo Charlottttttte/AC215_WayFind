@@ -1,0 +1,111 @@
+ Image wayfind-ms3-dev-data-processor Building 
+ Image wayfind-ms3-dev-data-collector Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.21kB done
+#1 DONE 0.0s
+
+#2 [data-collector internal] load build definition from Dockerfile
+#2 transferring dockerfile: 461B done
+#2 DONE 0.0s
+
+#3 [data-processor internal] load build definition from Dockerfile
+#3 transferring dockerfile: 944B done
+#3 DONE 0.0s
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [data-processor internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#5 DONE 0.5s
+
+#6 [data-collector internal] load metadata for docker.io/library/python:3.12.12-slim
+#6 DONE 0.5s
+
+#7 [data-processor internal] load .dockerignore
+#7 transferring context: 349B done
+#7 DONE 0.0s
+
+#8 [data-collector internal] load .dockerignore
+#8 transferring context: 64B done
+#8 DONE 0.0s
+
+#9 [data-collector internal] load build context
+#9 transferring context: 195B done
+#9 DONE 0.0s
+
+#10 [data-processor uv 1/1] FROM ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7
+#10 resolve ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7 0.0s done
+#10 DONE 0.0s
+
+#11 [data-collector stage-1 1/6] FROM docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+#11 resolve docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c 0.0s done
+#11 DONE 0.0s
+
+#12 [data-collector stage-1 5/6] RUN uv sync --frozen --no-dev && mkdir /data && chown 10001:10001 /data
+#12 CACHED
+
+#13 [data-collector stage-1 4/6] COPY pyproject.toml uv.lock ./
+#13 CACHED
+
+#14 [data-collector stage-1 3/6] WORKDIR /app
+#14 CACHED
+
+#15 [data-collector stage-1 6/6] COPY scripts ./scripts
+#15 CACHED
+
+#16 [data-processor internal] load build context
+#16 transferring context: 893B done
+#16 DONE 0.0s
+
+#17 [data-processor stage-1 5/9] COPY api-service/pyproject.toml api-service/uv.lock ./
+#17 CACHED
+
+#18 [data-processor stage-1 6/9] RUN uv sync --frozen --no-dev
+#18 CACHED
+
+#19 [data-processor stage-1 8/9] COPY data-processor/cli.py data-processor/docker-entrypoint.sh ./
+#19 CACHED
+
+#20 [data-processor stage-1 3/9] RUN useradd --uid 10001 --create-home app && mkdir /index && chown 10001:10001 /index
+#20 CACHED
+
+#21 [data-processor stage-1 4/9] WORKDIR /app
+#21 CACHED
+
+#22 [data-processor stage-1 2/6] COPY --from=uv /uv /uvx /bin/
+#22 CACHED
+
+#23 [data-processor stage-1 7/9] COPY api-service/wayfind_retrieval ./wayfind_retrieval
+#23 CACHED
+
+#24 [data-processor stage-1 9/9] RUN python -c "from wayfind_retrieval.embeddings import MiniLMEmbedder; MiniLMEmbedder().embed(['warm up'])"
+#24 CACHED
+
+#25 [data-processor] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:a4f0d02eb6b4a14642ab451d058fd4db3c8bc14d7c9a481f2a3d905353875555 done
+#25 exporting config sha256:18891c663a25f33364eb78895d7f5de8535726ae07a8feea4c61284f255bbfbd done
+#25 exporting attestation manifest sha256:80854a273d6856d30c6815902898fdc42ab90df6d00bfb72b186f0d3870342ba
+#25 exporting attestation manifest sha256:80854a273d6856d30c6815902898fdc42ab90df6d00bfb72b186f0d3870342ba done
+#25 exporting manifest list sha256:0cb3e9e3d7e1c2c230ee467054c0f82e9f9aba246608d8dd384cad721b9df736 done
+#25 naming to docker.io/library/wayfind-ms3-dev-data-processor:latest done
+#25 unpacking to docker.io/library/wayfind-ms3-dev-data-processor:latest done
+#25 DONE 0.1s
+
+#26 [data-collector] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:51a5c1e8b56aef942b4c884aa2fe49d05f2279eac045fa50cbc16bc1a1bf6dbb done
+#26 exporting config sha256:66431828cde43e8c78beeee5d75712a8da00094b29921681c4ba3d60bff0c478 done
+#26 exporting attestation manifest sha256:c8d01406cd70afbad60a8a934e557098de6eb7d2a96091a5357ec2d10d38788b done
+#26 exporting manifest list sha256:0dd73acbda0335d6055035afa317bd774e0d3bef666b8db675df16348a576bed done
+#26 naming to docker.io/library/wayfind-ms3-dev-data-collector:latest done
+#26 unpacking to docker.io/library/wayfind-ms3-dev-data-collector:latest done
+#26 DONE 0.1s
+
+#27 [data-collector] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [data-processor] resolving provenance for metadata file
+#28 DONE 0.0s
+ Image wayfind-ms3-dev-data-collector Built 
+ Image wayfind-ms3-dev-data-processor Built 

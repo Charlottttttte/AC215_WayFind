@@ -1,0 +1,23 @@
+........................................................................ [ 68%]
+.................................                                        [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.12-final-0 _______________
+
+Name                                  Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------
+wayfind_retrieval/__init__.py             0      0   100%
+wayfind_retrieval/api.py                129      5    96%   211-216, 220
+wayfind_retrieval/chunking.py            41      0   100%
+wayfind_retrieval/cloud.py               17      4    76%   19-22, 26
+wayfind_retrieval/config.py              28      1    96%   35
+wayfind_retrieval/data.py                74      0   100%
+wayfind_retrieval/embeddings.py          35      4    89%   28-30, 33, 56
+wayfind_retrieval/evaluate.py            45      1    98%   88
+wayfind_retrieval/index.py               75      8    89%   132-138, 142
+wayfind_retrieval/ranker.py             125      0   100%
+wayfind_retrieval/reranking.py           81      3    96%   99, 102, 104
+wayfind_retrieval/search.py              57      3    95%   51, 73, 92
+wayfind_retrieval/serving_ranker.py      56      7    88%   29, 32, 34, 46, 60, 65-66
+-------------------------------------------------------------------
+TOTAL                                   763     36    95%
+105 passed in 11.77s

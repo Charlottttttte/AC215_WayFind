@@ -1,0 +1,19 @@
+
+> wayfind-frontend@0.1.0 test
+> node --test tests/shortlist.test.mjs
+
+✔ saving and unsaving the same course does not duplicate it or mutate prior state (0.725834ms)
+✔ model provenance stays with a saved course across later searches (0.070167ms)
+✔ response metadata distinguishes a ranker, baseline, and legacy API (0.110125ms)
+✔ model failure produces an explicit error instead of preview results (0.623083ms)
+✔ synthetic and live courses with the same ID remain separately labeled (0.057542ms)
+✔ saving a second course preserves the first source record and dataset version (0.170041ms)
+✔ optional catalog category is preserved without accepting unsafe source links (0.222333ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.506458

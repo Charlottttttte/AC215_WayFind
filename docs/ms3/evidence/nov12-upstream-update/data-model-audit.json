@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-11-12T23:43:05.172030+00:00",
+  "data_files": {
+    "finance_economics_courses.csv": {
+      "rows": 398,
+      "sha256": "24b91cd10cbd0f616bdb247c87996b8d4119f1236d76e3b9a829545dd161aec1",
+      "unique_catalog_codes": 377,
+      "rows_with_description": 398,
+      "rows_missing_term": 288,
+      "institutions": {
+        "Harvard University": 12,
+        "Massachusetts Institute of Technology": 201,
+        "Brown University": 185
+      }
+    },
+    "finance_economics_harvard_historical_courses.csv": {
+      "rows": 342,
+      "sha256": "3f6663837071548e1ae4d0d147c31a0da1b6bd5570e617c27307ea507f712ae1",
+      "unique_catalog_codes": 144,
+      "rows_with_description": 0,
+      "rows_missing_term": 0,
+      "institutions": {
+        "Harvard University": 342
+      }
+    },
+    "finance_economics_course_evaluations.csv": {
+      "rows": 1195,
+      "sha256": "2501cb064e3f7b7589e269854a12f8f651d4f76c2c06738c87d74bc63b8dd99a",
+      "unique_catalog_codes": 367
+    },
+    "finance_economics_instructor_evaluations.csv": {
+      "rows": 1087,
+      "sha256": "6629426ec484d5d3c6b29178ba38f20c7838f7e54e1de6a8f836dc090a04a26d",
+      "unique_catalog_codes": 193
+    }
+  },
+  "pipeline": {
+    "recorded_state": "PIPELINE_STATE_SUCCEEDED",
+    "job_name": "projects/761715295725/locations/us-central1/pipelineJobs/wayfind-20261112-201414-6f87975-5258",
+    "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "course_dataset_version": "sha256-09fc6649582f",
+    "course_dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+    "artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+    "matches_serving_weights_and_embedding": true,
+    "is_current_serving_file": false
+  },
+  "serving": {
+    "unchanged_course_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+    "unchanged_ranker_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4",
+    "new_catalog_indexed": false
+  },
+  "audit_scope": "Original pre-pin audit retained; subsequent serving pin recorded separately below.",
+  "serving_after_pipeline_pin": {
+    "artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+    "local_real_model_smoke": "pipeline-local-smoke.json",
+    "cloud_revision": "wayfind-api-00003-vmj",
+    "cloud_evidence": "cloud-acceptance.json",
+    "new_catalog_indexed": false
+  }
+}

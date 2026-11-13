@@ -1,0 +1,71 @@
+ Image wayfind-ms3-api-frontend-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.23kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 630B done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.12-slim
+#4 ...
+
+#5 [internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#5 DONE 0.4s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.12-slim
+#4 DONE 0.5s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 195B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 6.82kB done
+#7 DONE 0.0s
+
+#8 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7
+#8 resolve ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-1 1/8] FROM docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+#9 resolve docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c 0.0s done
+#9 DONE 0.0s
+
+#10 [stage-1 5/8] RUN uv sync --frozen --no-dev
+#10 CACHED
+
+#11 [stage-1 2/8] COPY --from=uv /uv /uvx /bin/
+#11 CACHED
+
+#12 [stage-1 3/8] WORKDIR /app
+#12 CACHED
+
+#13 [stage-1 4/8] COPY pyproject.toml uv.lock ./
+#13 CACHED
+
+#14 [stage-1 6/8] COPY --chown=10001:10001 server.py ./
+#14 CACHED
+
+#15 [stage-1 7/8] COPY --chown=10001:10001 index.html ./
+#15 DONE 0.0s
+
+#16 [stage-1 8/8] COPY --chown=10001:10001 src ./src
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:a4d7c9e34ebcb1a60a7476e75de52be8b5d32461a0091fdeded8c5ae23c7b68c done
+#17 exporting config sha256:bf3b84b7a8bf0d8b53c505b0a278eebb0b4b44c51d9adffcf93ed14455afdaba done
+#17 exporting attestation manifest sha256:2fc760d40ee7c2c313003a2572d771baa49e1e20baf6c9cf702958b4a2bcc656 done
+#17 exporting manifest list sha256:0d9165742ab541e8c4a10741c61decaa971a96b3f6fa3b5bd8e98ba30328fb03 done
+#17 naming to docker.io/library/wayfind-ms3-api-frontend-app:latest done
+#17 unpacking to docker.io/library/wayfind-ms3-api-frontend-app:latest 0.0s done
+#17 DONE 0.1s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image wayfind-ms3-api-frontend-app Built 

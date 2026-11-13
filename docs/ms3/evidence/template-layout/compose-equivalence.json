@@ -1,0 +1,10 @@
+{
+  "equal": true,
+  "services": [
+    "api-service",
+    "data-collector",
+    "data-processor",
+    "frontend-app"
+  ],
+  "checked": "root and src entrypoints resolve identical build contexts, volumes and dependencies"
+}

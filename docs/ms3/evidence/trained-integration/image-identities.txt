@@ -1,0 +1,3 @@
+["wayfind-ms3-api-api-service:latest"] sha256:b22ee18f69e5b5c8f666628f19c23d63ec841a2f34ae065a49c47eff606fb16f
+["wayfind-ms3-api-frontend-app:latest"] sha256:0d9165742ab541e8c4a10741c61decaa971a96b3f6fa3b5bd8e98ba30328fb03
+["wayfind-ms3-ranked-cloud:local"] sha256:e720644fb1f706ef9da7e28bdad18a59aaf98e87d2bbe4159b6c1b222cd437be

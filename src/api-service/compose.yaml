@@ -20,7 +20,12 @@ services:
     depends_on:
       indexer:
         condition: service_completed_successfully
-    environment: *backend-env
+    environment:
+      <<: *backend-env
+      WAYFIND_RANKER_PATH: ${WAYFIND_RANKER_PATH:-}
+      WAYFIND_RANKER_FACTORY: ${WAYFIND_RANKER_FACTORY:-}
+      WAYFIND_RANKER_REQUIRED: ${WAYFIND_RANKER_REQUIRED:-false}
+      WAYFIND_RERANK_CANDIDATES: ${WAYFIND_RERANK_CANDIDATES:-20}
     volumes:
       - ../../data:/data:ro
       - index:/index

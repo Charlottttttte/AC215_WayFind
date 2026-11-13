@@ -1,0 +1,38 @@
+[
+  {
+    "event": "search",
+    "request_id": "ms3-smoke-6573d8cdb1664b99833fe53661219847",
+    "dataset_version": "sha256-09fc6649582f",
+    "ranker_version": null,
+    "ranker_artifact_sha256": null,
+    "query_chars": 97,
+    "top_k": 3,
+    "ranking_mode": "embedding",
+    "candidate_count": 3,
+    "results": [
+      "STAT 120",
+      "STAT 220",
+      "STAT 111"
+    ],
+    "latency_ms": 225.3
+  },
+  {
+    "event": "search",
+    "request_id": "ms3-local-proxy-check",
+    "dataset_version": "sha256-09fc6649582f",
+    "ranker_version": null,
+    "ranker_artifact_sha256": null,
+    "query_chars": 58,
+    "top_k": 5,
+    "ranking_mode": "embedding",
+    "candidate_count": 5,
+    "results": [
+      "STAT 120",
+      "STAT 220",
+      "STAT 111",
+      "APCOMP 209A",
+      "APCOMP 209B"
+    ],
+    "latency_ms": 71.26
+  }
+]

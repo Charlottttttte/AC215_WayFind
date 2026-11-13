@@ -1,4 +1,4 @@
-import {buildRequest, normalizeResponse, searchCourses} from './api.mjs';
+import {buildRequest, normalizeResponse, searchCourses, rankingLabel} from './api.mjs';
 import {mockSearch} from './mock.mjs';
 import {courseKey, toggleCourse} from './shortlist.mjs';
 
@@ -40,7 +40,7 @@ function renderShortlist() {
   container.replaceChildren();
   $('shortlist-count').textContent = `${saved.size} saved`;
   if (!saved.size) container.append(element('p', 'See something interesting? Choose “Save course” on a result to keep it here.', 'shortlist-empty'));
-  for (const [key, {course, synthetic, datasetVersion}] of saved) {
+  for (const [key, {course, synthetic, datasetVersion, rankerVersion, rankingMode}] of saved) {
     const row = element('article', '', 'saved-course');
     const heading = element('div', '', 'saved-heading');
     const title = element('div');
@@ -58,11 +58,12 @@ function renderShortlist() {
     });
     heading.append(title, remove);
     row.append(heading, element('p', `${course.term || 'Term not provided'} · Dataset: ${datasetVersion || 'Version not provided'}`, 'hint'), sourceLinks(course, synthetic));
+    if (!synthetic) row.append(element('p', rankingLabel({ranking_mode: rankingMode, ranker_version: rankerVersion}), 'hint'));
     container.append(row);
   }
 }
 
-function renderCard(course, synthetic, datasetVersion) {
+function renderCard(course, synthetic, datasetVersion, ranking = {}) {
   const card = element('article', '', 'course-card');
   const meta = element('div', '', 'course-meta');
   meta.append(element('span', course.course_id), element('span', course.term || 'Term not provided'));
@@ -80,7 +81,7 @@ function renderCard(course, synthetic, datasetVersion) {
   save.dataset.courseKey = courseKey(course, synthetic);
   save.setAttribute('aria-label', `Save or unsave ${course.course_id}`);
   save.addEventListener('click', () => {
-    saved = toggleCourse(saved, course, synthetic, datasetVersion);
+    saved = toggleCourse(saved, course, synthetic, datasetVersion, ranking);
     const isSaved = saved.has(courseKey(course, synthetic));
     renderShortlist();
     updateSaveButtons();
@@ -103,12 +104,12 @@ function renderEmpty() {
 async function runSearch(search) {
   if ($('submit').disabled) return;
   lastSearch = search;
-  const {payload, synthetic, scenario, interests} = search;
+  const {payload, synthetic, scenario, interests, includeProfile} = search;
   $('error').hidden = true;
   $('retry-search').hidden = true;
   $('results').replaceChildren();
   $('provenance').textContent = '';
-  $('search-summary').textContent = `Exploring: ${interests}`;
+  $('search-summary').textContent = `Exploring: ${interests} · ${includeProfile ? 'With profile context' : 'Interests only'}`;
   $('search-summary').hidden = false;
   $('mode-label').textContent = synthetic ? 'Synthetic preview' : 'Live search';
   $('status').textContent = synthetic ? 'Loading synthetic sample results…' : 'Searching for courses…';
@@ -127,8 +128,8 @@ async function runSearch(search) {
     const data = synthetic ? normalizeResponse(await mockSearch(scenario)) : await searchCourses(payload);
     $('results').replaceChildren();
     $('status').textContent = data.results.length ? `${data.results.length} ${synthetic ? 'synthetic sample results' : 'courses returned'}. Review the sources and save courses that interest you.` : 'No matches found.';
-    $('provenance').textContent = `Dataset: ${data.dataset_version || 'Version not provided'}${synthetic ? ' · Interface preview only; not real retrieval.' : ''}`;
-    for (const course of data.results) $('results').append(renderCard(course, synthetic, data.dataset_version));
+    $('provenance').textContent = `Dataset: ${data.dataset_version || 'Version not provided'} · ${synthetic ? 'Interface preview only; not real retrieval.' : rankingLabel(data)}`;
+    for (const course of data.results) $('results').append(renderCard(course, synthetic, data.dataset_version, data));
     if (!data.results.length) renderEmpty();
     updateSaveButtons();
     if (window.matchMedia('(max-width: 700px)').matches) $('results-title').scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -151,7 +152,7 @@ form.addEventListener('submit', event => {
   const profile = Object.fromEntries(new FormData(form));
   try {
     const payload = buildRequest(profile);
-    runSearch({payload, interests: profile.interests.trim(), synthetic: $('mock-mode').checked, scenario: $('scenario').value});
+    runSearch({payload, interests: profile.interests.trim(), includeProfile: profile.include_profile === 'on', synthetic: $('mock-mode').checked, scenario: $('scenario').value});
   } catch (error) {
     $('error').textContent = error.message;
     $('error').hidden = false;
@@ -168,8 +169,18 @@ $('try-demo').addEventListener('click', () => {
   $('scenario').value = 'success';
   form.requestSubmit();
 });
+function updateDirectionField() {
+  const custom = $('goal').value === 'other';
+  $('custom-direction-field').hidden = !custom;
+  $('custom-direction').disabled = !custom;
+}
+
+$('goal').addEventListener('change', updateDirectionField);
+updateDirectionField();
+
 document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
   $('interests').value = button.dataset.example;
-  form.querySelector(`[name="goal"][value="${button.dataset.goal}"]`).checked = true;
+  $('goal').value = button.dataset.goal;
+  updateDirectionField();
   $('interests').focus();
 }));

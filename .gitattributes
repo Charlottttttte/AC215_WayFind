@@ -1,0 +1,5 @@
+# Preserve captured terminal output, including trailing spaces and blank lines.
+# Keep whitespace checking enabled for application code and documentation.
+docs/ms3/evidence/**/*.log -whitespace linguist-generated=true
+docs/ms3/evidence/**/*.txt -whitespace linguist-generated=true
+docs/ms3/runs/**/deployment.log -whitespace linguist-generated=true

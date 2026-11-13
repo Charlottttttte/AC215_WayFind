@@ -1,0 +1,101 @@
+{
+  "recorded_at_utc": "2026-11-12T23:58:18.130400+00:00",
+  "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app",
+  "verification": "ranked_api",
+  "expected_ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+  "success": true,
+  "health_status": 200,
+  "health": {
+    "status": "ok",
+    "component": "backend",
+    "dataset_version": "sha256-09fc6649582f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "courses": 36,
+    "chunks": 46,
+    "ranker_status": "ready",
+    "ranking_mode": "reranked",
+    "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "ranker_training_data_version": "ms3-labels-v0.1",
+    "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2"
+  },
+  "request_id": "ms3-smoke-0bd98301675c4a058f7dbe6f232758ff",
+  "response_request_id": "ms3-smoke-0bd98301675c4a058f7dbe6f232758ff",
+  "search_status": 200,
+  "request": {
+    "query": "Interests: I want to learn Bayesian models and statistical inference.\nCareer goal: PhD / research",
+    "top_k": 3
+  },
+  "response": {
+    "dataset_version": "sha256-09fc6649582f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "ranking_mode": "reranked",
+    "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "ranker_training_data_version": "ms3-labels-v0.1",
+    "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+    "results": [
+      {
+        "course_id": "STAT 120",
+        "title": "Introduction to Bayesian Inference and Applications",
+        "term": "2026 Fall",
+        "description": "Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis. Course site: https://locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188",
+        "context": "Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/120/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.6774,
+        "chunk_id": "STAT 120#0",
+        "requirement_area": "Statistics elective",
+        "harvard_course_id": "156425",
+        "ranker_score": 3.9026
+      },
+      {
+        "course_id": "STAT 220",
+        "title": "Bayesian Inference",
+        "term": "2026 Spring",
+        "description": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison. Notes: For Spring 2026, STAT 220 D001 (M 4:30-5:45pm) will meet in Maxwell-Dworkin 223. Course site: https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174",
+        "context": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/220/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.6348,
+        "chunk_id": "STAT 220#0",
+        "requirement_area": "Statistics elective",
+        "harvard_course_id": "118016",
+        "ranker_score": 3.3157
+      },
+      {
+        "course_id": "STAT 111",
+        "title": "Introduction to Statistical Inference",
+        "term": "2027 Spring",
+        "description": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data. Notes: The following STAT 111 sections will meet in Maxwell-Dworkin in Spring 2026: D001: M 10:30-11:45am MD 234 D008: T 3-4:15pm MD 234 D014: Th 3-4:15pm MD 234 D017: F 1:30-2:45pm MD 234 Course site: https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018",
+        "context": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/111/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.5164,
+        "chunk_id": "STAT 111#0",
+        "requirement_area": "Data Science/Machine Learning",
+        "harvard_course_id": "111036",
+        "ranker_score": 2.9145
+      }
+    ]
+  },
+  "invalid_input_status": 422
+}

@@ -1,0 +1,51 @@
+ Container wayfind-ms3-dev-frontend-app-run-c82a5405f9b8 Creating 
+ Container wayfind-ms3-dev-frontend-app-run-c82a5405f9b8 Created 
+
+> wayfind-frontend@0.1.0 test
+> node --test tests/shortlist.test.mjs
+
+TAP version 13
+# Subtest: saving and unsaving the same course does not duplicate it or mutate prior state
+ok 1 - saving and unsaving the same course does not duplicate it or mutate prior state
+  ---
+  duration_ms: 0.354167
+  ...
+# Subtest: model provenance stays with a saved course across later searches
+ok 2 - model provenance stays with a saved course across later searches
+  ---
+  duration_ms: 0.108625
+  ...
+# Subtest: response metadata distinguishes a ranker, baseline, and legacy API
+ok 3 - response metadata distinguishes a ranker, baseline, and legacy API
+  ---
+  duration_ms: 0.127458
+  ...
+# Subtest: model failure produces an explicit error instead of preview results
+ok 4 - model failure produces an explicit error instead of preview results
+  ---
+  duration_ms: 0.763166
+  ...
+# Subtest: synthetic and live courses with the same ID remain separately labeled
+ok 5 - synthetic and live courses with the same ID remain separately labeled
+  ---
+  duration_ms: 0.126917
+  ...
+# Subtest: saving a second course preserves the first source record and dataset version
+ok 6 - saving a second course preserves the first source record and dataset version
+  ---
+  duration_ms: 0.333708
+  ...
+# Subtest: optional catalog category is preserved without accepting unsafe source links
+ok 7 - optional catalog category is preserved without accepting unsafe source links
+  ---
+  duration_ms: 0.205875
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40.037083

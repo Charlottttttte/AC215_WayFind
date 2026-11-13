@@ -1,0 +1,12 @@
+# Allowlist for the shared data-processor build context.
+*
+!api-service/
+!api-service/pyproject.toml
+!api-service/uv.lock
+!api-service/wayfind_retrieval/
+!api-service/wayfind_retrieval/**
+!data-processor/
+!data-processor/Dockerfile
+!data-processor/cli.py
+!data-processor/docker-entrypoint.sh
+**/__pycache__

@@ -1,0 +1,83 @@
+api-service-1  | INFO:     Will watch for changes in these directories: ['/app/api', '/app/wayfind_retrieval']
+api-service-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-service-1  | INFO:     Started reloader process [1] using WatchFiles
+api-service-1  | Process SpawnProcess-1:
+api-service-1  | Traceback (most recent call last):
+api-service-1  |   File "/usr/local/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+api-service-1  |     self.run()
+api-service-1  |   File "/usr/local/lib/python3.12/multiprocessing/process.py", line 108, in run
+api-service-1  |     self._target(*self._args, **self._kwargs)
+api-service-1  |   File "/opt/venv/lib/python3.12/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+api-service-1  |     target(sockets=sockets)
+api-service-1  |   File "/opt/venv/lib/python3.12/site-packages/uvicorn/server.py", line 86, in run
+api-service-1  |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+api-service-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-service-1  |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+api-service-1  |     return runner.run(main)
+api-service-1  |            ^^^^^^^^^^^^^^^^
+api-service-1  |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+api-service-1  |     return self._loop.run_until_complete(task)
+api-service-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-service-1  |   File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+api-service-1  |   File "/opt/venv/lib/python3.12/site-packages/uvicorn/server.py", line 90, in serve
+api-service-1  |     await self._serve(sockets)
+api-service-1  |   File "/opt/venv/lib/python3.12/site-packages/uvicorn/server.py", line 97, in _serve
+api-service-1  |     config.load()
+api-service-1  |   File "/opt/venv/lib/python3.12/site-packages/uvicorn/config.py", line 511, in load
+api-service-1  |     self.loaded_app = self.load_app()
+api-service-1  |                       ^^^^^^^^^^^^^^^
+api-service-1  |   File "/opt/venv/lib/python3.12/site-packages/uvicorn/config.py", line 434, in load_app
+api-service-1  |     return import_from_string(self.app)
+api-service-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-service-1  |   File "/opt/venv/lib/python3.12/site-packages/uvicorn/importer.py", line 19, in import_from_string
+api-service-1  |     module = importlib.import_module(module_str)
+api-service-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-service-1  |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
+api-service-1  |     return _bootstrap._gcd_import(name[level:], package, level)
+api-service-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-service-1  |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+api-service-1  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+api-service-1  |   File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+api-service-1  |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+api-service-1  |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+api-service-1  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+api-service-1  |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+api-service-1  |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+api-service-1  |   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+api-service-1  |   File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+api-service-1  |   File "<frozen importlib._bootstrap_external>", line 1191, in get_data
+api-service-1  | OSError: [Errno 5] Input/output error
+api-service-1  | WARNING:  WatchFiles detected changes in 'api/__init__.py'. Reloading...
+api-service-1  | INFO:     Started server process [64]
+api-service-1  | INFO:     Waiting for application startup.
+api-service-1  | INFO:     Application startup complete.
+api-service-1  | INFO:     127.0.0.1:50154 - "GET /health HTTP/1.1" 200 OK
+api-service-1  | WARNING:  WatchFiles detected changes in 'api/service.py', 'api/__init__.py'. Reloading...
+api-service-1  | INFO:     Shutting down
+api-service-1  | INFO:     Waiting for application shutdown.
+api-service-1  | INFO:     Application shutdown complete.
+api-service-1  | INFO:     Finished server process [64]
+api-service-1  | INFO:     Started server process [100]
+api-service-1  | INFO:     Waiting for application startup.
+api-service-1  | INFO:     Application startup complete.
+api-service-1  | WARNING:  WatchFiles detected changes in 'api/__init__.py'. Reloading...
+api-service-1  | INFO:     Shutting down
+api-service-1  | INFO:     Waiting for application shutdown.
+api-service-1  | INFO:     Application shutdown complete.
+api-service-1  | INFO:     Finished server process [100]
+api-service-1  | INFO:     Stopping reloader process [1]
+api-service-1  | INFO:     Will watch for changes in these directories: ['/app/api', '/app/wayfind_retrieval']
+api-service-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-service-1  | INFO:     Started reloader process [1] using WatchFiles
+api-service-1  | WARNING:  WatchFiles detected changes in 'api/service.py'. Reloading...
+api-service-1  | INFO:     Started server process [8]
+api-service-1  | INFO:     Waiting for application startup.
+api-service-1  | INFO:     Application startup complete.
+api-service-1  | INFO:     Shutting down
+api-service-1  | INFO:     Waiting for application shutdown.
+api-service-1  | INFO:     Application shutdown complete.
+api-service-1  | INFO:     Finished server process [8]
+api-service-1  | INFO:     Started server process [35]
+api-service-1  | INFO:     Waiting for application startup.
+api-service-1  | INFO:     Application startup complete.
+api-service-1  | INFO:     127.0.0.1:52526 - "GET /health HTTP/1.1" 200 OK

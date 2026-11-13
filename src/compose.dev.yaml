@@ -1,0 +1,16 @@
+# From src/: docker compose -f docker-compose.yml -f compose.dev.yaml up --build
+services:
+  api-service:
+    build:
+      context: ./api-service
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./api-service:/app
+      # The API integration suite exercises the real frontend proxy over HTTP.
+      - ./frontend-app:/frontend-app:ro
+  frontend-app:
+    build:
+      context: ./frontend-app
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./frontend-app:/app

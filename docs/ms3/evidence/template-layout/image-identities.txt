@@ -1,0 +1,6 @@
+["wayfind-ms3-api-api-service:latest"] sha256:e35ea45623fe88af3f77511fca711aeab75a728848f5a93e08f48c5a68000448
+["wayfind-ms3-api-frontend-app:latest"] sha256:a4d6ce22410a16d7ddd68d08b8a9eb8e9f9fe2a220a65b9c3a7b7ccb9e0e6061
+["wayfind-ms3-api-data-collector:latest"] sha256:82bdb4010c6f2ed5ee8c1af97fb354fea07dfd551707a42dd7182634f897f07c
+["wayfind-ms3-api-data-processor:latest"] sha256:5df5632c40590268beb2113d2355e2773817010f4695059bf70eaef3ee82be21
+["wayfind-ms3-dev-api-service:latest"] sha256:9d5a3afeab1943b847a26785f2c936c583da87d2e2fb15632bc16dc6601b9a70
+["wayfind-ms3-dev-frontend-app:latest"] sha256:6d206e71ce5fe6a2633f09d92f083b3d516856f2d98d40b377a535d70dae038d

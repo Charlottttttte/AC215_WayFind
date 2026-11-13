@@ -1,0 +1,119 @@
+data-collector-1  | {
+data-collector-1  |   "mode": "offline_processed_snapshot",
+data-collector-1  |   "source_file": "scraped_sheet1.csv",
+data-collector-1  |   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+data-collector-1  |   "dataset_version": "sha256-09fc6649582f",
+data-collector-1  |   "rows": 37,
+data-collector-1  |   "unique_courses": 36,
+data-collector-1  |   "source_dates": [
+data-collector-1  |     "2026-10-08"
+data-collector-1  |   ],
+frontend-app-1    | WayFind frontend: http://0.0.0.0:8080
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:52:03] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:52:33] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:53:03] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:53:33] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:53:41] "GET / HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:53:41] "GET /style.css HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:53:41] "GET /app.js HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:53:41] "GET /mock.mjs HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:53:41] "GET /api.mjs HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:53:41] "GET /shortlist.mjs HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:53:50] "POST /api/search HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:54:04] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:54:26] "POST /api/search HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:54:34] "GET /health HTTP/1.1" 200 -
+data-processor-1  | 2026-11-12 17:42:29,011 INFO wayfind.index: Index in /index is current; reusing it
+data-processor-1  | {
+data-processor-1  |   "dataset_version": "sha256-09fc6649582f",
+data-collector-1  |   "output_file": "scraped_sheet1.csv",
+data-collector-1  |   "note": "Validated byte-preserving replay of a processed snapshot; no live collection performed."
+data-collector-1  | }
+data-collector-1  | {
+data-collector-1  |   "mode": "offline_processed_snapshot",
+data-collector-1  |   "source_file": "scraped_sheet1.csv",
+data-collector-1  |   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+data-collector-1  |   "dataset_version": "sha256-09fc6649582f",
+data-collector-1  |   "rows": 37,
+data-collector-1  |   "unique_courses": 36,
+data-collector-1  |   "source_dates": [
+data-collector-1  |     "2026-10-08"
+data-collector-1  |   ],
+data-collector-1  |   "output_file": "scraped_sheet1.csv",
+data-collector-1  |   "note": "Validated byte-preserving replay of a processed snapshot; no live collection performed."
+data-collector-1  | }
+data-processor-1  |   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+data-processor-1  |   "dataset_path": "/data/scraped_sheet1.csv",
+data-processor-1  |   "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+data-processor-1  |   "embedding_dimensions": 384,
+api-service-1     | INFO:     Started server process [1]
+api-service-1     | INFO:     Waiting for application startup.
+api-service-1     | 2026-11-12 17:42:30,722 INFO wayfind.index: Index in /index is current; reusing it
+api-service-1     | 2026-11-12 17:42:32,711 INFO wayfind.api: {"event": "serving_started", "dataset_version": "sha256-09fc6649582f", "ranker_status": "ready", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1"}
+api-service-1     | INFO:     Application startup complete.
+api-service-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-service-1     | INFO:     127.0.0.1:52838 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:59462 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:45304 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:48862 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:38954 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:38296 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:47158 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:50148 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:33110 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:40170 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:47098 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:59260 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     172.22.0.1:63068 - "GET /api/status HTTP/1.1" 200 OK
+api-service-1     | 2026-11-12 17:48:12,832 INFO wayfind.api: {"event": "search", "request_id": "ms3-smoke-8dcc1dd587304c2986f1f291440aed88", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4", "query_chars": 97, "top_k": 3, "ranking_mode": "reranked", "candidate_count": 20, "results": ["STAT 120", "STAT 220", "STAT 111"], "latency_ms": 115.25}
+api-service-1     | INFO:     172.22.0.1:63076 - "POST /api/search HTTP/1.1" 200 OK
+data-processor-1  |   "distance": "cosine",
+data-processor-1  |   "max_chunk_words": 120,
+data-processor-1  |   "courses": 36,
+api-service-1     | INFO:     172.22.0.1:63082 - "POST /api/search HTTP/1.1" 422 Unprocessable Entity
+api-service-1     | INFO:     127.0.0.1:41224 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:57854 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:48834 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:42290 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:36068 - "GET /health HTTP/1.1" 200 OK
+data-processor-1  |   "chunks": 46,
+data-processor-1  |   "courses_without_description": 0,
+data-processor-1  |   "built_at": "2026-11-12T00:11:02+00:00"
+data-processor-1  | }
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:55:04] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:55:34] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 172.22.0.1 - - [12/Nov/2026 17:55:39] "POST /api/search HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:56:04] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:56:34] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:57:05] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:57:35] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:58:05] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:58:35] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:59:05] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 17:59:35] "GET /health HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [12/Nov/2026 18:00:06] "GET /health HTTP/1.1" 200 -
+api-service-1     | INFO:     127.0.0.1:46336 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:55954 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:41630 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:57232 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:54764 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:47166 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | 2026-11-12 17:53:50,054 INFO wayfind.api: {"event": "search", "request_id": "c955a38968694d8e91fbc8c4793e67d8", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4", "query_chars": 58, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 18, "results": ["STAT 120", "STAT 220", "STAT 111", "APCOMP 209B", "COMPSCI 1090B"], "latency_ms": 102.01}
+api-service-1     | INFO:     172.22.0.3:39012 - "POST /api/search HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:42352 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | 2026-11-12 17:54:26,590 INFO wayfind.api: {"event": "search", "request_id": "ms3-trained-frontend-demo", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4", "query_chars": 58, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 18, "results": ["STAT 120", "STAT 220", "STAT 111", "APCOMP 209B", "COMPSCI 1090B"], "latency_ms": 78.58}
+api-service-1     | INFO:     172.22.0.3:53750 - "POST /api/search HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:39754 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:55854 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | 2026-11-12 17:55:39,479 INFO wayfind.api: {"event": "search", "request_id": "460f4591b7634864bdd82713cfa9683a", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4", "query_chars": 67, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 16, "results": ["APCOMP 209B", "COMPSCI 1090B", "COMPSCI 2823R", "COMPSCI 1810", "APMTH 226"], "latency_ms": 181.47}
+api-service-1     | INFO:     172.22.0.3:36170 - "POST /api/search HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:50256 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:34340 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:58874 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:57782 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:43968 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:53926 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:59912 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:45192 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:54072 - "GET /health HTTP/1.1" 200 OK
+api-service-1     | INFO:     127.0.0.1:35824 - "GET /health HTTP/1.1" 200 OK

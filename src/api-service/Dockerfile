@@ -11,6 +11,7 @@ ENV HOME=/home/app HOST=0.0.0.0 PORT=8000 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFF
 USER 10001:10001
 # Bake the embedding model into the image so containers never download it at query time.
 RUN /app/.venv/bin/python -c "from wayfind_retrieval.embeddings import MiniLMEmbedder; MiniLMEmbedder().embed(['warm up'])"
+COPY api ./api
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=60s CMD ["/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
-CMD ["/app/.venv/bin/python", "-m", "wayfind_retrieval.api"]
+CMD ["/app/.venv/bin/python", "-m", "api.service"]

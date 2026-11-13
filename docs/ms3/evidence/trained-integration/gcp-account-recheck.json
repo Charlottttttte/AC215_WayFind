@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-11-12T18:08:34.377806+00:00",
+  "method": "fresh authenticated Cloud Shell commands and HTTPS requests",
+  "active_account": "akshayajayakanth@gmail.com",
+  "visible_projects": [
+    {
+      "project_id": "gen-lang-client-0712477546",
+      "name": "Generative Language Client"
+    },
+    {
+      "project_id": "onyx-dragon-433005-h3",
+      "name": "My First Project"
+    }
+  ],
+  "target_project": "ac215-508223",
+  "target_service": "wayfind-api",
+  "service_read": "PERMISSION_DENIED: run.services.get",
+  "authenticated_requests": [
+    {
+      "path": "/api/status",
+      "http_status": 403
+    },
+    {
+      "path": "/health",
+      "http_status": 403
+    }
+  ],
+  "iam_changed": false,
+  "deployment_performed": false,
+  "credentials_in_report": false
+}

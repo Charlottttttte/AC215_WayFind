@@ -1,0 +1,20 @@
+
+> wayfind-frontend@0.1.0 test
+> node --test tests/shortlist.test.mjs
+
+✔ native model_version reaches the UI and saved provenance through /api/search (0.76025ms)
+✔ saving and unsaving the same course does not duplicate it or mutate prior state (0.056875ms)
+✔ model provenance stays with a saved course across later searches (0.050583ms)
+✔ response metadata distinguishes a ranker, baseline, and legacy API (0.068125ms)
+✔ model failure produces an explicit error instead of preview results (0.254916ms)
+✔ synthetic and live courses with the same ID remain separately labeled (0.053291ms)
+✔ saving a second course preserves the first source record and dataset version (0.372583ms)
+✔ optional catalog category is preserved without accepting unsafe source links (0.222167ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.837

@@ -1,0 +1,78 @@
+
+> wayfind-frontend@0.1.0 test
+> node --test tests/shortlist.test.mjs
+
+TAP version 13
+# Subtest: economics profile searches the stated interests by default through the API
+ok 1 - economics profile searches the stated interests by default through the API
+  ---
+  duration_ms: 2.847667
+  ...
+# Subtest: profile context is included only when explicitly selected
+ok 2 - profile context is included only when explicitly selected
+  ---
+  duration_ms: 0.131
+  ...
+# Subtest: an undecided or unknown direction never silently adds an ML career goal
+ok 3 - an undecided or unknown direction never silently adds an ML career goal
+  ---
+  duration_ms: 0.2835
+  ...
+# Subtest: selected and custom directions are explicit query context, not filters
+ok 4 - selected and custom directions are explicit query context, not filters
+  ---
+  duration_ms: 0.343375
+  ...
+# Subtest: native model_version reaches the UI and saved provenance through /api/search
+ok 5 - native model_version reaches the UI and saved provenance through /api/search
+  ---
+  duration_ms: 0.58075
+  ...
+# Subtest: saving and unsaving the same course does not duplicate it or mutate prior state
+ok 6 - saving and unsaving the same course does not duplicate it or mutate prior state
+  ---
+  duration_ms: 0.121416
+  ...
+# Subtest: model provenance stays with a saved course across later searches
+ok 7 - model provenance stays with a saved course across later searches
+  ---
+  duration_ms: 0.156958
+  ...
+# Subtest: response metadata distinguishes a ranker, baseline, and legacy API
+ok 8 - response metadata distinguishes a ranker, baseline, and legacy API
+  ---
+  duration_ms: 0.073959
+  ...
+# Subtest: model failure produces an explicit error instead of preview results
+ok 9 - model failure produces an explicit error instead of preview results
+  ---
+  duration_ms: 0.450083
+  ...
+# Subtest: synthetic and live courses with the same ID remain separately labeled
+ok 10 - synthetic and live courses with the same ID remain separately labeled
+  ---
+  duration_ms: 0.311083
+  ...
+# Subtest: saving a second course preserves the first source record and dataset version
+ok 11 - saving a second course preserves the first source record and dataset version
+  ---
+  duration_ms: 0.110708
+  ...
+# Subtest: optional catalog category is preserved without accepting unsafe source links
+ok 12 - optional catalog category is preserved without accepting unsafe source links
+  ---
+  duration_ms: 0.102834
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.96125
+
+> wayfind-frontend@0.1.0 check
+> node --check src/app.js && node --check src/api.mjs && node --check src/shortlist.mjs
+

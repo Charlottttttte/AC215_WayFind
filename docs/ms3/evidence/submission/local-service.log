@@ -1,0 +1,24 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+2026-11-13 01:12:50,652 INFO wayfind.index: Index in /index is current; reusing it
+2026-11-13 01:12:58,572 INFO wayfind.api: {"event": "serving_started", "dataset_version": "sha256-09fc6649582f", "ranker_status": "ready", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33914 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52092 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41184 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37818 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.24.0.1:63564 - "GET /api/status HTTP/1.1" 200 OK
+2026-11-13 01:15:20,763 INFO wayfind.api: {"event": "search", "request_id": "ms3-smoke-5f7cb927fff244b984d76d32d398e263", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2", "query_chars": 97, "top_k": 3, "ranking_mode": "reranked", "candidate_count": 20, "results": ["STAT 120", "STAT 220", "STAT 111"], "latency_ms": 226.56}
+INFO:     172.24.0.1:63580 - "POST /api/search HTTP/1.1" 200 OK
+INFO:     172.24.0.1:63588 - "POST /api/search HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:44162 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57350 - "GET /health HTTP/1.1" 200 OK
+2026-11-13 01:16:03,176 INFO wayfind.api: {"event": "search", "request_id": "9a011ef5f43a442c9781624ff005e814", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2", "query_chars": 19, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 13, "results": ["STAT 220", "STAT 120", "STAT 111", "STAT 149", "COMPSCI 1810"], "latency_ms": 597.76}
+INFO:     172.24.0.3:52460 - "POST /api/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52704 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36570 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36508 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.24.0.3:52418 - "POST /api/search HTTP/1.1" 200 OK
+2026-11-13 01:17:55,472 INFO wayfind.api: {"event": "search", "request_id": "submission-frontend-live", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2", "query_chars": 19, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 13, "results": ["STAT 220", "STAT 120", "STAT 111", "STAT 149", "COMPSCI 1810"], "latency_ms": 174.78}

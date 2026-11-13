@@ -1,0 +1,25 @@
+{
+  "evidence_source": "Raw Cloud Build, service, smoke and Cloud Logging records recovered from Cloud Shell; archive checksum verified against the remote file.",
+  "project": "ac215-508223",
+  "build_id": "122e8916-4012-4ac7-9c48-f24dec019de8",
+  "deployment_exit_code": 0,
+  "remote_run_directory": "/home/akshaya_jayakanth/wayfind-ms3-pipeline-deploy-e89ee2e5/docs/ms3/runs/20261112-235553-bb2c60",
+  "log_verification": {
+    "success": true,
+    "request_id": "ms3-smoke-0bd98301675c4a058f7dbe6f232758ff",
+    "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "dataset_version": "sha256-09fc6649582f",
+    "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+    "result_ids": [
+      "STAT 120",
+      "STAT 220",
+      "STAT 111"
+    ],
+    "latency_ms": 229.26,
+    "cloud_revision": "wayfind-api-00003-vmj"
+  },
+  "screenshot": "cloud-run-trained-success.jpg",
+  "new_finance_catalog_served": false,
+  "retained_raw_run": "../../runs/20261112-235553-bb2c60",
+  "archive_sha256": "8d912986c4c465b4b462dcfa3c2c619e5dfe081a9d8d112a89444a589ecb486a"
+}

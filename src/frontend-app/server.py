@@ -1,16 +1,18 @@
-"""MS2 local/demo frontend server and fixed-destination search proxy."""
+"""Local frontend server and fixed-destination search proxy."""
 import json
 import mimetypes
 import os
+import re
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-STATIC = Path(__file__).parent / 'static'
-ASSETS = {'/': 'index.html', '/index.html': 'index.html', '/style.css': 'style.css',
-          '/app.js': 'app.js', '/api.mjs': 'api.mjs', '/mock.mjs': 'mock.mjs',
-          '/shortlist.mjs': 'shortlist.mjs'}
+PUBLIC = Path(__file__).parent
+ASSETS = {'/': 'index.html', '/index.html': 'index.html', '/style.css': 'src/style.css',
+          '/app.js': 'src/app.js', '/api.mjs': 'src/api.mjs', '/mock.mjs': 'src/mock.mjs',
+          '/shortlist.mjs': 'src/shortlist.mjs'}
 MAX_REQUEST = 16_384
 MAX_RESPONSE = 2_000_000
 
@@ -21,6 +23,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(body)))
+        if getattr(self, 'request_id', None):
+            self.send_header('X-Request-ID', self.request_id)
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
@@ -32,16 +36,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split('?', 1)[0]
-        if path == '/health':
+        if path in ('/health', '/healthz'):
             return self.reply(200, b'{"status":"ok","component":"frontend"}')
         asset = ASSETS.get(path)
         if not asset:
             return self.error(404, 'Not found')
         content_type = 'text/javascript' if asset.endswith(('.js', '.mjs')) else mimetypes.guess_type(asset)[0]
-        self.reply(200, (STATIC / asset).read_bytes(), content_type + '; charset=utf-8')
+        self.reply(200, (PUBLIC / asset).read_bytes(), content_type + '; charset=utf-8')
 
     def do_POST(self):
-        if self.path != '/search':
+        supplied = self.headers.get('X-Request-ID', '')
+        self.request_id = supplied if re.fullmatch(r'[A-Za-z0-9_-]{1,64}', supplied) else uuid.uuid4().hex
+        if self.path not in ('/api/search', '/search'):
             return self.error(404, 'Not found')
         if self.headers.get_content_type() != 'application/json':
             return self.error(415, 'Expected application/json')
@@ -68,7 +74,8 @@ class Handler(BaseHTTPRequestHandler):
         if urlparse(url).scheme not in ('http', 'https'):
             return self.error(503, 'Search service is not configured correctly')
         request = Request(url, data=json.dumps({'query': data['query'], 'top_k': top_k}).encode(),
-                          headers={'Content-Type': 'application/json', 'Accept': 'application/json'}, method='POST')
+                          headers={'Content-Type': 'application/json', 'Accept': 'application/json',
+                                   'X-Request-ID': self.request_id}, method='POST')
         try:
             with urlopen(request, timeout=12) as response:
                 raw = response.read(MAX_RESPONSE + 1)
@@ -79,14 +86,25 @@ class Handler(BaseHTTPRequestHandler):
                     return self.error(502, 'Invalid search response')
                 self.reply(200, json.dumps(parsed).encode())
         except HTTPError as exc:
-            self.error(503 if exc.code == 429 else 502, 'Search service rejected the request')
+            # Preserve only known public error codes, never arbitrary upstream
+            # exception text. Model failures must not look like valid baseline results.
+            try:
+                problem = json.loads(exc.read(8192))
+            except (ValueError, UnicodeDecodeError):
+                problem = {}
+            messages = {'RANKER_UNAVAILABLE': 'Configured ranker is unavailable',
+                        'RANKER_PREDICTION_FAILED': 'Ranker prediction failed'}
+            code = problem.get('code') if isinstance(problem, dict) else None
+            if code in messages:
+                return self.reply(503, json.dumps({'code': code, 'error': messages[code]}).encode())
+            self.error(503 if exc.code in (429, 503) else 502, 'Search service rejected the request')
         except (TimeoutError, URLError, OSError):
             self.error(503, 'Search service unavailable')
         except (ValueError, UnicodeDecodeError):
             self.error(502, 'Search service returned invalid JSON')
 
 
-def make_server(host='127.0.0.1', port=8080, search_api_url='http://127.0.0.1:8000/search'):
+def make_server(host='127.0.0.1', port=8080, search_api_url='http://127.0.0.1:8000/api/search'):
     from urllib.parse import urlparse
     if urlparse(search_api_url).scheme not in ('http', 'https'):
         raise ValueError('SEARCH_API_URL must be an HTTP(S) URL')
@@ -98,7 +116,7 @@ def make_server(host='127.0.0.1', port=8080, search_api_url='http://127.0.0.1:80
 if __name__ == '__main__':
     host = os.getenv('HOST', '127.0.0.1')
     port = int(os.getenv('PORT', '8080'))
-    server = make_server(host, port, os.getenv('SEARCH_API_URL', 'http://127.0.0.1:8000/search'))
+    server = make_server(host, port, os.getenv('SEARCH_API_URL', 'http://127.0.0.1:8000/api/search'))
     print(f'WayFind frontend: http://{host}:{server.server_port}', flush=True)
     try:
         server.serve_forever()

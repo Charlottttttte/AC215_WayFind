@@ -1,0 +1,17 @@
+# Optional override for an external artifact directory. The scorer must be in the API
+# image when using the optional generic adapter. Native JSON needs no factory.
+# Usage: docker compose -f docker-compose.yml -f compose.reranker.yaml up -d --build
+services:
+  api-service:
+    environment:
+      WAYFIND_RANKER_REQUIRED: "true"
+      WAYFIND_RANKER_PATH: /models/ranker
+      WAYFIND_RANKER_FACTORY: ${WAYFIND_RANKER_FACTORY:-}
+      WAYFIND_RERANK_CANDIDATES: ${WAYFIND_RERANK_CANDIDATES:-20}
+    volumes:
+      - type: bind
+        source: ${WAYFIND_RANKER_DIR:?Set the absolute trained artifact directory}
+        target: /models/ranker
+        read_only: true
+        bind:
+          create_host_path: false

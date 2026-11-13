@@ -2,6 +2,7 @@
 
 /* Readable supporting copy and an explicit entry point for the synthetic preview. */
 form > label, legend { font-size: 13px; }
+#custom-direction-field > label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 9px; }
 textarea, input:not([type=radio],[type=checkbox]), select { font-size: 14px; }
 .goal strong { font-size: 12px; }
 .goal small, .hint, .preview-settings, .advising-note { font-size: 12px; }

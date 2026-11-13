@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-11-12T17:51:21.993903+00:00",
+  "method": "Signed-in Google Cloud Shell; existing personal Google account; no IAM mutations",
+  "project": "ac215-508223",
+  "service": "wayfind-api",
+  "origin": "https://wayfind-api-ploiejf4oq-uc.a.run.app",
+  "service_read": "PERMISSION_DENIED: run.services.get",
+  "authenticated_checks": [
+    {
+      "path": "/api/status",
+      "status": 403
+    },
+    {
+      "path": "/health",
+      "status": 403
+    }
+  ],
+  "trained_cloud_acceptance": "blocked by existing account access; not a model/API inference failure",
+  "credentials_saved": false
+}

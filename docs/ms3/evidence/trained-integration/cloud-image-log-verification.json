@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "request_id": "ms3-smoke-8c22e0dd4329443d9124a647a1a87e19",
+  "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+  "dataset_version": "sha256-09fc6649582f",
+  "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4",
+  "result_ids": [
+    "STAT 120",
+    "STAT 220",
+    "STAT 111"
+  ],
+  "latency_ms": 142.06,
+  "cloud_revision": null
+}

@@ -1,0 +1,9 @@
+{
+  "recorded_at_utc": "2026-11-12T00:08:06.117507+00:00",
+  "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app",
+  "verification": "embedding_only",
+  "expected_ranker_version": null,
+  "success": false,
+  "health_status": 403,
+  "error": "Health returned HTTP 403; check service readiness and invoker authentication"
+}

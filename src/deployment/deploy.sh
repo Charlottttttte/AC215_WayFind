@@ -8,13 +8,17 @@ mkdir -p "$EVIDENCE"
 # Stage only required build inputs. Do not upload arbitrary local files or secrets.
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-mkdir -p "$STAGE/src/api-service" "$STAGE/src/data-collector/scripts" "$STAGE/src/deployment" "$STAGE/data"
+mkdir -p "$STAGE/src/api-service" "$STAGE/src/data-collector/scripts" "$STAGE/src/deployment" "$STAGE/src/model-deploy/artifacts" "$STAGE/data"
 cp "$REPO_ROOT/src/api-service/pyproject.toml" "$REPO_ROOT/src/api-service/uv.lock" "$STAGE/src/api-service/"
 cp -R "$REPO_ROOT/src/api-service/wayfind_retrieval" "$STAGE/src/api-service/"
 find "$STAGE" -type d -name __pycache__ -prune -exec rm -rf {} +
 cp "$REPO_ROOT/src/data-collector/scripts/prepare_snapshot.py" "$STAGE/src/data-collector/scripts/"
 cp "$DEPLOY_DIR/Dockerfile" "$STAGE/src/deployment/"
 cp "$REPO_ROOT/data/scraped_sheet1.csv" "$STAGE/data/"
+cp "$REPO_ROOT/src/model-deploy/artifacts/ranker.json" "$STAGE/src/model-deploy/artifacts/"
+MODEL_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model_version"])' "$STAGE/src/model-deploy/artifacts/ranker.json")"
+ARTIFACT_SHA256="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STAGE/src/model-deploy/artifacts/ranker.json")"
+COURSE_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["metadata"]["course_dataset_version"])' "$STAGE/src/model-deploy/artifacts/ranker.json")"
 (cd "$STAGE" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$EVIDENCE/source-sha256.txt"
 cp "$DEPLOY_DIR/cloudbuild.yaml" "$EVIDENCE/cloudbuild.yaml"
 gcloud builds submit "$STAGE" --project="$PROJECT_ID" --region="$REGION" \
@@ -38,7 +42,20 @@ fi
 gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" --format=json > "$EVIDENCE/service.json"
 URL="$(gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" --format='value(status.url)')"
 printf '%s\n' "$URL" > "$EVIDENCE/url.txt"
-python3 "$DEPLOY_DIR/smoke_test.py" --url "$URL" --authenticated --output "$EVIDENCE/smoke.json"
-gcloud logging read "resource.type=cloud_run_revision AND resource.labels.service_name=$SERVICE" \
-  --project="$PROJECT_ID" --freshness=15m --limit=100 --format=json > "$EVIDENCE/logs.json"
+python3 "$REPO_ROOT/src/api-service/scripts/smoke_reranker.py" --url "$URL" --authenticated \
+  --expected-ranker-version "$MODEL_VERSION" --expected-dataset-version "$COURSE_VERSION" \
+  --expected-artifact-sha256 "$ARTIFACT_SHA256" --output "$EVIDENCE/smoke.json"
+REQUEST_ID="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["request_id"])' "$EVIDENCE/smoke.json")"
+LOG_VERIFIED=false
+for attempt in 1 2 3 4 5 6; do
+  gcloud logging read "resource.type=cloud_run_revision AND resource.labels.service_name=$SERVICE AND (jsonPayload.request_id=\"$REQUEST_ID\" OR textPayload:\"$REQUEST_ID\")" \
+    --project="$PROJECT_ID" --freshness=15m --limit=30 --format=json > "$EVIDENCE/logs.json"
+  if python3 "$REPO_ROOT/src/api-service/scripts/verify_smoke_logs.py" \
+    --smoke "$EVIDENCE/smoke.json" --logs "$EVIDENCE/logs.json" --output "$EVIDENCE/log-verification.json"; then
+    LOG_VERIFIED=true
+    break
+  fi
+  sleep 5
+done
+[[ "$LOG_VERIFIED" == true ]] || { echo 'Deployment responded, but correlated cloud logs are not verified. Repeat the log check.' >&2; exit 1; }
 printf 'Deployment and smoke test passed. URL: %s\nEvidence: %s\n' "$URL" "$EVIDENCE"

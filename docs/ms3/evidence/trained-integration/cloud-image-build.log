@@ -1,0 +1,224 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 30B
+#1 transferring dockerfile: 1.86kB 1.3s done
+#1 DONE 1.3s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.12.12-slim
+#3 DONE 0.3s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#2 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 240B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7
+#6 resolve ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7 done
+#6 DONE 0.0s
+
+#7 [stage-1  1/13] FROM docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+#7 resolve docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c done
+#7 DONE 0.0s
+
+#8 [stage-1  2/13] COPY --from=uv /uv /uvx /bin/
+#8 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 297.37kB done
+#5 DONE 0.0s
+
+#9 [stage-1  3/13] RUN useradd --uid 10001 --create-home app && mkdir /index /data && chown 10001:10001 /index /data
+#9 DONE 0.1s
+
+#10 [stage-1  4/13] WORKDIR /app
+#10 DONE 0.0s
+
+#11 [stage-1  5/13] COPY src/api-service/pyproject.toml src/api-service/uv.lock ./
+#11 DONE 0.0s
+
+#12 [stage-1  6/13] RUN uv sync --frozen --no-dev
+#12 0.135 Using CPython 3.12.12 interpreter at: /usr/local/bin/python3
+#12 0.135 Creating virtual environment at: .venv
+#12 0.309 Downloading pygments (1.2MiB)
+#12 0.313 Downloading numpy (15.0MiB)
+#12 0.313 Downloading tokenizers (3.4MiB)
+#12 0.314 Downloading onnxruntime (20.4MiB)
+#12 0.314 Downloading kubernetes (7.2MiB)
+#12 0.315 Downloading aiohttp (1.8MiB)
+#12 0.316 Downloading hf-xet (3.8MiB)
+#12 0.316 Downloading chromadb (21.6MiB)
+#12 0.316 Downloading grpcio (6.7MiB)
+#12 0.316 Downloading pydantic-core (2.0MiB)
+#12 0.317 Downloading uvloop (4.2MiB)
+#12 1.735  Downloading pygments
+#12 2.033  Downloading aiohttp
+#12 2.172  Downloading pydantic-core
+#12 2.769  Downloading tokenizers
+#12 2.966  Downloading hf-xet
+#12 3.063  Downloading uvloop
+#12 3.951  Downloading grpcio
+#12 3.983  Downloading kubernetes
+#12 5.403  Downloading numpy
+#12 5.951  Downloading onnxruntime
+#12 6.053  Downloading chromadb
+#12 6.053 Prepared 86 packages in 5.91s
+#12 6.127 Installed 86 packages in 73ms
+#12 6.127  + aiohappyeyeballs==2.7.1
+#12 6.127  + aiohttp==3.14.5
+#12 6.127  + aiohttp-retry==2.9.1
+#12 6.127  + aiosignal==1.4.0
+#12 6.127  + annotated-doc==0.0.5
+#12 6.127  + annotated-types==0.8.0
+#12 6.127  + anyio==4.15.1
+#12 6.127  + attrs==26.1.0
+#12 6.127  + bcrypt==5.0.0
+#12 6.127  + build==1.6.1
+#12 6.127  + certifi==2026.7.22
+#12 6.127  + charset-normalizer==3.5.2
+#12 6.127  + chromadb==1.5.9
+#12 6.127  + click==8.5.0
+#12 6.127  + durationpy==0.11
+#12 6.127  + fastapi==0.143.0
+#12 6.127  + filelock==4.1.1
+#12 6.127  + flatbuffers==25.12.19
+#12 6.127  + frozenlist==1.8.0
+#12 6.127  + fsspec==2026.9.0
+#12 6.127  + googleapis-common-protos==1.75.5
+#12 6.127  + grpcio==1.84.0
+#12 6.127  + h11==0.16.0
+#12 6.127  + hf-xet==1.7.0
+#12 6.127  + httpcore==1.0.9
+#12 6.127  + httpcore2==2.13.1
+#12 6.127  + httptools==0.9.0
+#12 6.127  + httpx==0.28.1
+#12 6.127  + httpx2==2.13.1
+#12 6.127  + huggingface-hub==2.2.0
+#12 6.127  + idna==3.20
+#12 6.127  + importlib-resources==7.1.0
+#12 6.127  + jsonschema==4.26.0
+#12 6.127  + jsonschema-specifications==2025.9.1
+#12 6.127  + kubernetes==37.0.1
+#12 6.127  + markdown-it-py==4.2.0
+#12 6.127  + mdurl==0.1.2
+#12 6.127  + mmh3==5.3.1
+#12 6.127  + multidict==7.1.0
+#12 6.127  + numpy==2.5.4
+#12 6.127  + oauthlib==4.0.0
+#12 6.128  + onnxruntime==1.31.0
+#12 6.128  + opentelemetry-api==1.45.1
+#12 6.128  + opentelemetry-exporter-otlp-common==0.66b1
+#12 6.128  + opentelemetry-exporter-otlp-proto-common==1.45.1
+#12 6.128  + opentelemetry-exporter-otlp-proto-grpc==1.45.1
+#12 6.128  + opentelemetry-proto==1.45.1
+#12 6.128  + opentelemetry-sdk==1.45.1
+#12 6.128  + opentelemetry-semantic-conventions==0.66b1
+#12 6.128  + orjson==3.13.0
+#12 6.128  + overrides==7.7.0
+#12 6.128  + packaging==26.3
+#12 6.128  + propcache==0.5.4
+#12 6.128  + protobuf==7.36.2
+#12 6.128  + pybase64==1.5.1
+#12 6.128  + pydantic==2.14.1
+#12 6.128  + pydantic-core==2.50.1
+#12 6.128  + pydantic-settings==2.15.0
+#12 6.128  + pygments==2.21.0
+#12 6.128  + pypika==0.51.1
+#12 6.128  + pyproject-hooks==1.3.3
+#12 6.128  + python-dateutil==2.9.0.post0
+#12 6.128  + python-dotenv==1.2.4
+#12 6.128  + pyyaml==6.0.3
+#12 6.128  + referencing==0.37.0
+#12 6.128  + requests==2.34.2
+#12 6.128  + requests-oauthlib==2.0.0
+#12 6.128  + rich==15.0.0
+#12 6.128  + rpds-py==2026.9.1
+#12 6.128  + shellingham==1.5.4
+#12 6.128  + six==1.17.0
+#12 6.128  + starlette==1.8.0
+#12 6.128  + tenacity==9.2.1
+#12 6.128  + tokenizers==0.23.3
+#12 6.129  + tqdm==4.70.1
+#12 6.129  + truststore==0.10.5
+#12 6.129  + typer==0.27.3
+#12 6.129  + typing-extensions==4.16.0
+#12 6.129  + typing-inspection==0.4.4
+#12 6.129  + urllib3==2.8.0
+#12 6.129  + uvicorn==0.54.0
+#12 6.129  + uvloop==0.23.0
+#12 6.129  + watchfiles==1.3.0
+#12 6.129  + websocket-client==1.9.2
+#12 6.129  + websockets==17.2
+#12 6.129  + yarl==1.25.1
+#12 DONE 6.6s
+
+#13 [stage-1  7/13] COPY src/api-service/wayfind_retrieval ./wayfind_retrieval
+#13 DONE 0.0s
+
+#14 [stage-1  8/13] COPY src/model-deploy/artifacts/ranker.json /models/ranker.json
+#14 DONE 0.0s
+
+#15 [stage-1  9/13] COPY src/data-collector/scripts/prepare_snapshot.py /tmp/prepare_snapshot.py
+#15 DONE 0.0s
+
+#16 [stage-1 10/13] COPY data/scraped_sheet1.csv /tmp/snapshot.csv
+#16 DONE 0.0s
+
+#17 [stage-1 11/13] RUN /app/.venv/bin/python /tmp/prepare_snapshot.py --source /tmp/snapshot.csv --out-dir /data
+#17 0.191 {
+#17 0.191   "mode": "offline_processed_snapshot",
+#17 0.191   "source_file": "snapshot.csv",
+#17 0.191   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+#17 0.191   "dataset_version": "sha256-09fc6649582f",
+#17 0.191   "rows": 37,
+#17 0.191   "unique_courses": 36,
+#17 0.191   "source_dates": [
+#17 0.191     "2026-10-08"
+#17 0.191   ],
+#17 0.191   "output_file": "scraped_sheet1.csv",
+#17 0.191   "note": "Validated byte-preserving replay of a processed snapshot; no live collection performed."
+#17 0.191 }
+#17 DONE 0.2s
+
+#18 [stage-1 12/13] RUN /app/.venv/bin/python -m wayfind_retrieval.index
+#18 1.344 2026-11-12 17:42:44,055 INFO wayfind.index: Embedding 46 chunks from 36 courses with all-MiniLM-L6-v2 (onnx)
+#18 1.561 2026-11-12 17:42:44,273 INFO httpx: HTTP Request: GET https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz "HTTP/1.1 200 OK"
+#18 1.569 /home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   0%|          | 0.00/79.3M [00:00<?, ?iB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   1%|          | 407k/79.3M [00:00<00:23, 3.52MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   2%|▏         | 1.63M/79.3M [00:00<00:09, 8.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   5%|▍         | 3.66M/79.3M [00:00<00:05, 14.0MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   7%|▋         | 5.53M/79.3M [00:00<00:06, 11.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   9%|▉         | 7.22M/79.3M [00:00<00:06, 12.5MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  12%|█▏        | 9.78M/79.3M [00:00<00:04, 16.4MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  14%|█▍        | 11.5M/79.3M [00:00<00:04, 16.6MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  17%|█▋        | 13.2M/79.3M [00:01<00:05, 13.2MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  19%|█▉        | 15.1M/79.3M [00:01<00:04, 14.9MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  21%|██        | 16.8M/79.3M [00:01<00:04, 15.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  24%|██▍       | 19.0M/79.3M [00:01<00:03, 17.4MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  26%|██▌       | 20.8M/79.3M [00:01<00:03, 17.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  28%|██▊       | 22.6M/79.3M [00:01<00:04, 14.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  31%|███       | 24.7M/79.3M [00:01<00:03, 16.5MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  34%|███▎      | 26.7M/79.3M [00:01<00:03, 17.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  36%|███▌      | 28.6M/79.3M [00:01<00:02, 18.2MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  38%|███▊      | 30.4M/79.3M [00:02<00:03, 15.0MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  41%|████      | 32.5M/79.3M [00:02<00:02, 16.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  44%|████▎     | 34.5M/79.3M [00:02<00:02, 17.9MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  46%|████▌     | 36.5M/79.3M [00:02<00:02, 18.6MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  49%|████▉     | 38.7M/79.3M [00:02<00:02, 19.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  51%|█████     | 40.7M/79.3M [00:02<00:02, 16.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  54%|█████▍    | 42.8M/79.3M [00:02<00:02, 18.3MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  57%|█████▋    | 45.0M/79.3M [00:02<00:01, 19.4MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  60%|█████▉    | 47.3M/79.3M [00:02<00:01, 20.6MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  62%|██████▏   | 49.3M/79.3M [00:03<00:01, 16.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  65%|██████▍   | 51.5M/79.3M [00:03<00:01, 18.4MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  68%|██████▊   | 53.8M/79.3M [00:03<00:01, 19.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  71%|███████   | 56.0M/79.3M [00:03<00:01, 20.4MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  73%|███████▎  | 58.1M/79.3M [00:03<00:01, 16.9MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  76%|███████▌  | 60.4M/79.3M [00:03<00:01, 18.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  79%|███████▉  | 62.8M/79.3M [00:03<00:00, 20.4MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  82%|████████▏ | 65.1M/79.3M [00:03<00:00, 21.4MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  85%|████████▍ | 67.3M/79.3M [00:04<00:00, 21.7MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  88%|████████▊ | 69.4M/79.3M [00:04<00:00, 17.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  90%|█████████ | 71.5M/79.3M [00:04<00:00, 18.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  93%|█████████▎| 73.9M/79.3M [00:04<00:00, 20.2MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  96%|█████████▌| 76.1M/79.3M [00:04<00:00, 20.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  99%|█████████▊| 78.2M/79.3M [00:04<00:00, 16.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz: 100%|██████████| 79.3M/79.3M [00:04<00:00, 17.3MiB/s]
+#18 10.72 2026-11-12 17:42:53,432 INFO wayfind.index: Index written to /index (dataset sha256-09fc6649582f)
+#18 10.74 {
+#18 10.74   "dataset_version": "sha256-09fc6649582f",
+#18 10.74   "dataset_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+#18 10.74   "dataset_path": "/data/scraped_sheet1.csv",
+#18 10.74   "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+#18 10.74   "embedding_dimensions": 384,
+#18 10.74   "distance": "cosine",
+#18 10.74   "max_chunk_words": 120,
+#18 10.74   "courses": 36,
+#18 10.74   "chunks": 46,
+#18 10.74   "courses_without_description": 0,
+#18 10.74   "built_at": "2026-11-12T17:42:53+00:00"
+#18 10.74 }
+#18 DONE 11.1s
+
+#19 [stage-1 13/13] RUN /app/.venv/bin/python -c "from wayfind_retrieval.cloud import create_cloud_app; from wayfind_retrieval.config import Settings; from wayfind_retrieval.embeddings import make_embedder; from wayfind_retrieval.search import Retriever; from wayfind_retrieval.serving_ranker import load_serving_ranker; s=Settings.from_env(); create_cloud_app(s); load_serving_ranker(s.ranker_path, Retriever(s.index_dir, make_embedder(s.embedder), s.min_score), candidates=s.rerank_candidates)"
+#19 DONE 4.6s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 6.6s done
+#20 exporting manifest sha256:d2e6381f04217b0e78e22037525e829448cd261d15253270d30123f57366d294 done
+#20 exporting config sha256:4e6fee760e09806959021773146d3e068e5095a6bd99fb8a1741b3f06cbe8593 done
+#20 exporting attestation manifest sha256:8e54dd60dbf791e9ac2f21426a95ae4ac674f9df64655d10757b6b0e0cb30ce5 0.0s done
+#20 exporting manifest list sha256:e720644fb1f706ef9da7e28bdad18a59aaf98e87d2bbe4159b6c1b222cd437be done
+#20 naming to docker.io/library/wayfind-ms3-ranked-cloud:local done
+#20 unpacking to docker.io/library/wayfind-ms3-ranked-cloud:local
+#20 unpacking to docker.io/library/wayfind-ms3-ranked-cloud:local 2.9s done
+#20 DONE 9.6s

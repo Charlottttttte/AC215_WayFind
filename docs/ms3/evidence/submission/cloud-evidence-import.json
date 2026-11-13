@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "8d912986c4c465b4b462dcfa3c2c619e5dfe081a9d8d112a89444a589ecb486a",
+  "archive_bytes": 6924,
+  "build_id": "122e8916-4012-4ac7-9c48-f24dec019de8",
+  "revision": "wayfind-api-00003-vmj",
+  "smoke_passed": true,
+  "log_match": true
+}
