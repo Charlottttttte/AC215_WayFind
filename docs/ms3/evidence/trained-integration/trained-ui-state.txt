@@ -1,0 +1,157 @@
+Browser tab: 6, Title: "WayFind · Course explorer", URL: "http://127.0.0.1:8091/".
+0 AXWebArea WayFind · Course explorer, URL: 127.0.0.1:8091/
+	1 container
+		2 link Description: WayFind home, Value: 127.0.0.1:8091/
+		3 text HARVARD SEAS · DATA SCIENCE Course explorer
+	4 container
+		5 text YOUR NEXT CHAPTER STARTS HERE
+		6 heading Find courses. Follow your curiosity., Value: 1
+			7 text Find courses.
+			8 text Follow your curiosity.
+		9 text Bring your background and ambitions. Explore courses with the context and sources to make an informed next step.
+		10 container Course exploration steps
+			11 link Description: 01 Your direction, Value: 127.0.0.1:8091/#profile-title
+			12 link Description: 02 Discover courses, Value: 127.0.0.1:8091/#results-title
+			13 link Description: 03 Build a shortlist, Value: 127.0.0.1:8091/#shortlist-title
+		14 text Take a look around.
+		15 text Try the interface with clearly labeled sample courses.
+		16 button Try a sample search, ID: try-demo
+		17 container Where do you want to go?
+			18 text 01
+			19 text A LITTLE ABOUT YOU
+			20 heading Where do you want to go?, Value: 2, ID: profile-title
+				21 text Where do you want to go?
+			22 container search-form
+				23 container
+					24 text Your background Optional
+				25 text entry area (settable) Your background Optional, ID: background
+				26 container
+					27 text Completed courses Optional
+				28 text field (settable) Completed courses Optional, ID: completed
+				29 text Separate course codes with commas.
+				30 container What is your direction?
+					31 text What is your direction?
+					32 container
+						33 radio button (settable, integer) Description: Tech / ML Build things that matter, Value: 1
+						34 text Tech / ML Build things that matter
+					35 container
+						36 radio button (settable, integer) Description: Quant finance Find patterns in markets, Value: 0
+						37 text Quant finance Find patterns in markets
+					38 container
+						39 radio button (settable, integer) Description: PhD / research Ask the next question, Value: 0
+						40 text PhD / research Ask the next question
+				41 text What would you like to explore?
+				42 text entry area (settable) What would you like to explore?, Value: Deep learning and computer vision, ID: interests
+				43 text Your profile adds context to the search. Completed courses are not automatically excluded, and prerequisites are not checked.
+				44 container Example interests
+					45 text Start with an idea
+					46 button Bayesian statistics
+					47 button Deep learning
+					48 button Responsible AI
+				49 button (collapsed) Preview options, Secondary Actions: Expand
+					50 text Preview options
+				51 button Explore courses, ID: submit
+		52 container Your course discoveries
+			53 text 02
+			54 text MAKE YOUR NEXT MOVE
+			55 heading Your course discoveries, Value: 2, ID: results-title
+				56 text Your course discoveries
+			79 text Live search
+			95 text 5 courses returned. Review the sources and save courses that interest you.
+			96 text Dataset: sha256-09fc6649582f · Ranker: linear-ms3-labels-v0.1-e0c44f31f1
+			81 text Exploring: Deep learning and computer vision
+			97 container results
+				98 container
+					99 text APCOMP 209B 2027 Spring
+					100 heading Data Science 2: Advanced Topics in Data Science, Value: 3
+						101 text Data Science 2: Advanced Topics in Data Science
+					102 text Catalog category: Data Science/Machine Learning Data Science 2 is the second half of a one-year introduction to data science. Building upon the material in Data Science 1, the course introduces advanced methods for statistical modeling, representation, and prediction. Topics include multiple deep learning architectures such as CNNs, RNNs, transformers, language models, autoencoders, and generative models as well as basic Bayesian methods, and unsupervised learning. Students are strongly encouraged to enroll in both the fall and spring course within the same academic year. Part two of a two-part series. Notes: Can only be taken after successful completion of CS 1090a, CS 109a, AC 209a, Stat 109a, or Stat 121a, or equivalent. Course site: https://locator.tlt.harvard.edu/course/colgsas-203547/2025/spring/12036
+					103 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						104 text Read supporting course context
+					105 text Data Science 2 is the second half of a one-year introduction to data science. Building upon the material in Data Science 1, the course introduces advanced methods for statistical modeling, representation, and prediction. Topics include multiple deep learning architectures such as CNNs, RNNs, transformers, language models, autoencoders, and generative models as well as basic Bayesian methods, and unsupervised learning. Students are strongly encouraged to enroll in both the fall and spring course within the same academic year. Part two of a two-part series.
+					106 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/APCOMP/209B/
+					107 link Description: Source 2 ↗, Value: my.harvard.edu/course/APCOMP209B/2027-Spring/Full-Term/001
+					108 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					109 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-203547/2025/spring/12036
+					110 text Source retrieved: 2026-10-08
+					111 checkbox Description: Save or unsave APCOMP 209B, Value: 0
+				112 container
+					113 text COMPSCI 1090B 2026 Spring
+					114 heading Data Science 2: Advanced Topics in Data Science, Value: 3
+						115 text Data Science 2: Advanced Topics in Data Science
+					116 text Catalog category: Data Science/Machine Learning Data Science 2 is the second half of a one-year introduction to data science. Building upon the material in Data Science 1, the course introduces advanced methods for statistical modeling, representation, and prediction. Topics include multiple deep learning architectures such as CNNs, RNNs, transformers, language models, autoencoders, and generative models as well as basic Bayesian methods, and unsupervised learning. Students are strongly encouraged to enroll in both the fall and spring course within the same academic year. Part two of a two-part series. Notes: Can only be taken after successful completion of CS 1090a (previously CS 109a), AC 209a, Stat 109a, or Stat 121a, or equivalent. This course was previously numbered CS 109b. Course site: https://locator.tlt.harvard.edu/course/colgsas-203546/2025/spring/12099
+					117 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						118 text Read supporting course context
+					119 text Data Science 2 is the second half of a one-year introduction to data science. Building upon the material in Data Science 1, the course introduces advanced methods for statistical modeling, representation, and prediction. Topics include multiple deep learning architectures such as CNNs, RNNs, transformers, language models, autoencoders, and generative models as well as basic Bayesian methods, and unsupervised learning. Students are strongly encouraged to enroll in both the fall and spring course within the same academic year. Part two of a two-part series.
+					120 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/COMPSCI/1090B/
+					121 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					122 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					123 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-203546/2025/spring/12099
+					124 text Source retrieved: 2026-10-08
+					125 checkbox Description: Save or unsave COMPSCI 1090B, Value: 0
+				126 container
+					127 text COMPSCI 2823R 2025 Fall
+					128 heading Advanced Topics in Modern Machine Learning, Value: 3
+						129 text Advanced Topics in Modern Machine Learning
+					130 text Catalog category: Computer Science elective This course explores active research in machine learning and AI, and topics may include probabilistic machine learning, generative AI models and their evaluation, causality, and applications. Students will gain broad exposure to these areas through recent papers, reflecting instructor interests. The course involves student-led weekly discussions of chosen papers, emphasizing motivation, context, and innovation. An instructor will facilitate group discussions and guide presentations. Students will also complete an in-depth course project on a chosen subject. Notes: Interested students should complete the Google form on the course’s Canvas website. Course site: https://locator.tlt.harvard.edu/course/colgsas-227599/2025/fall/24801
+					131 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						132 text Read supporting course context
+					133 text This course explores active research in machine learning and AI, and topics may include probabilistic machine learning, generative AI models and their evaluation, causality, and applications. Students will gain broad exposure to these areas through recent papers, reflecting instructor interests. The course involves student-led weekly discussions of chosen papers, emphasizing motivation, context, and innovation. An instructor will facilitate group discussions and guide presentations. Students will also complete an in-depth course project on a chosen subject.
+					134 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/COMPSCI/2823R/
+					135 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					136 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					137 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-227599/2025/fall/24801
+					138 text Source retrieved: 2026-10-08
+					139 checkbox Description: Save or unsave COMPSCI 2823R, Value: 0
+				140 container
+					141 text COMPSCI 1810 2026 Spring
+					142 heading Machine Learning, Value: 3
+						143 text Machine Learning
+					144 text Catalog category: Data Science/Machine Learning Introduction to machine learning, providing a probabilistic view on artificial intelligence and reasoning under uncertainty. Topics include: supervised learning, ensemble methods and boosting, neural networks, support vector machines, kernel methods, clustering and unsupervised learning, maximum likelihood, graphical models, hidden Markov models, inference methods, and computational learning theory. Students should feel comfortable with multivariate calculus, linear algebra, probability theory, and complexity theory. Students will be required to produce non-trivial programs in Python. Notes: This course was previously numbered CS 181. Course site: https://locator.tlt.harvard.edu/course/colgsas-148156/2025/spring/12095
+					145 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						146 text Read supporting course context
+					147 text Introduction to machine learning, providing a probabilistic view on artificial intelligence and reasoning under uncertainty. Topics include: supervised learning, ensemble methods and boosting, neural networks, support vector machines, kernel methods, clustering and unsupervised learning, maximum likelihood, graphical models, hidden Markov models, inference methods, and computational learning theory. Students should feel comfortable with multivariate calculus, linear algebra, probability theory, and complexity theory. Students will be required to produce non-trivial programs in Python.
+					148 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/COMPSCI/1810/
+					149 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					150 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					151 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-148156/2025/spring/12095
+					152 text Source retrieved: 2026-10-08
+					153 checkbox Description: Save or unsave COMPSCI 1810, Value: 0
+				154 container
+					155 text APMTH 226 2025 Fall
+					156 heading Theory of Neural Computation, Value: 3
+						157 text Theory of Neural Computation
+					158 text Catalog category: Additional technical/free elective This course is an introduction to the theory of computation with artificial and biological neural networks. We will cover selected topics from theoretical neuroscience and deep learning theory with an emphasis on topics at the research frontier. These topics include expressivity and generalization in deep learning models; infinite-width limit of neural networks and kernel machines; deep learning dynamics; biologically-plausible learning and models of synaptic plasticity; reinforcement learning in the brain; neural population codes; normative theories of sensory representations; attractor network models of memory and spatial maps; sequential processing with recurrent neural networks and transformers; generative modeling. Course site: https://locator.tlt.harvard.edu/course/colgsas-212912/2025/fall/14694
+					159 button (expanded) Read supporting course context, Secondary Actions: Collapse
+						160 text Read supporting course context
+					161 text This course is an introduction to the theory of computation with artificial and biological neural networks. We will cover selected topics from theoretical neuroscience and deep learning theory with an emphasis on topics at the research frontier. These topics include expressivity and generalization in deep learning models; infinite-width limit of neural networks and kernel machines; deep learning dynamics; biologically-plausible learning and models of synaptic plasticity; reinforcement learning in the brain; neural population codes; normative theories of sensory representations; attractor network models of memory and spatial maps; sequential processing with recurrent neural networks and transformers; generative modeling.
+					162 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/APMTH/226/
+					163 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					164 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					165 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-212912/2025/fall/14694
+					166 text Source retrieved: 2026-10-08
+					167 checkbox Description: Save or unsave APMTH 226, Value: 0
+			68 text A starting point for your advising conversation. Course matches are suggestions; degree requirements, prerequisites, and future offerings still need confirmation with your program advisor.
+			69 container Your course shortlist
+				70 text 03
+				71 text KEEP WHAT SPARKS AN IDEA
+				72 heading Your course shortlist, Value: 2, ID: shortlist-title
+					73 text Your course shortlist
+				82 text 1 saved
+				75 text Save courses to revisit during this session. Refreshing clears the list. Saving a course does not add it to a validated degree plan.
+				83 text STAT 120 saved to your shortlist.
+				84 container
+					85 text STAT 120
+					86 heading Introduction to Bayesian Inference and Applications, Value: 3
+						87 text Introduction to Bayesian Inference and Applications
+					88 button Remove STAT 120 from shortlist
+					89 text 2026 Fall · Dataset: sha256-09fc6649582f
+					90 link Description: Source 1 ↗, Value: coursicle.com/harvard/courses/STAT/120/
+					91 link Description: Source 2 ↗, Value: courses.my.harvard.edu/dw_course/fas_crse_cat.pdf
+					92 link Description: Source 3 ↗, Value: seas.harvard.edu/masters-data-science/degree-requirements
+					93 link Description: Source 4 ↗, Value: locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188
+					94 text Ranker: linear-ms3-labels-v0.1-e0c44f31f1
+	77 container
+		78 text WayFind · A clearer view of what’s next. Course discovery · Roadmap planning comes later
+
+The focused UI element is 0 AXWebArea WayFind · Course explorer, URL: 127.0.0.1:8091/

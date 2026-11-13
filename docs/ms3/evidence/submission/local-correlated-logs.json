@@ -1,0 +1,75 @@
+[
+  {
+    "jsonPayload": {
+      "event": "serving_started",
+      "dataset_version": "sha256-09fc6649582f",
+      "ranker_status": "ready",
+      "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+      "model_version": "linear-ms3-labels-v0.1-e0c44f31f1"
+    }
+  },
+  {
+    "jsonPayload": {
+      "event": "search",
+      "request_id": "ms3-smoke-5f7cb927fff244b984d76d32d398e263",
+      "dataset_version": "sha256-09fc6649582f",
+      "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+      "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+      "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+      "query_chars": 97,
+      "top_k": 3,
+      "ranking_mode": "reranked",
+      "candidate_count": 20,
+      "results": [
+        "STAT 120",
+        "STAT 220",
+        "STAT 111"
+      ],
+      "latency_ms": 226.56
+    }
+  },
+  {
+    "jsonPayload": {
+      "event": "search",
+      "request_id": "9a011ef5f43a442c9781624ff005e814",
+      "dataset_version": "sha256-09fc6649582f",
+      "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+      "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+      "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+      "query_chars": 19,
+      "top_k": 5,
+      "ranking_mode": "reranked",
+      "candidate_count": 13,
+      "results": [
+        "STAT 220",
+        "STAT 120",
+        "STAT 111",
+        "STAT 149",
+        "COMPSCI 1810"
+      ],
+      "latency_ms": 597.76
+    }
+  },
+  {
+    "jsonPayload": {
+      "event": "search",
+      "request_id": "submission-frontend-live",
+      "dataset_version": "sha256-09fc6649582f",
+      "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+      "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+      "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+      "query_chars": 19,
+      "top_k": 5,
+      "ranking_mode": "reranked",
+      "candidate_count": 13,
+      "results": [
+        "STAT 220",
+        "STAT 120",
+        "STAT 111",
+        "STAT 149",
+        "COMPSCI 1810"
+      ],
+      "latency_ms": 174.78
+    }
+  }
+]

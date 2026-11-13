@@ -1,0 +1,4 @@
+
+> wayfind-frontend@0.1.0 check
+> node --check static/app.js && node --check static/api.mjs && node --check static/shortlist.mjs
+

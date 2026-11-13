@@ -1,0 +1,23 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+2026-11-12 00:11:04,298 INFO wayfind.index: Index in /index is current; reusing it
+2026-11-12 00:11:04,323 INFO wayfind.api: {"event": "serving_started", "dataset_version": "sha256-09fc6649582f", "ranker_status": "disabled", "ranker_version": null}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59058 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60962 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.22.0.1:58438 - "GET /health HTTP/1.1" 200 OK
+2026-11-12 00:11:42,643 INFO wayfind.api: {"event": "search", "request_id": "ms3-smoke-6573d8cdb1664b99833fe53661219847", "dataset_version": "sha256-09fc6649582f", "ranker_version": null, "ranker_artifact_sha256": null, "query_chars": 97, "top_k": 3, "ranking_mode": "embedding", "candidate_count": 3, "results": ["STAT 120", "STAT 220", "STAT 111"], "latency_ms": 225.3}
+INFO:     172.22.0.1:58452 - "POST /search HTTP/1.1" 200 OK
+INFO:     172.22.0.1:58466 - "POST /search HTTP/1.1" 422 Unprocessable Entity
+2026-11-12 00:11:43,871 INFO wayfind.api: {"event": "search", "request_id": "ms3-local-proxy-check", "dataset_version": "sha256-09fc6649582f", "ranker_version": null, "ranker_artifact_sha256": null, "query_chars": 58, "top_k": 5, "ranking_mode": "embedding", "candidate_count": 5, "results": ["STAT 120", "STAT 220", "STAT 111", "APCOMP 209A", "APCOMP 209B"], "latency_ms": 71.26}
+INFO:     172.22.0.3:59888 - "POST /search HTTP/1.1" 200 OK
+2026-11-12 00:12:06,934 INFO wayfind.api: {"event": "search", "request_id": "1af70cb0fcd04c298808e47e9cf348e7", "dataset_version": "sha256-09fc6649582f", "ranker_version": null, "ranker_artifact_sha256": null, "query_chars": 58, "top_k": 5, "ranking_mode": "embedding", "candidate_count": 5, "results": ["STAT 120", "STAT 220", "STAT 111", "APCOMP 209A", "APCOMP 209B"], "latency_ms": 121.92}
+INFO:     172.22.0.3:54414 - "POST /search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44902 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.22.0.3:42780 - "POST /search HTTP/1.1" 200 OK
+2026-11-12 00:12:29,529 INFO wayfind.api: {"event": "search", "request_id": "51223c721ff347ae9e5b4f259f53897e", "dataset_version": "sha256-09fc6649582f", "ranker_version": null, "ranker_artifact_sha256": null, "query_chars": 67, "top_k": 5, "ranking_mode": "embedding", "candidate_count": 5, "results": ["APCOMP 209B", "COMPSCI 1090B", "APMTH 226", "COMPSCI 2823R", "COMPSCI 1810"], "latency_ms": 56.71}
+INFO:     127.0.0.1:36822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51066 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38444 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34602 - "GET /health HTTP/1.1" 200 OK

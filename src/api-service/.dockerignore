@@ -3,4 +3,11 @@
 !uv.lock
 !wayfind_retrieval/
 !wayfind_retrieval/**
+!api/
+!api/**
+!tests/
+!tests/**
+!scripts/
+!scripts/**
+!docker-entrypoint.dev.sh
 **/__pycache__

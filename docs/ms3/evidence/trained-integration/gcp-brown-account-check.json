@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-12T18:13:23.531196+00:00",
+  "active_account": "akshaya_jayakanth@brown.edu",
+  "method": "Brown Google Cloud Console and authenticated Cloud Shell commands",
+  "visible_project_ids": [
+    "allskycamera-images",
+    "brown-csci-1430",
+    "my-project-using-dl",
+    "cs-147-220214"
+  ],
+  "target_project": "ac215-508223",
+  "target_service": "wayfind-api",
+  "service_read": "PERMISSION_DENIED: run.services.get",
+  "authenticated_requests": [
+    {
+      "path": "/api/status",
+      "http_status": 403
+    },
+    {
+      "path": "/health",
+      "http_status": 403
+    }
+  ],
+  "iam_changed": false,
+  "deployment_performed": false,
+  "credentials_in_report": false
+}

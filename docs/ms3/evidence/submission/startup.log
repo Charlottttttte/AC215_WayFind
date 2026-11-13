@@ -1,0 +1,250 @@
+ Image wayfind-ms3-final-data-collector Building 
+ Image wayfind-ms3-final-data-processor Building 
+ Image wayfind-ms3-final-api-service Building 
+ Image wayfind-ms3-final-frontend-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.12kB done
+#1 DONE 0.0s
+
+#2 [api-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 991B 0.0s done
+#2 DONE 0.0s
+
+#3 [frontend-app internal] load build definition from Dockerfile
+#3 transferring dockerfile: 630B 0.0s done
+#3 DONE 0.0s
+
+#4 [data-collector internal] load build definition from Dockerfile
+#4 transferring dockerfile: 461B 0.0s done
+#4 DONE 0.0s
+
+#5 [data-processor internal] load build definition from Dockerfile
+#5 transferring dockerfile: 944B 0.0s done
+#5 DONE 0.0s
+
+#6 [data-processor internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#6 ...
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#6 [frontend-app internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#6 DONE 0.5s
+
+#8 [api-service internal] load metadata for docker.io/library/python:3.12.12-slim
+#8 DONE 0.6s
+
+#9 [data-processor internal] load .dockerignore
+#9 transferring context: 349B done
+#9 DONE 0.0s
+
+#10 [frontend-app internal] load .dockerignore
+#10 transferring context: 195B done
+#10 DONE 0.0s
+
+#11 [api-service internal] load .dockerignore
+#11 transferring context: 206B done
+#11 DONE 0.0s
+
+#12 [data-collector internal] load .dockerignore
+#12 transferring context: 64B 0.0s done
+#12 DONE 0.0s
+
+#13 [frontend-app internal] load build context
+#13 transferring context: 41.26kB 0.0s done
+#13 DONE 0.0s
+
+#14 [data-collector uv 1/1] FROM ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7
+#14 resolve ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7 0.0s done
+#14 DONE 0.0s
+
+#15 [data-collector internal] load build context
+#15 transferring context: 17.39kB 0.0s done
+#15 DONE 0.0s
+
+#16 [frontend-app stage-1 1/8] FROM docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+#16 resolve docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c 0.0s done
+#16 DONE 0.0s
+
+#17 [api-service internal] load build context
+#17 transferring context: 247.76kB 0.0s done
+#17 DONE 0.0s
+
+#18 [api-service stage-1 6/9] RUN uv sync --frozen --no-dev
+#18 CACHED
+
+#19 [api-service stage-1 7/9] COPY wayfind_retrieval ./wayfind_retrieval
+#19 CACHED
+
+#20 [api-service stage-1 3/9] RUN useradd --uid 10001 --create-home app && mkdir /index && chown 10001:10001 /index
+#20 CACHED
+
+#21 [api-service stage-1 8/9] RUN /app/.venv/bin/python -c "from wayfind_retrieval.embeddings import MiniLMEmbedder; MiniLMEmbedder().embed(['warm up'])"
+#21 CACHED
+
+#22 [api-service stage-1 5/9] COPY pyproject.toml uv.lock ./
+#22 CACHED
+
+#23 [api-service stage-1 4/9] WORKDIR /app
+#23 CACHED
+
+#24 [data-collector stage-1 4/6] COPY pyproject.toml uv.lock ./
+#24 CACHED
+
+#25 [data-collector stage-1 5/6] RUN uv sync --frozen --no-dev && mkdir /data && chown 10001:10001 /data
+#25 CACHED
+
+#26 [api-service stage-1 9/9] COPY api ./api
+#26 CACHED
+
+#27 [data-collector stage-1 6/6] COPY scripts ./scripts
+#27 CACHED
+
+#28 [frontend-app stage-1 6/8] COPY --chown=10001:10001 server.py ./
+#28 CACHED
+
+#29 [frontend-app stage-1 5/8] RUN uv sync --frozen --no-dev
+#29 CACHED
+
+#30 [frontend-app stage-1 7/8] COPY --chown=10001:10001 index.html ./
+#30 CACHED
+
+#31 [frontend-app stage-1 4/8] COPY pyproject.toml uv.lock ./
+#31 CACHED
+
+#32 [frontend-app stage-1 2/8] COPY --from=uv /uv /uvx /bin/
+#32 CACHED
+
+#33 [frontend-app stage-1 3/8] WORKDIR /app
+#33 CACHED
+
+#34 [frontend-app stage-1 8/8] COPY --chown=10001:10001 src ./src
+#34 CACHED
+
+#35 [data-processor internal] load build context
+#35 transferring context: 247.76kB 0.0s done
+#35 DONE 0.1s
+
+#36 [data-collector] exporting to image
+#36 exporting layers done
+#36 exporting manifest sha256:eb7becd26e4e14e053e0cd505c2b5d90bb40d845d092e035fffc1311b756f380
+#36 ...
+
+#19 [api-service stage-1 7/9] COPY wayfind_retrieval ./wayfind_retrieval
+#19 CACHED
+
+#37 [data-processor stage-1 5/9] COPY api-service/pyproject.toml api-service/uv.lock ./
+#37 CACHED
+
+#23 [data-processor stage-1 4/9] WORKDIR /app
+#23 CACHED
+
+#38 [data-processor stage-1 7/9] COPY api-service/wayfind_retrieval ./wayfind_retrieval
+#38 CACHED
+
+#20 [data-processor stage-1 3/9] RUN useradd --uid 10001 --create-home app && mkdir /index && chown 10001:10001 /index
+#20 CACHED
+
+#39 [data-processor stage-1 6/9] RUN uv sync --frozen --no-dev
+#39 CACHED
+
+#32 [data-processor stage-1 2/8] COPY --from=uv /uv /uvx /bin/
+#32 CACHED
+
+#40 [data-processor stage-1 8/9] COPY data-processor/cli.py data-processor/docker-entrypoint.sh ./
+#40 DONE 0.1s
+
+#41 [frontend-app] exporting to image
+#41 exporting layers done
+#41 exporting manifest sha256:ac59cb735076710e8fb6dc80a38b3b7c804da9149e7ab6b76396ba05d066bea3 0.1s done
+#41 exporting config sha256:60a4d24b0e108aa8dae823b43bdd2ec2e9142b2cedfdcebda86cbb5d1685d2ee done
+#41 exporting attestation manifest sha256:6dfb01ae44f0779ec7e0fa6a689ddadd2c4fa2dab6c913c121d564298fc07b13 0.0s done
+#41 exporting manifest list sha256:28226f052055876290192948bb56f698c3832656d992798a3c025994d88a4532 done
+#41 naming to docker.io/library/wayfind-ms3-final-frontend-app:latest done
+#41 unpacking to docker.io/library/wayfind-ms3-final-frontend-app:latest done
+#41 DONE 0.1s
+
+#36 [data-collector] exporting to image
+#36 exporting manifest sha256:eb7becd26e4e14e053e0cd505c2b5d90bb40d845d092e035fffc1311b756f380 0.0s done
+#36 exporting config sha256:0eb5563bb6ce88e22cb847ef958df9e92d90868ad7febc699f00829f68dc52f7 0.0s done
+#36 exporting attestation manifest sha256:2910b073065e2b6d168f9f9d0647c16ed3ee3c04146d4487e30009f8db5d187c 0.0s done
+#36 exporting manifest list sha256:d5cb6aede11986b8c3d9505f8d2e1c565888a8c2e15a3cb5dbb7ffd2cdc0b380 done
+#36 naming to docker.io/library/wayfind-ms3-final-data-collector:latest done
+#36 unpacking to docker.io/library/wayfind-ms3-final-data-collector:latest done
+#36 DONE 0.1s
+
+#42 [api-service] exporting to image
+#42 exporting layers done
+#42 exporting manifest sha256:992d0e3b678c8c4c5c51e40eff007fbf27b27b6097b91a450ce6d5f764b3eaba 0.1s done
+#42 exporting config sha256:30668401dd94d9f145399c7f4ef63de3eb153bc3c4ad53aafbda02735d1b96ac 0.0s done
+#42 exporting attestation manifest sha256:e5a4a0e8ece44fa5d9171bf83ba16f6e587e7a5dcda0d3cede5b7cc2412bad31 0.0s done
+#42 exporting manifest list sha256:a09c3455bc4cbbd8c5717ac305d1a62e0ec1c39ad0782970b09e7ec640b7fb00 done
+#42 naming to docker.io/library/wayfind-ms3-final-api-service:latest done
+#42 unpacking to docker.io/library/wayfind-ms3-final-api-service:latest done
+#42 DONE 0.2s
+
+#43 [data-collector] resolving provenance for metadata file
+#43 DONE 0.0s
+
+#44 [api-service] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#45 [frontend-app] resolving provenance for metadata file
+#45 DONE 0.0s
+
+#46 [data-processor stage-1 9/9] RUN python -c "from wayfind_retrieval.embeddings import MiniLMEmbedder; MiniLMEmbedder().embed(['warm up'])"
+#46 1.960 /home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   0%|          | 0.00/79.3M [00:00<?, ?iB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   1%|          | 799k/79.3M [00:00<00:10, 8.16MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   2%|▏         | 1.56M/79.3M [00:00<00:14, 5.78MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   5%|▍         | 3.72M/79.3M [00:00<00:07, 10.8MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   6%|▌         | 4.92M/79.3M [00:00<00:07, 11.1MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   8%|▊         | 6.01M/79.3M [00:00<00:12, 6.05MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   9%|▊         | 6.82M/79.3M [00:01<00:16, 4.74MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:   9%|▉         | 7.44M/79.3M [00:01<00:19, 3.83MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  10%|▉         | 7.93M/79.3M [00:01<00:19, 3.81MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  11%|█         | 8.38M/79.3M [00:01<00:22, 3.35MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  11%|█         | 8.76M/79.3M [00:01<00:21, 3.43MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  12%|█▏        | 9.17M/79.3M [00:02<00:20, 3.59MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  12%|█▏        | 9.61M/79.3M [00:02<00:19, 3.74MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  13%|█▎        | 10.0M/79.3M [00:02<00:22, 3.26MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  13%|█▎        | 10.5M/79.3M [00:02<00:20, 3.60MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  14%|█▎        | 10.9M/79.3M [00:02<00:19, 3.59MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  14%|█▍        | 11.3M/79.3M [00:02<00:19, 3.63MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  15%|█▍        | 11.6M/79.3M [00:02<00:19, 3.68MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  15%|█▌        | 12.0M/79.3M [00:02<00:23, 2.97MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  16%|█▌        | 12.4M/79.3M [00:03<00:21, 3.23MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  16%|█▌        | 12.8M/79.3M [00:03<00:20, 3.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  17%|█▋        | 13.3M/79.3M [00:03<00:17, 3.88MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  17%|█▋        | 13.7M/79.3M [00:03<00:20, 3.38MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  18%|█▊        | 14.2M/79.3M [00:03<00:19, 3.59MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  18%|█▊        | 14.5M/79.3M [00:03<00:18, 3.62MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  19%|█▉        | 14.9M/79.3M [00:03<00:18, 3.64MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  19%|█▉        | 15.3M/79.3M [00:03<00:22, 3.01MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  20%|█▉        | 15.6M/79.3M [00:04<00:21, 3.12MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  20%|██        | 16.0M/79.3M [00:04<00:19, 3.45MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  21%|██        | 16.4M/79.3M [00:04<00:18, 3.66MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  21%|██        | 16.8M/79.3M [00:04<00:17, 3.83MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  22%|██▏       | 17.2M/79.3M [00:04<00:20, 3.26MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  22%|██▏       | 17.7M/79.3M [00:04<00:17, 3.61MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  23%|██▎       | 18.1M/79.3M [00:04<00:16, 3.96MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  24%|██▎       | 18.7M/79.3M [00:04<00:14, 4.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  24%|██▍       | 19.2M/79.3M [00:04<00:16, 3.80MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  25%|██▍       | 19.6M/79.3M [00:05<00:15, 3.99MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  25%|██▌       | 20.2M/79.3M [00:05<00:13, 4.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  26%|██▌       | 20.7M/79.3M [00:05<00:12, 4.86MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  27%|██▋       | 21.3M/79.3M [00:05<00:11, 5.14MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  28%|██▊       | 21.8M/79.3M [00:05<00:13, 4.46MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  28%|██▊       | 22.3M/79.3M [00:05<00:16, 3.70MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  29%|██▊       | 22.7M/79.3M [00:05<00:16, 3.68MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  29%|██▉       | 23.0M/79.3M [00:05<00:18, 3.25MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  30%|██▉       | 23.5M/79.3M [00:06<00:16, 3.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  30%|███       | 23.9M/79.3M [00:06<00:15, 3.82MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  31%|███       | 24.4M/79.3M [00:06<00:13, 4.13MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  31%|███▏      | 25.0M/79.3M [00:06<00:13, 4.26MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  32%|███▏      | 25.4M/79.3M [00:06<00:15, 3.76MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  33%|███▎      | 25.8M/79.3M [00:06<00:14, 3.85MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  33%|███▎      | 26.2M/79.3M [00:06<00:13, 3.99MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  34%|███▎      | 26.7M/79.3M [00:06<00:13, 3.99MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  34%|███▍      | 27.1M/79.3M [00:07<00:17, 3.20MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  35%|███▍      | 27.4M/79.3M [00:07<00:17, 3.13MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  35%|███▍      | 27.7M/79.3M [00:07<00:17, 3.15MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  35%|███▌      | 28.1M/79.3M [00:07<00:16, 3.26MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  36%|███▌      | 28.4M/79.3M [00:07<00:18, 2.82MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  36%|███▌      | 28.7M/79.3M [00:07<00:17, 3.06MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  37%|███▋      | 29.1M/79.3M [00:07<00:15, 3.35MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  37%|███▋      | 29.5M/79.3M [00:07<00:15, 3.44MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  38%|███▊      | 30.0M/79.3M [00:08<00:16, 3.15MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  38%|███▊      | 30.5M/79.3M [00:08<00:14, 3.50MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  39%|███▉      | 30.9M/79.3M [00:08<00:13, 3.79MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  40%|███▉      | 31.4M/79.3M [00:08<00:12, 4.04MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  40%|████      | 31.9M/79.3M [00:08<00:11, 4.35MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  41%|████      | 32.4M/79.3M [00:08<00:13, 3.71MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  41%|████▏     | 32.8M/79.3M [00:08<00:12, 4.02MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  42%|████▏     | 33.4M/79.3M [00:08<00:11, 4.09MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  43%|████▎     | 34.1M/79.3M [00:09<00:09, 4.87MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  44%|████▎     | 34.6M/79.3M [00:09<00:11, 4.09MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  44%|████▍     | 35.2M/79.3M [00:09<00:10, 4.49MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  45%|████▌     | 35.8M/79.3M [00:09<00:09, 4.89MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  46%|████▌     | 36.4M/79.3M [00:09<00:08, 5.20MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  47%|████▋     | 36.9M/79.3M [00:09<00:12, 3.63MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  47%|████▋     | 37.6M/79.3M [00:09<00:10, 4.24MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  48%|████▊     | 38.3M/79.3M [00:09<00:08, 4.87MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  49%|████▉     | 39.0M/79.3M [00:10<00:09, 4.62MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  50%|█████     | 39.7M/79.3M [00:10<00:07, 5.29MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  51%|█████     | 40.5M/79.3M [00:10<00:06, 5.87MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  52%|█████▏    | 41.2M/79.3M [00:10<00:06, 6.38MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  53%|█████▎    | 41.9M/79.3M [00:10<00:06, 6.34MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  54%|█████▎    | 42.5M/79.3M [00:10<00:07, 5.43MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  55%|█████▍    | 43.3M/79.3M [00:10<00:06, 5.87MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  56%|█████▌    | 44.2M/79.3M [00:10<00:05, 6.45MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  57%|█████▋    | 44.9M/79.3M [00:11<00:05, 6.56MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  57%|█████▋    | 45.5M/79.3M [00:11<00:06, 5.40MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  58%|█████▊    | 46.1M/79.3M [00:11<00:06, 5.44MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  59%|█████▉    | 46.8M/79.3M [00:11<00:05, 5.73MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  60%|█████▉    | 47.5M/79.3M [00:11<00:05, 5.94MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  61%|██████    | 48.0M/79.3M [00:11<00:06, 5.12MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  61%|██████▏   | 48.6M/79.3M [00:11<00:06, 5.35MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  62%|██████▏   | 49.4M/79.3M [00:11<00:05, 5.86MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  63%|██████▎   | 50.1M/79.3M [00:12<00:04, 6.30MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  64%|██████▍   | 50.7M/79.3M [00:12<00:04, 6.31MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  65%|██████▍   | 51.3M/79.3M [00:12<00:05, 5.18MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  65%|██████▌   | 51.9M/79.3M [00:12<00:05, 5.23MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  66%|██████▌   | 52.4M/79.3M [00:12<00:08, 3.33MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  67%|██████▋   | 52.8M/79.3M [00:12<00:07, 3.56MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  67%|██████▋   | 53.2M/79.3M [00:13<00:07, 3.58MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  68%|██████▊   | 53.7M/79.3M [00:13<00:07, 3.74MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  68%|██████▊   | 54.1M/79.3M [00:13<00:06, 3.96MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  69%|██████▊   | 54.5M/79.3M [00:13<00:07, 3.46MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  69%|██████▉   | 55.0M/79.3M [00:13<00:06, 3.67MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  70%|██████▉   | 55.5M/79.3M [00:13<00:06, 4.02MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  71%|███████   | 56.0M/79.3M [00:13<00:05, 4.31MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  71%|███████   | 56.4M/79.3M [00:13<00:06, 3.83MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  72%|███████▏  | 56.9M/79.3M [00:13<00:05, 4.07MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  72%|███████▏  | 57.4M/79.3M [00:14<00:05, 4.34MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  73%|███████▎  | 58.0M/79.3M [00:14<00:04, 4.76MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  74%|███████▍  | 58.6M/79.3M [00:14<00:05, 4.20MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  75%|███████▍  | 59.1M/79.3M [00:14<00:04, 4.50MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  75%|███████▌  | 59.8M/79.3M [00:14<00:04, 4.91MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  76%|███████▌  | 60.4M/79.3M [00:14<00:03, 5.32MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  77%|███████▋  | 61.1M/79.3M [00:14<00:03, 5.65MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  78%|███████▊  | 61.7M/79.3M [00:14<00:04, 4.54MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  78%|███████▊  | 62.1M/79.3M [00:15<00:03, 4.58MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  79%|███████▉  | 62.6M/79.3M [00:15<00:03, 4.61MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  80%|███████▉  | 63.1M/79.3M [00:15<00:04, 3.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  80%|███████▉  | 63.5M/79.3M [00:15<00:05, 3.24MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  80%|████████  | 63.8M/79.3M [00:15<00:05, 3.20MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  81%|████████  | 64.1M/79.3M [00:15<00:05, 3.14MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  81%|████████  | 64.4M/79.3M [00:16<00:05, 2.66MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  82%|████████▏ | 64.8M/79.3M [00:16<00:05, 2.83MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  82%|████████▏ | 65.1M/79.3M [00:16<00:04, 3.01MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  83%|████████▎ | 65.5M/79.3M [00:16<00:04, 2.99MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  83%|████████▎ | 65.8M/79.3M [00:16<00:05, 2.52MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  83%|████████▎ | 66.0M/79.3M [00:16<00:05, 2.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  84%|████████▎ | 66.3M/79.3M [00:16<00:06, 2.25MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  84%|████████▍ | 66.5M/79.3M [00:16<00:05, 2.36MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  84%|████████▍ | 66.8M/79.3M [00:17<00:06, 2.12MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  84%|████████▍ | 67.0M/79.3M [00:17<00:05, 2.23MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  85%|████████▍ | 67.4M/79.3M [00:17<00:04, 2.57MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  85%|████████▌ | 67.8M/79.3M [00:17<00:04, 2.92MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  86%|████████▌ | 68.1M/79.3M [00:17<00:04, 2.65MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  86%|████████▋ | 68.6M/79.3M [00:17<00:03, 3.11MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  87%|████████▋ | 69.0M/79.3M [00:17<00:03, 3.48MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  88%|████████▊ | 69.5M/79.3M [00:17<00:02, 3.77MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  88%|████████▊ | 70.0M/79.3M [00:17<00:02, 4.13MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  89%|████████▉ | 70.4M/79.3M [00:18<00:02, 3.50MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  89%|████████▉ | 70.9M/79.3M [00:18<00:02, 3.66MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  90%|████████▉ | 71.2M/79.3M [00:18<00:02, 3.60MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  90%|█████████ | 71.7M/79.3M [00:18<00:02, 3.77MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  91%|█████████ | 72.1M/79.3M [00:18<00:02, 3.16MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  91%|█████████▏| 72.5M/79.3M [00:18<00:02, 3.42MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  92%|█████████▏| 73.0M/79.3M [00:18<00:01, 3.83MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  93%|█████████▎| 73.4M/79.3M [00:18<00:01, 4.16MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  93%|█████████▎| 73.9M/79.3M [00:19<00:01, 3.45MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  94%|█████████▎| 74.3M/79.3M [00:19<00:01, 3.79MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  94%|█████████▍| 74.8M/79.3M [00:19<00:01, 4.12MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  95%|█████████▌| 75.4M/79.3M [00:19<00:00, 4.42MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  96%|█████████▌| 75.9M/79.3M [00:19<00:00, 3.81MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  96%|█████████▋| 76.5M/79.3M [00:19<00:00, 4.30MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  97%|█████████▋| 77.1M/79.3M [00:19<00:00, 4.70MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  98%|█████████▊| 77.7M/79.3M [00:19<00:00, 5.03MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  99%|█████████▊| 78.3M/79.3M [00:20<00:00, 5.37MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz:  99%|█████████▉| 78.8M/79.3M [00:20<00:00, 4.70MiB/s]/home/app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz: 100%|██████████| 79.3M/79.3M [00:20<00:00, 4.10MiB/s]
+#46 DONE 23.3s
+
+#47 [data-processor] exporting to image
+#47 exporting layers
+#47 exporting layers 2.8s done
+#47 exporting manifest sha256:4bf6816aefd439a3f8a1dcdbb840c6360f8176575ee91c3c2dfadfdb3434f641 done
+#47 exporting config sha256:86f22cba354f030e9fff8bf8117affd6861df9222eb431b8a64c8a930cd439a9 done
+#47 exporting attestation manifest sha256:a97ba7434d14a8d14bc6c3e7240cf86457737f8018383d07c09f9afd0d88afea done
+#47 exporting manifest list sha256:e3a8c0c3c99d0559c3d45b9b1218f22c8a19c0ab1531f4b163c3e17b07fa4e32 done
+#47 naming to docker.io/library/wayfind-ms3-final-data-processor:latest done
+#47 unpacking to docker.io/library/wayfind-ms3-final-data-processor:latest
+#47 unpacking to docker.io/library/wayfind-ms3-final-data-processor:latest 1.3s done
+#47 DONE 4.2s
+
+#48 [data-processor] resolving provenance for metadata file
+#48 DONE 0.0s
+ Image wayfind-ms3-final-data-collector Built 
+ Image wayfind-ms3-final-data-processor Built 
+ Image wayfind-ms3-final-api-service Built 
+ Image wayfind-ms3-final-frontend-app Built 
+ Network wayfind-ms3-final_default Creating 
+ Volume wayfind-ms3-final_course_data Creating 
+ Volume wayfind-ms3-final_course_index Creating 
+ Network wayfind-ms3-final_default Creating 
+ Volume wayfind-ms3-final_course_index Creating 
+ Volume wayfind-ms3-final_course_data Creating 
+ Volume wayfind-ms3-final_course_data Created 
+ Volume wayfind-ms3-final_course_data Created 
+ Volume wayfind-ms3-final_course_index Created 
+ Volume wayfind-ms3-final_course_index Created 
+ Network wayfind-ms3-final_default Created 
+ Network wayfind-ms3-final_default Created 
+ Container wayfind-ms3-final-data-collector-1 Creating 
+ Container wayfind-ms3-final-data-collector-1 Created 
+ Container wayfind-ms3-final-data-processor-1 Creating 
+ Container wayfind-ms3-final-data-processor-1 Created 
+ Container wayfind-ms3-final-api-service-1 Creating 
+ Container wayfind-ms3-final-api-service-1 Created 
+ Container wayfind-ms3-final-frontend-app-1 Creating 
+ Container wayfind-ms3-final-frontend-app-1 Created 
+ Container wayfind-ms3-final-data-collector-1 Starting 
+ Container wayfind-ms3-final-data-collector-1 Started 
+ Container wayfind-ms3-final-data-collector-1 Waiting 
+ Container wayfind-ms3-final-data-collector-1 Exited 
+ Container wayfind-ms3-final-data-processor-1 Starting 
+ Container wayfind-ms3-final-data-processor-1 Started 
+ Container wayfind-ms3-final-data-processor-1 Waiting 
+ Container wayfind-ms3-final-data-processor-1 Exited 
+ Container wayfind-ms3-final-api-service-1 Starting 
+ Container wayfind-ms3-final-api-service-1 Started 
+ Container wayfind-ms3-final-api-service-1 Waiting 
+ Container wayfind-ms3-final-api-service-1 Healthy 
+ Container wayfind-ms3-final-frontend-app-1 Starting 
+ Container wayfind-ms3-final-frontend-app-1 Started 

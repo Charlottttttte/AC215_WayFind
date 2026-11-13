@@ -1,0 +1,5 @@
+NAME                          IMAGE                           COMMAND                  SERVICE     CREATED         STATUS                     PORTS
+wayfind-ms3-api-backend-1     wayfind-ms3-api-backend:local   "/app/.venv/bin/pyth…"   backend     3 minutes ago   Up 3 minutes (healthy)     127.0.0.1:8011->8000/tcp
+wayfind-ms3-api-collector-1   wayfind-ms3-api-collector       "/app/.venv/bin/pyth…"   collector   3 minutes ago   Exited (0) 3 minutes ago   
+wayfind-ms3-api-frontend-1    wayfind-ms3-api-frontend        "/app/.venv/bin/pyth…"   frontend    3 minutes ago   Up 3 minutes (healthy)     127.0.0.1:8091->8080/tcp
+wayfind-ms3-api-indexer-1     wayfind-ms3-api-backend:local   "/app/.venv/bin/pyth…"   indexer     3 minutes ago   Exited (0) 3 minutes ago   

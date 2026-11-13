@@ -1,0 +1,1 @@
+"""WayFind HTTP service entrypoint."""

@@ -1,0 +1,5 @@
+services:
+  indexer:
+    image: wayfind-ms3-api-backend:local
+  backend:
+    image: wayfind-ms3-api-backend:local

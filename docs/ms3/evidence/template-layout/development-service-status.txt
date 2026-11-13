@@ -1,0 +1,5 @@
+NAME                               IMAGE                            COMMAND                  SERVICE          CREATED              STATUS                      PORTS
+wayfind-ms3-dev-api-service-1      wayfind-ms3-dev-api-service      "/bin/sh /usr/local/…"   api-service      About a minute ago   Up 30 seconds (healthy)     127.0.0.1:8012->8000/tcp
+wayfind-ms3-dev-data-collector-1   wayfind-ms3-dev-data-collector   "/app/.venv/bin/pyth…"   data-collector   About a minute ago   Exited (0) 29 seconds ago   
+wayfind-ms3-dev-data-processor-1   wayfind-ms3-dev-data-processor   "/bin/sh docker-entr…"   data-processor   About a minute ago   Exited (0) 27 seconds ago   
+wayfind-ms3-dev-frontend-app-1     wayfind-ms3-dev-frontend-app     "/bin/sh /usr/local/…"   frontend-app     About a minute ago   Up 57 seconds (healthy)     127.0.0.1:8092->8080/tcp

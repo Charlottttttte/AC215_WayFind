@@ -1,54 +1,90 @@
 # WayFind — AC215
 
-## MS3 cloud deployment
+## MS3: trained-model API integration
 
-The November 5 deployment of the MS2 retrieval backend passed a live search on two fresh Cloud Run revisions. An authorized user can repeat the recorded search from Cloud Shell:
+The local app now retrieves 20 candidates with MiniLM/Chroma, invokes Shravya's
+trained JSON reranker loaded once at startup, and returns course cards with their
+original context/sources and `model_version`. Default Compose requires the pinned
+Vertex artifact `linear-ms3-labels-v0.1-e0c44f31f1`. Model/data/threshold mismatches
+produce explicit 503 responses, with no silent baseline fallback. An explicit
+baseline override supports comparison.
 
-```bash
-python3 src/deployment/smoke_test.py --authenticated --url https://wayfind-api-ploiejf4oq-uc.a.run.app
-```
+Akshaya's changes cover serving integration, response validation, request IDs,
+private structured logs, API/frontend tests, the model-aware UI, and demo evidence.
+The training, label data and Cloud Run code are integrated from merged team PRs
+[#24](https://github.com/Charlottttttte/AC215_WayFind/pull/24),
+[#22](https://github.com/Charlottttttte/AC215_WayFind/pull/22), and
+[#23](https://github.com/Charlottttttte/AC215_WayFind/pull/23). The Vertex pipeline
+from [#25](https://github.com/Charlottttttte/AC215_WayFind/pull/25) and new
+finance/economics files from #22 are also integrated. See
+[the current Git/data/cloud status](docs/ms3/nov12-team-update.md). Akshaya's
+API/frontend changes are included by this submission integration.
 
-See the [request, response and logs](docs/ms3/cloud-run.md) and [deployment instructions](src/deployment/README.md).
+Start with [the MS3 submission guide](docs/ms3/submission.md) for reproduction,
+API access, evidence and the staff-access requirement.
 
-## MS2 scope
+See [API integration and current evidence](docs/ms3/api-integration.md),
+[the lecture-to-implementation mapping](docs/ms3/lecture-alignment.md),
+[the demo runbook](docs/ms3/api-demo.md),
+[training and W&B/Vertex evidence](docs/ms3/training/README.md), and
+[Cloud Run redeployment](src/deployment/README.md).
+The self-contained Cloud Run image passes a local trained-model smoke test.
+Brown's project invitation is now accepted. The exact pipeline model passed
+authenticated Cloud Run search and matching Cloud Logging verification on revision
+`wayfind-api-00003-vmj`. The integrated automated ML pipeline has supplied evidence of
+successful preprocessing, training and evaluation. The new finance catalog is
+not yet indexed or included in that model's training snapshot.
+
+**Quality limitation:** held-out test NDCG@5 is 0.632 for the ranker versus 0.668
+for the baseline; labels are provisional LLM judgments. The API demonstrates
+trained-model predictions, not a proven relevance improvement.
+
+## MS2 baseline (historical)
 
 MS2 delivers versioned course-snapshot ingestion, validation, chunking, MiniLM embeddings, Chroma retrieval, and a working local form-to-API application with context, source links and a temporary shortlist. **Agentic search is a later extension, not implemented or required for this submission.** Multi-step tool use, LLM query rewriting, trained reranking, degree planning and hosting are deferred. See [scope, rubric and Q&A preparation](docs/ms2/scope-and-preparation.md).
 
 ## Repository structure
 
-The layout follows the course's [Milestone 2 project template](https://github.com/dlops-io/project-setup-template/tree/milestone2).
-Each component README distinguishes working code from later-milestone placeholders.
+The layout follows the course's [Milestone 3 project template](https://github.com/dlops-io/project-setup-template/tree/milestone3).
+See [the template mapping and setup guide](docs/ms3/repository-structure.md) for
+implemented components, deliberate adaptations, and pending owner handoffs.
 
 ```text
-WayFind-ac215/
+WayFind/
 ├── README.md
-├── .env.example
-├── .gitignore
-├── .dockerignore
-├── docker-compose.yml       # Snapshot validation → indexing → API → frontend
-├── data/                    # Committed course snapshot
-├── docs/ms2/                # Wireframe, application design, evidence
+├── docker-compose.yml            # Compatibility wrapper for src/docker-compose.yml
+├── compose.reranker.yaml          # Optional actual-artifact configuration
+├── data/                         # Versioned course snapshot
+├── docs/ms2/                     # Historical MS2 design and evidence
+├── docs/ms3/                     # API contract, demo, structure and evidence
 └── src/
-    ├── api-service/         # FastAPI + shared retrieval/indexing package
-    ├── data-collector/      # Containerized snapshot validation + optional live collection
-    ├── data-processor/      # Documents the shared indexer implementation
-    ├── frontend-app/        # Working UI, Python proxy, Dockerfile, local tests
-    ├── mcp-service/         # Optional; not implemented
-    ├── model-training/      # Later milestone
-    ├── model-deploy/        # Later milestone
-    ├── ml-workflow/         # Later milestone
-    └── deployment/          # Hosting deferred
+    ├── docker-compose.yml        # Canonical local pipeline
+    ├── compose.dev.yaml          # Development images and code mounts
+    ├── api-service/
+    │   ├── api/service.py        # FastAPI entrypoint
+    │   ├── wayfind_retrieval/    # Shared retrieval + ranker integration
+    │   ├── tests/               # Unit and integration tests
+    │   ├── Dockerfile / Dockerfile.dev
+    │   └── docker-shell.sh / docker-entrypoint.dev.sh
+    ├── frontend-app/
+    │   ├── index.html / src/     # Profile, live course cards, shortlist
+    │   ├── server.py / tests/    # Same-origin proxy and JavaScript tests
+    │   ├── Dockerfile / Dockerfile.dev
+    │   └── docker-shell.sh / docker-entrypoint.dev.sh
+    ├── data-collector/           # Snapshot validation and staging
+    ├── data-processor/           # Dockerized indexing CLI using shared API lock/code
+    ├── model-training/           # Tracked training + Vertex scripts and tests
+    ├── ml-workflow/              # Vertex preprocessing -> training -> evaluation
+    ├── model-deploy/             # Pinned trained JSON artifact
+    ├── deployment/               # Cloud Run packaging and verification scripts
+    └── mcp-service/              # Optional, not implemented
 ```
 
-The working services retain their `pyproject.toml`, `uv.lock`, Dockerfiles, and
-component instructions. The frontend also provides dependency-free `npm test`
-and `npm run check` commands. Root `.env` configuration is optional; copy
-`.env.example` to `.env` to override the local ports.
-
-The template's database and MCP examples are not additional requirements of this
-app: WayFind currently uses an embedded Chroma index shared by its indexer and API.
-See the [structure notes and validation](docs/ms2/repository-structure.md) for
-path changes, current boundaries, and remaining submission work.
+The template's React, PostgreSQL, external Chroma and cloud sample configuration
+are adapted to WayFind's existing HTML/JavaScript UI, Python proxy and embedded
+Chroma. They are not added as unused services. Training, pipeline and Cloud Run
+code now come from the merged team PRs. Local validation is separate from live
+cloud acceptance.
 
 ## Background
 
@@ -160,34 +196,40 @@ All deadlines below are in 2026, at **10:00 PM Eastern Time**. Dates and require
 
 The [application design and wireframe](docs/ms2/application-mockup.md) extend the MS1 onboarding and roadmap concept into a working profile → course discovery → session shortlist flow. See the [revision validation](docs/ms2/application-validation.md) for current checks and UI evidence.
 
-## Run MS2 locally: complete application
+## Run the local application (MS3 layout)
 
-The repository-wide [Compose configuration](docker-compose.yml) starts four services using the
-component Dockerfiles: **collector** (validate and stage the committed snapshot), **indexer** (one-time course vector-index build), **backend**
-(FastAPI retrieval service), and **frontend** (course explorer website and search proxy).
+The canonical [Compose configuration](src/docker-compose.yml) starts four services:
+**data-collector** (stage the validated CSV), **data-processor** (indexing job),
+**api-service** (FastAPI search), and **frontend-app** (website and search proxy).
 
 **Requirements:** Git and Docker Desktop (macOS/Windows) or Docker Engine with Compose
 (Linux). Start the Docker engine before running the commands below.
 
-From the **repository root** (the directory containing `docker-compose.yml`):
+From the repository root:
 
 ```sh
+cd src
 docker compose up -d --build
 ```
+
+The root `docker compose up -d --build` command also works. Use the same working
+directory when running later Compose commands; `.env` is read from that directory.
+For development mounts and API reload, see the [structure guide](docs/ms3/repository-structure.md).
 
 The initial build downloads Python dependencies and the local embedding model, so it
 can take several minutes. Subsequent builds generally reuse Docker's cache.
 Docker waits for indexing to complete before starting the backend and for the
 backend to become healthy before starting the frontend.
 
-- Web application: <http://127.0.0.1:8080> (use **live search**, not synthetic preview)
-- Backend health: <http://127.0.0.1:8000/health>
+- Web application: <http://127.0.0.1:8080> (use **live search**; expect the pinned trained-model version)
+- Backend readiness: <http://127.0.0.1:8000/api/status>
+- API documentation: <http://127.0.0.1:8000/api/docs>
 - Frontend health: <http://127.0.0.1:8080/health>
 
 Try a query from the website, or test the full proxy path:
 
 ```sh
-curl -fsS http://127.0.0.1:8080/search \
+curl -fsS http://127.0.0.1:8080/api/search \
   -H 'Content-Type: application/json' \
   -d '{"query":"Bayesian statistics","top_k":5}'
 ```

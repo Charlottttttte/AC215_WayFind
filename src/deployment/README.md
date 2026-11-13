@@ -1,3 +1,22 @@
+# Current MS3 trained-model deployment
+
+The updated `Dockerfile` packages the supplied Vertex JSON at
+`src/model-deploy/artifacts/ranker.json` and requires it at startup. It validates
+course/model compatibility and uses 20 candidates at cosine 0.25. The local image
+passes the real trained-model smoke; see [current integration evidence](../../docs/ms3/api-integration.md).
+
+`deploy.sh` now stages that artifact, compares live predictions with its exact
+model version and file hash, and verifies request-correlated Cloud Logging events.
+An authorized operator can run `PROJECT_ID=ac215-508223 bash src/deployment/deploy.sh`
+from the integrated repository root. No cross-project training-bucket permission
+is needed. Existing service IAM is retained; this integration grants no access.
+
+The trained pipeline artifact passed authenticated search and matching Cloud
+Logging verification on revision `wayfind-api-00003-vmj` in `ac215-508223`. See
+[the current submission guide](../../docs/ms3/submission.md) and retained raw run
+records. Earlier 403 checks are historical. The older evidence and notes below
+describe Tavish's baseline deployment.
+
 # Cloud Run deployment
 
 On November 5 the MS2 course search API passed a live search on two Cloud Run revisions. See the [verified run](../../docs/ms3/cloud-run.md).
@@ -56,14 +75,15 @@ policies can restrict it. Do not give everyone Owner just to call the API.
 `wayfind-build` receives repository Writer, bucket Object Viewer and project
 Logs Writer. `wayfind-api` needs no extra roles: all its artifacts are packaged.
 `wayfind-pipeline` receives Vertex AI User, bucket Object Admin and repository
-Reader for later integration. No pipeline exists yet. Enabling services also
+Reader for workflow execution. The integrated pipeline is in `src/ml-workflow/`. Enabling services also
 creates normal Google-managed service agents. IAM can take time to propagate.
 
 Deployment uploads an allowlisted tree, saves build/source/image/configuration
 and smoke evidence in `docs/ms3/runs/<timestamp>-<random>/`, and fails on errors.
 The smoke check requires real MiniLM, nonempty results, source links, matching
-versions, and 422 rejection of blank input. It is not a relevance evaluation or
-proof of reranker invocation. Log export may initially be empty due to delay.
+versions, and 422 rejection of blank input. The current trained acceptance additionally checks model/artifact identity and
+request-correlated reranking logs. It is not a relevance evaluation. Log export
+may initially be empty due to delay.
 
 ## Reviewer access and repeat smoke check
 

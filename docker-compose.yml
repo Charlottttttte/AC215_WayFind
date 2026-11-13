@@ -1,53 +1,22 @@
-
+# Compatibility entrypoint. Canonical course-template configuration lives in src/.
+name: wayfind
 services:
-  collector:
-    build: ./src/data-collector
-    volumes:
-      - ./data:/input:ro
-      - course_data:/data
-
-  indexer:
-    build: ./src/api-service
-    image: wayfind-backend:local
-    depends_on:
-      collector:
-        condition: service_completed_successfully
-    command:
-      - /app/.venv/bin/python
-      - -m
-      - wayfind_retrieval.index
-    environment:
-      WAYFIND_DATA_PATH: /data/scraped_sheet1.csv
-      WAYFIND_INDEX_DIR: /index
-    volumes:
-      - course_data:/data:ro
-      - course_index:/index
-
-  backend:
-    image: wayfind-backend:local
-    pull_policy: never
-    depends_on:
-      indexer:
-        condition: service_completed_successfully
-    environment:
-      WAYFIND_DATA_PATH: /data/scraped_sheet1.csv
-      WAYFIND_INDEX_DIR: /index
-    volumes:
-      - course_data:/data:ro
-      - course_index:/index
-    ports:
-      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
-
-  frontend:
-    build: ./src/frontend-app
-    depends_on:
-      backend:
-        condition: service_healthy
-    environment:
-      SEARCH_API_URL: http://backend:8000/search
-    ports:
-      - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
-
+  data-collector:
+    extends:
+      file: src/docker-compose.yml
+      service: data-collector
+  data-processor:
+    extends:
+      file: src/docker-compose.yml
+      service: data-processor
+  api-service:
+    extends:
+      file: src/docker-compose.yml
+      service: api-service
+  frontend-app:
+    extends:
+      file: src/docker-compose.yml
+      service: frontend-app
 volumes:
   course_data:
   course_index:

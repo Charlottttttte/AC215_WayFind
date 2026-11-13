@@ -1,0 +1,9 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+2026-11-12 17:47:19,881 INFO wayfind.api: {"event": "serving_started", "dataset_version": "sha256-09fc6649582f", "ranker_status": "ready", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+INFO:     172.17.0.1:64384 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     172.17.0.1:64394 - "POST /api/search HTTP/1.1" 200 OK
+2026-11-12 17:48:13,110 INFO wayfind.api: {"event": "search", "request_id": "ms3-smoke-8c22e0dd4329443d9124a647a1a87e19", "dataset_version": "sha256-09fc6649582f", "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1", "model_version": "linear-ms3-labels-v0.1-e0c44f31f1", "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4", "query_chars": 97, "top_k": 3, "ranking_mode": "reranked", "candidate_count": 20, "results": ["STAT 120", "STAT 220", "STAT 111"], "latency_ms": 142.06}
+INFO:     172.17.0.1:64404 - "POST /api/search HTTP/1.1" 422 Unprocessable Entity

@@ -1,11 +1,23 @@
 export function buildRequest(profile) {
   const interests = String(profile.interests || '').trim();
   if (!interests) throw new Error('Tell us what you would like to explore.');
-  const labels = {tech_ml: 'Tech / ML', quant_finance: 'Quant finance', phd_research: 'PhD / research'};
-  const goal = labels[profile.goal] || labels.tech_ml;
+  // Keep the topic intact by default. Degree/career text can dilute its embedding.
+  if (profile.include_profile !== true && profile.include_profile !== 'on') return {query: interests, top_k: 5};
+  const labels = {
+    machine_learning: 'AI & Machine Learning',
+    statistical_modeling: 'Statistics & Statistical Modeling',
+    applied_data_science: 'Applied Data Science',
+    data_systems: 'Data Engineering & Computing Systems',
+    scientific_computing: 'Scientific Computing & Mathematical Modeling',
+    algorithms: 'Algorithms & Computer Science Foundations',
+    responsible_ai: 'Responsible & Human-Centered AI',
+    visualization: 'Data Visualization',
+  };
+  const goal = profile.goal === 'other' ? String(profile.custom_direction || '').trim()
+    : Object.hasOwn(labels, profile.goal) ? labels[profile.goal] : '';
   const background = String(profile.background || '').trim();
   const completed = String(profile.completed || '').split(',').map(x => x.trim()).filter(Boolean);
-  return {query: [`Interests: ${interests}`, `Career goal: ${goal}`, background && `Background: ${background}`, completed.length && `Completed courses: ${completed.join(', ')}`].filter(Boolean).join('\n'), top_k: 5};
+  return {query: [`Interests: ${interests}`, goal && `Direction: ${goal}`, background && `Background: ${background}`, completed.length && `Completed courses: ${completed.join(', ')}`].filter(Boolean).join('\n'), top_k: 5};
 }
 
 export function safeSourceUrl(value) {
@@ -22,17 +34,29 @@ export function normalizeResponse(data) {
       source_urls: (Array.isArray(row.source_urls) ? row.source_urls : []).map(safeSourceUrl).filter(Boolean),
       missing_or_uncertain_fields: (Array.isArray(row.missing_or_uncertain_fields) ? row.missing_or_uncertain_fields : []).filter(x => typeof x === 'string')};
   });
-  return {results, dataset_version: text(data.dataset_version)};
+  return {results, dataset_version: text(data.dataset_version),
+    ranking_mode: text(data.ranking_mode) || 'not_reported',
+    model_version: text(data.model_version) || text(data.ranker_version) || null,
+    ranker_version: text(data.model_version) || text(data.ranker_version) || null,
+    ranker_artifact_sha256: text(data.ranker_artifact_sha256) || null};
+}
+
+export function rankingLabel(data) {
+  if (data.ranking_mode === 'reranked' && data.ranker_version) return `Ranker: ${data.ranker_version}`;
+  if (data.ranking_mode === 'embedding') return 'Embedding baseline';
+  return 'Ranker version not reported';
 }
 
 export async function searchCourses(payload, {fetchImpl = globalThis.fetch, timeoutMs = 15000} = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetchImpl('/search', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), signal:controller.signal});
+    const response = await fetchImpl('/api/search', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), signal:controller.signal});
     if (!response.ok) {
       const problem = await response.json().catch(() => ({}));
       if (problem.code === 'SEARCH_NOT_CONFIGURED') throw new Error('Live course search is not connected yet. Use “Try a sample search” to explore the interface.');
+      if (problem.code === 'RANKER_UNAVAILABLE') throw new Error('The configured course ranker could not load. Please try again after the service is restored.');
+      if (problem.code === 'RANKER_PREDICTION_FAILED') throw new Error('The course ranker could not score this search. Please try again.');
       throw new Error(`Search is unavailable (HTTP ${response.status}). Please try again shortly.`);
     }
     return normalizeResponse(await response.json());

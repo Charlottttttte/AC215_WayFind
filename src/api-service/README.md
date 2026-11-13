@@ -1,4 +1,27 @@
-# WayFind MS2 retrieval backend
+# WayFind retrieval and ranking API
+
+## MS3 serving integration
+
+Akshaya's serving integration loads Shravya's actual JSON artifact at startup via
+`Reranker.from_path()` and calls `Reranker.rerank()` per search. Native JSON needs
+only `WAYFIND_RANKER_PATH`; no invented manifest or factory is required. The
+integration checks the indexed course version/SHA-256, 20-candidate setting,
+0.25 threshold, finite parameters/results, and original course identity.
+
+The course-template entrypoint is `api/service.py` (`uvicorn api.service:app`).
+Preferred routes: `POST /api/search`, `GET /api/status`, `/api/docs`,
+`/api/openapi.json`, and `/healthz`. Legacy `/search`, `/health`, and `/live` remain.
+Both health/search return `model_version`, its compatible `ranker_version` alias,
+label version, course version, and raw artifact SHA-256. Configured-model failures
+return 503 with no embedding fallback. Logs omit query text and include request ID,
+model/data/artifact identity, result IDs and latency.
+
+Default repository Compose requires the pinned Vertex model. The component-only
+Compose file below retains its legacy baseline default. For actual MS3 commands,
+contracts and recorded tests, see [API integration](../../docs/ms3/api-integration.md)
+and [the structure guide](../../docs/ms3/repository-structure.md).
+
+The MS2 retrieval design below remains the unchanged candidate-retrieval baseline.
 
 Owner: Shravya. This component implements the MS2 RAG retrieval slice: course data → chunks → embeddings → Chroma vector index → `POST /search`, returning matching courses with the retrieved passage and sources. It serves the response shape in [frontend API contract](../frontend-app/API_CONTRACT.md).
 
@@ -53,7 +76,7 @@ docker compose up --build
 
 `indexer` builds the index into a named volume and exits. `backend` then starts on http://127.0.0.1:8000. Copy `.env.example` to `.env` to change the port, data file, version label, or score threshold. Stop with `docker compose down`; add `-v` to delete the index volume.
 
-For the repository-wide pipeline, reuse both services with build context `./src/api-service`. Mount `data/` read-only at `/data`, share a volume at `/index`, and start `backend` after `indexer` completes. The frontend reaches it at `SEARCH_API_URL=http://backend:8000/search`.
+For the canonical MS3 pipeline, run `cd src; docker compose up -d --build` from the repository root. `data-processor` stages the index before `api-service` starts, and the frontend uses `SEARCH_API_URL=http://api-service:8000/api/search`. The component-only Compose file above retains the historical `indexer` and `backend` names.
 
 ### Local Python
 

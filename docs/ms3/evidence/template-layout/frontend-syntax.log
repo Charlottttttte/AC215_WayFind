@@ -1,0 +1,6 @@
+ Container wayfind-ms3-dev-frontend-app-run-74da25565643 Creating 
+ Container wayfind-ms3-dev-frontend-app-run-74da25565643 Created 
+
+> wayfind-frontend@0.1.0 check
+> node --check src/app.js && node --check src/api.mjs && node --check src/shortlist.mjs
+

@@ -1,0 +1,259 @@
+{
+  "recorded_at": "2026-11-12T18:34:38.673548+00:00",
+  "scope": "Local frontend proxy and actual trained ranker; one qualitative diagnostic, not a general relevance benchmark",
+  "cases": {
+    "profile_context": {
+      "query": "Interests: finance or econometrics\nCareer goal: Quant finance\nBackground: masters in economics",
+      "request_id": "finance-diagnostic-profile_context",
+      "response": {
+        "dataset_version": "sha256-09fc6649582f",
+        "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+        "ranking_mode": "reranked",
+        "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+        "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+        "ranker_training_data_version": "ms3-labels-v0.1",
+        "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4",
+        "results": [
+          {
+            "course_id": "STAT 220",
+            "title": "Bayesian Inference",
+            "term": "2026 Spring",
+            "description": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison. Notes: For Spring 2026, STAT 220 D001 (M 4:30-5:45pm) will meet in Maxwell-Dworkin 223. Course site: https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174",
+            "context": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/220/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.3285,
+            "chunk_id": "STAT 220#0",
+            "requirement_area": "Statistics elective",
+            "harvard_course_id": "118016",
+            "ranker_score": -0.1519
+          },
+          {
+            "course_id": "APCOMP 209A",
+            "title": "Data Science 1: Introduction to Data Science",
+            "term": "2026 Fall",
+            "description": "Data Science 1 is the first half of a one-year introduction to data science. The course focuses on the analysis of messy, real-life data to make predictions using statistical and machine learning methods. Material covered integrates the five key facets of an investigation using data: (1) data collection \u2013 data wrangling and cleaning to obtain a suitable dataset; (2) data management \u2013 accessing data quickly and reliably; (3) exploratory data analysis \u2013 generating hypotheses and building intuition; (4) prediction or statistical learning \u2013 developing and applying models such as linear and logistic regression, k-nearest neighbors, decision trees, and probabilistic approaches based on Bayes\u2019 rule; and (5) communication \u2013 summarizing results through visualization, storytelling, and interpretable summaries.This is the first part of a two-course sequence. The curriculum builds throughout the academic year, and students are strongly encouraged to enroll in both the fall and spring courses within the same academic year. Notes: Only one of CS 1090a, CS 109a, AC 209a, Stat 109a, or Stat 121a can be taken for credit. Course site: https://locator.tlt.harvard.edu/course/colgsas-109898/2026/fall/11851",
+            "context": "Material covered integrates the five key facets of an investigation using data: (1) data collection \u2013 data wrangling and cleaning to obtain a suitable dataset; (2) data management \u2013 accessing data quickly and reliably; (3) exploratory data analysis \u2013 generating hypotheses and building intuition; (4) prediction or statistical learning \u2013 developing and applying models such as linear and logistic regression, k-nearest neighbors, decision trees, and probabilistic approaches based on Bayes\u2019 rule; and (5) communication \u2013 summarizing results through visualization, storytelling, and interpretable summaries.This is the first part of a two-course sequence. The curriculum builds throughout the academic year, and students are strongly encouraged to enroll in both the fall and spring courses within the same academic year.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/APCOMP/209A/",
+              "https://seas.harvard.edu/masters-data-science/courses",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-109898/2026/fall/11851"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.2599,
+            "chunk_id": "APCOMP 209A#2",
+            "requirement_area": "Data Science/Machine Learning",
+            "harvard_course_id": "109898",
+            "ranker_score": -0.1777
+          },
+          {
+            "course_id": "STAT 111",
+            "title": "Introduction to Statistical Inference",
+            "term": "2027 Spring",
+            "description": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data. Notes: The following STAT 111 sections will meet in Maxwell-Dworkin in Spring 2026: D001: M 10:30-11:45am MD 234 D008: T 3-4:15pm MD 234 D014: Th 3-4:15pm MD 234 D017: F 1:30-2:45pm MD 234 Course site: https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018",
+            "context": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/111/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.2514,
+            "chunk_id": "STAT 111#0",
+            "requirement_area": "Data Science/Machine Learning",
+            "harvard_course_id": "111036",
+            "ranker_score": -0.1919
+          },
+          {
+            "course_id": "STAT 120",
+            "title": "Introduction to Bayesian Inference and Applications",
+            "term": "2026 Fall",
+            "description": "Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis. Course site: https://locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188",
+            "context": "Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/120/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.2776,
+            "chunk_id": "STAT 120#0",
+            "requirement_area": "Statistics elective",
+            "harvard_course_id": "156425",
+            "ranker_score": -0.3125
+          },
+          {
+            "course_id": "STAT 131",
+            "title": "Introduction to Time Series & Prediction",
+            "term": "2027 Spring",
+            "description": "Introduction to time series models and forecasting. Introduction to classical time series model: autoregressive, moving average, ARIMA models. Some concepts from stochastic processes: martingales, stationarity, Gaussian processes, Brownian motions, ergodic theorems. Some aspects of advanced time series: hidden Markov models, state space models, filtering, smoothing, Kalman filters, sequential Monte Carlo methods. Course site: https://locator.tlt.harvard.edu/course/colgsas-117131/2024/spring/12476",
+            "context": "Introduction to time series models and forecasting. Introduction to classical time series model: autoregressive, moving average, ARIMA models. Some concepts from stochastic processes: martingales, stationarity, Gaussian processes, Brownian motions, ergodic theorems. Some aspects of advanced time series: hidden Markov models, state space models, filtering, smoothing, Kalman filters, sequential Monte Carlo methods.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/131/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-117131/2024/spring/12476"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [
+              "instructors",
+              "meeting_days",
+              "meeting_time"
+            ],
+            "score": 0.2744,
+            "chunk_id": "STAT 131#0",
+            "requirement_area": "Statistics elective",
+            "harvard_course_id": "117131",
+            "ranker_score": -0.3903
+          }
+        ]
+      }
+    },
+    "interests_only": {
+      "query": "finance or econometrics",
+      "request_id": "finance-diagnostic-interests_only",
+      "response": {
+        "dataset_version": "sha256-09fc6649582f",
+        "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+        "ranking_mode": "reranked",
+        "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+        "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+        "ranker_training_data_version": "ms3-labels-v0.1",
+        "ranker_artifact_sha256": "b5ca0811ccd52933c23bfd51d6bfe16ce7dcdfa597fa1171df864a45a2090bc4",
+        "results": [
+          {
+            "course_id": "STAT 139",
+            "title": "Introduction to Linear Models",
+            "term": "2026 Fall",
+            "description": "An in-depth introduction to statistical methods with linear models and related methods. Topics include group comparisons (t-based methods, non-parametric methods, bootstrapping, analysis of variance), linear regression models and their extensions (ordinary least squares, ridge, LASSO, weighted least squares, multi-level models), model checking and refinement, model selection, cross-validation. The probabilistic basis of all methods will be emphasized. Course site: https://locator.tlt.harvard.edu/course/colgsas-110751/2026/fall/12888",
+            "context": "An in-depth introduction to statistical methods with linear models and related methods. Topics include group comparisons (t-based methods, non-parametric methods, bootstrapping, analysis of variance), linear regression models and their extensions (ordinary least squares, ridge, LASSO, weighted least squares, multi-level models), model checking and refinement, model selection, cross-validation. The probabilistic basis of all methods will be emphasized.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/139/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-110751/2026/fall/12888"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.3388,
+            "chunk_id": "STAT 139#0",
+            "requirement_area": "Data Science/Machine Learning",
+            "harvard_course_id": "110751",
+            "ranker_score": 0.6043
+          },
+          {
+            "course_id": "STAT 149",
+            "title": "Introduction to Generalized Linear Models",
+            "term": "2026 Spring",
+            "description": "Sequel to Statistics 139, emphasizing common methods for analyzing continuous non-normal and categorical data. Topics include logistic regression, log-linear models, multinomial logit models, proportional odds models for ordinal data, Gamma and inverse-Gaussian models, over-dispersion, analysis of deviance, model selection and criticism, model diagnostics, and an introduction to non-parametric regression methods. Notes: Examples will be drawn from several fields, particularly from biology and social sciences. For Spring 2026, STAT 149 D002 will meet in Maxwell-Dworkin 206. Course site: https://locator.tlt.harvard.edu/course/colgsas-118974/2025/spring/10449",
+            "context": "Sequel to Statistics 139, emphasizing common methods for analyzing continuous non-normal and categorical data. Topics include logistic regression, log-linear models, multinomial logit models, proportional odds models for ordinal data, Gamma and inverse-Gaussian models, over-dispersion, analysis of deviance, model selection and criticism, model diagnostics, and an introduction to non-parametric regression methods.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/149/",
+              "https://beta.my.harvard.edu/course/STAT149/2026-Spring/001",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-118974/2025/spring/10449"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.3509,
+            "chunk_id": "STAT 149#0",
+            "requirement_area": "Data Science/Machine Learning",
+            "harvard_course_id": "118974",
+            "ranker_score": 0.4909
+          },
+          {
+            "course_id": "STAT 244",
+            "title": "Linear and Generalized Linear Models",
+            "term": "2025 Fall",
+            "description": "The theory and application of linear and generalized linear models, including linear models for normal responses, least-squares theory and inference, models for binary and multinomial data, log-linear models for count data, overdispersion and quasi-likelihood methods, model selection, and computational issues. Emphasizes the theory and development of methodology. Course site: https://locator.tlt.harvard.edu/course/colgsas-127856/2026/fall/13404",
+            "context": "The theory and application of linear and generalized linear models, including linear models for normal responses, least-squares theory and inference, models for binary and multinomial data, log-linear models for count data, overdispersion and quasi-likelihood methods, model selection, and computational issues. Emphasizes the theory and development of methodology.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/244/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-127856/2026/fall/13404"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.3237,
+            "chunk_id": "STAT 244#0",
+            "requirement_area": "Data Science/Machine Learning",
+            "harvard_course_id": "127856",
+            "ranker_score": 0.3772
+          },
+          {
+            "course_id": "STAT 131",
+            "title": "Introduction to Time Series & Prediction",
+            "term": "2027 Spring",
+            "description": "Introduction to time series models and forecasting. Introduction to classical time series model: autoregressive, moving average, ARIMA models. Some concepts from stochastic processes: martingales, stationarity, Gaussian processes, Brownian motions, ergodic theorems. Some aspects of advanced time series: hidden Markov models, state space models, filtering, smoothing, Kalman filters, sequential Monte Carlo methods. Course site: https://locator.tlt.harvard.edu/course/colgsas-117131/2024/spring/12476",
+            "context": "Introduction to time series models and forecasting. Introduction to classical time series model: autoregressive, moving average, ARIMA models. Some concepts from stochastic processes: martingales, stationarity, Gaussian processes, Brownian motions, ergodic theorems. Some aspects of advanced time series: hidden Markov models, state space models, filtering, smoothing, Kalman filters, sequential Monte Carlo methods.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/131/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-117131/2024/spring/12476"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [
+              "instructors",
+              "meeting_days",
+              "meeting_time"
+            ],
+            "score": 0.3241,
+            "chunk_id": "STAT 131#0",
+            "requirement_area": "Statistics elective",
+            "harvard_course_id": "117131",
+            "ranker_score": 0.2302
+          },
+          {
+            "course_id": "STAT 220",
+            "title": "Bayesian Inference",
+            "term": "2026 Spring",
+            "description": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison. Notes: For Spring 2026, STAT 220 D001 (M 4:30-5:45pm) will meet in Maxwell-Dworkin 223. Course site: https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174",
+            "context": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison.",
+            "source_urls": [
+              "https://www.coursicle.com/harvard/courses/STAT/220/",
+              "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+              "https://seas.harvard.edu/masters-data-science/degree-requirements",
+              "https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174"
+            ],
+            "retrieved_at": "2026-10-08",
+            "missing_or_uncertain_fields": [],
+            "score": 0.3618,
+            "chunk_id": "STAT 220#0",
+            "requirement_area": "Statistics elective",
+            "harvard_course_id": "118016",
+            "ranker_score": 0.1405
+          }
+        ]
+      }
+    }
+  },
+  "catalog_audit": {
+    "offering_rows": 37,
+    "catalog_codes": 36,
+    "csv_sha256": "09fc6649582ff140cab0e50a7fdfe555cf80c2b1d4de7758ad94b1e8e8d20b88",
+    "literal_topic_matches_in_titles_and_descriptions": {
+      "finance": [],
+      "financial": [],
+      "econometrics": [],
+      "econometric": [],
+      "economics": [
+        "APMTH 120",
+        "APMTH 215"
+      ]
+    }
+  }
+}

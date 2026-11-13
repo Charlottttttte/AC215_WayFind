@@ -1,3 +1,4 @@
+import json
 from dataclasses import replace
 
 import pytest
@@ -62,6 +63,10 @@ def test_top_k_defaults_to_five(client):
     {"query": "ml", "top_k": 0},
     {"query": "ml", "top_k": 21},
     {"query": "x" * 4001},
+    {"query": "ml", "top_k": True},
+    {"query": "ml", "top_k": "5"},
+    {"query": "ml", "top_k": 1.5},
+    {"query": 123},
 ])
 def test_invalid_requests_are_rejected(client, payload):
     assert client.post("/search", json=payload).status_code == 422
@@ -87,4 +92,13 @@ def test_logs_do_not_contain_query_text(client, caplog):
     caplog.set_level("INFO", logger="wayfind.api")
     client.post("/search", json={"query": "my private background details"})
     assert "private background" not in caplog.text
-    assert "query_chars=" in caplog.text
+    records = [json.loads(r.message) for r in caplog.records if r.name == "wayfind.api"]
+    assert any(r.get("query_chars") == len("my private background details") for r in records)
+
+
+def test_baseline_is_explicit_when_no_ranker_is_configured(client):
+    body = client.post("/search", json={"query": "course"}).json()
+    assert body["ranking_mode"] == "embedding"
+    assert body["ranker_version"] is None
+    assert all(row["ranker_score"] is None for row in body["results"])
+    assert client.get("/health").json()["ranker_status"] == "disabled"

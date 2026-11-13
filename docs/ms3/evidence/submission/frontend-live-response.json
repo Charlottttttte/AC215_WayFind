@@ -1,0 +1,117 @@
+{
+  "success": true,
+  "url": "http://127.0.0.1:8092/api/search",
+  "http_status": 200,
+  "request_id": "submission-frontend-live",
+  "response": {
+    "dataset_version": "sha256-09fc6649582f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "ranking_mode": "reranked",
+    "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+    "ranker_training_data_version": "ms3-labels-v0.1",
+    "ranker_artifact_sha256": "e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2",
+    "results": [
+      {
+        "course_id": "STAT 220",
+        "title": "Bayesian Inference",
+        "term": "2026 Spring",
+        "description": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison. Notes: For Spring 2026, STAT 220 D001 (M 4:30-5:45pm) will meet in Maxwell-Dworkin 223. Course site: https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174",
+        "context": "Bayesian theory, methods, and applications. Bayesian regression models, exponential family models, mixture models, and hierarchical models. Decision analysis and frequentist properties. Model checking and model comparison.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/220/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-118016/2025/spring/20174"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.6599,
+        "chunk_id": "STAT 220#0",
+        "requirement_area": "Statistics elective",
+        "harvard_course_id": "118016",
+        "ranker_score": 5.0776
+      },
+      {
+        "course_id": "STAT 120",
+        "title": "Introduction to Bayesian Inference and Applications",
+        "term": "2026 Fall",
+        "description": "Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis. Course site: https://locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188",
+        "context": "Provides students a comprehensive understanding to the questions as of what is, how and why Bayesian. Introduction to classic Bayesian models, basic computational algorithms/methods for Bayesian inference, as well as their applications in various domain fields, and comparisons with classic Frequentist methods. As Bayesian inference finds its roots and merits particularly in application, this course puts great emphasis on enhancing students' hands-on skills in statistical computation (mostly with R) and data analysis.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/120/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-156425/2026/fall/17188"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.7201,
+        "chunk_id": "STAT 120#0",
+        "requirement_area": "Statistics elective",
+        "harvard_course_id": "156425",
+        "ranker_score": 5.0124
+      },
+      {
+        "course_id": "STAT 111",
+        "title": "Introduction to Statistical Inference",
+        "term": "2027 Spring",
+        "description": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data. Notes: The following STAT 111 sections will meet in Maxwell-Dworkin in Spring 2026: D001: M 10:30-11:45am MD 234 D008: T 3-4:15pm MD 234 D014: Th 3-4:15pm MD 234 D017: F 1:30-2:45pm MD 234 Course site: https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018",
+        "context": "Introduction to the principles and methods of statistical inference, as a framework for achieving the three main goals of statistics: describing data and a phenomenon of interest, predicting one variable using another variable, and drawing causal conclusions about the effect of one variable on another. Frequentist and Bayesian perspectives on model building, learning from data, and making decisions under uncertainty. A three-pronged approach is emphasized, combining theory, simulation, and data.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/111/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-111036/2025/spring/13018"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.5732,
+        "chunk_id": "STAT 111#0",
+        "requirement_area": "Data Science/Machine Learning",
+        "harvard_course_id": "111036",
+        "ranker_score": 3.6249
+      },
+      {
+        "course_id": "STAT 149",
+        "title": "Introduction to Generalized Linear Models",
+        "term": "2026 Spring",
+        "description": "Sequel to Statistics 139, emphasizing common methods for analyzing continuous non-normal and categorical data. Topics include logistic regression, log-linear models, multinomial logit models, proportional odds models for ordinal data, Gamma and inverse-Gaussian models, over-dispersion, analysis of deviance, model selection and criticism, model diagnostics, and an introduction to non-parametric regression methods. Notes: Examples will be drawn from several fields, particularly from biology and social sciences. For Spring 2026, STAT 149 D002 will meet in Maxwell-Dworkin 206. Course site: https://locator.tlt.harvard.edu/course/colgsas-118974/2025/spring/10449",
+        "context": "Sequel to Statistics 139, emphasizing common methods for analyzing continuous non-normal and categorical data. Topics include logistic regression, log-linear models, multinomial logit models, proportional odds models for ordinal data, Gamma and inverse-Gaussian models, over-dispersion, analysis of deviance, model selection and criticism, model diagnostics, and an introduction to non-parametric regression methods.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/STAT/149/",
+          "https://beta.my.harvard.edu/course/STAT149/2026-Spring/001",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-118974/2025/spring/10449"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.3087,
+        "chunk_id": "STAT 149#0",
+        "requirement_area": "Data Science/Machine Learning",
+        "harvard_course_id": "118974",
+        "ranker_score": 0.7812
+      },
+      {
+        "course_id": "COMPSCI 1810",
+        "title": "Machine Learning",
+        "term": "2026 Spring",
+        "description": "Introduction to machine learning, providing a probabilistic view on artificial intelligence and reasoning under uncertainty. Topics include: supervised learning, ensemble methods and boosting, neural networks, support vector machines, kernel methods, clustering and unsupervised learning, maximum likelihood, graphical models, hidden Markov models, inference methods, and computational learning theory. Students should feel comfortable with multivariate calculus, linear algebra, probability theory, and complexity theory. Students will be required to produce non-trivial programs in Python. Notes: This course was previously numbered CS 181. Course site: https://locator.tlt.harvard.edu/course/colgsas-148156/2025/spring/12095",
+        "context": "Introduction to machine learning, providing a probabilistic view on artificial intelligence and reasoning under uncertainty. Topics include: supervised learning, ensemble methods and boosting, neural networks, support vector machines, kernel methods, clustering and unsupervised learning, maximum likelihood, graphical models, hidden Markov models, inference methods, and computational learning theory. Students should feel comfortable with multivariate calculus, linear algebra, probability theory, and complexity theory. Students will be required to produce non-trivial programs in Python.",
+        "source_urls": [
+          "https://www.coursicle.com/harvard/courses/COMPSCI/1810/",
+          "https://courses.my.harvard.edu/dw_course/fas_crse_cat.pdf",
+          "https://seas.harvard.edu/masters-data-science/degree-requirements",
+          "https://locator.tlt.harvard.edu/course/colgsas-148156/2025/spring/12095"
+        ],
+        "retrieved_at": "2026-10-08",
+        "missing_or_uncertain_fields": [],
+        "score": 0.305,
+        "chunk_id": "COMPSCI 1810#0",
+        "requirement_area": "Data Science/Machine Learning",
+        "harvard_course_id": "148156",
+        "ranker_score": 0.4904
+      }
+    ]
+  }
+}

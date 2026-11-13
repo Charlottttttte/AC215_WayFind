@@ -1,0 +1,67 @@
+{
+  "recorded_at_utc": "2026-11-12T00:15:13.365000+00:00",
+  "validation_date_eastern": "2026-11-11",
+  "base_commit": "c0d946d3d864d9303cfccf5b7de22fde639ccc14",
+  "working_tree_uncommitted": true,
+  "backend_tests": {
+    "passed": 77,
+    "line_coverage_percent": 96,
+    "environment": "Linux Docker / Python 3.12.12"
+  },
+  "frontend_tests": {
+    "passed": 7,
+    "syntax_checks": "passed"
+  },
+  "compose_build_and_startup": "passed; collector/indexer exit 0; API/frontend healthy",
+  "local_api": "http://127.0.0.1:8011",
+  "local_frontend": "http://127.0.0.1:8091",
+  "real_minilm_smoke": "passed; embedding baseline only; 36 courses / 46 chunks",
+  "browser_checks": [
+    "live preview-off search",
+    "embedding baseline label",
+    "saved course retains original provenance after another search"
+  ],
+  "trained_ranker_acceptance": "pending artifact and adapter from model owner; synthetic fixtures test the scoring contract only",
+  "cloud_acceptance": "blocked: unauthenticated health HTTP 403; authenticated invoker/log access unavailable locally",
+  "images": {
+    "wayfind-ms3-api-backend:local": "sha256:2f504f940415b444ed02350599a0d34edee09bc907c3346ea28121e2073bae36",
+    "wayfind-ms3-api-frontend:latest": "sha256:f74483bd7dcb082d262917310ad9a5743bc9868dcba4d55b449de26cdb32c64c",
+    "wayfind-ms3-api-collector:latest": "sha256:d8131c20b5d3fc35e8ef48bdcde08b2cc5bfb0e33de6233161c893bf67076f93"
+  },
+  "source_sha256": {
+    "compose.reranker.yaml": "0902591ad9a4da2e50c1ec328dad4e0577798ff2dfb7971bb5b1b3e9c56b7e18",
+    "docker-compose.yml": "d91a0ad09aca744df6c5ee35c34bdea6483224dfd52033d83d3b68547837e19a",
+    "docs/ms3/evidence/api-integration/local-verification-compose.yaml": "4bdab9a7a2f54ff76c42f2a5258679c6a97649052480c7f40eb18f9b818b5278",
+    "src/api-service/compose.yaml": "c5564251f6bf99ace25214714ce903df3f7f174125dd109feb6c2181c5ceac0b",
+    "src/api-service/pyproject.toml": "f1913ddbd742693d9de7f22a09384dced904159731ebc558e975ce210e56914a",
+    "src/api-service/scripts/smoke_reranker.py": "aee3e316e800b84c306d86aa9a32441527908effea815928ce207695a9e0b975",
+    "src/api-service/tests/conftest.py": "c4cc838188e39cc56f9c62628ac79777a5b7b58e288664fa27491b00ec4efc22",
+    "src/api-service/tests/fixtures/scoring_adapter.py": "00cc69ed45a15780f3a2a0638ec166b00eb8bde26ea91b24b22f5720a9dde02f",
+    "src/api-service/tests/test_api.py": "a8fe718d5dbc832e5b404964394a6afdf8bee6985fc2e79b2ba250d4ba688d57",
+    "src/api-service/tests/test_chunking.py": "7d0b7ee12df4d23f2299ff50148b9a1afdc9ec075d89dd53863d3fdbd17278da",
+    "src/api-service/tests/test_data.py": "b6869fb1b1f9e179238ea7bebc03e2a79f4b0f6f0b64a307a7c236df4df64e5c",
+    "src/api-service/tests/test_evaluate.py": "88772df93a06eb32a693815bd55fe2e71c7892d916faa29fd9dce4b9b0650086",
+    "src/api-service/tests/test_index_search.py": "5e81fa6ccba4d4067a61d1e3e827c19a42b2be4632259732803f7cf15c8f4968",
+    "src/api-service/tests/test_reranking_api.py": "db0dc549955e89cb9ede68d3f8d256c7882a000085a6ee3f87da34929acf7ebd",
+    "src/api-service/uv.lock": "cfd37a2a134ce7c48964429494574c595055462c46cbd086939065d615903cdc",
+    "src/api-service/wayfind_retrieval/__init__.py": "bdb5e21b36742ecb1b599a4e6ba792ab243c7998e52fd68011c80355e362911e",
+    "src/api-service/wayfind_retrieval/api.py": "dd5fa1c61eb58e98bc593deecad08f55e74b835816d6a44e1f5c69804288816b",
+    "src/api-service/wayfind_retrieval/chunking.py": "15fb94c1a00c83d32e40ff035fc3747758d34dec9eeb8d587f562456e592ea45",
+    "src/api-service/wayfind_retrieval/config.py": "210c7f47a87080a7ad29405287477cbb5427e0949400c63bd5913f6f3be15c9c",
+    "src/api-service/wayfind_retrieval/data.py": "1ecbf11ae765fe94d2b81ed2fbad0a3b7674bdb9f6cd2f73df9155f6cfd3ffc3",
+    "src/api-service/wayfind_retrieval/embeddings.py": "88fce5810b50f2faa01284371ec171373b6f4413b5d5dfd36a45ddf735bd8e41",
+    "src/api-service/wayfind_retrieval/evaluate.py": "304801591d4a09f2172e90d6aadddfd307b7f00a82e83caf073b53714642f769",
+    "src/api-service/wayfind_retrieval/index.py": "3b551a1c384a710734a4976715e89f684f2ead03390ae0868eb5554d33e9fccb",
+    "src/api-service/wayfind_retrieval/reranking.py": "948e2299f91f8e70d029a938b6da855f63880fb924a721958d4d9fb30d3f5d35",
+    "src/api-service/wayfind_retrieval/search.py": "9e0592f0a627f7313a0cee7c2a4d603ae73146978a914b415fc29023ef5e38b8",
+    "src/frontend-app/compose.yaml": "1c6acacb1797b2260a846df0a0145f5dfc9ac0295c6a5fd1ee62984a22dc12db",
+    "src/frontend-app/pyproject.toml": "800076ae1d45b24a1efdc3054d828ba8e19c2a8713f558226447cd0fb1fdbfdf",
+    "src/frontend-app/server.py": "788e33b6bd65744c007f0265562a0b6f568ab33f05520ecea183e4ff5a8df811",
+    "src/frontend-app/static/api.mjs": "bcd47acb3426f18627dfa05354689d51f406fc4049001d2fc927ee005212b7c6",
+    "src/frontend-app/static/app.js": "f2c1719601ba3040b41b684e3183cdc549c7ff338e2554436ad48a85670afe9f",
+    "src/frontend-app/static/mock.mjs": "a1f96008a2c21f7fa93c58feceeeb322716da676b700560bc44584af13a2b6a7",
+    "src/frontend-app/static/shortlist.mjs": "192669050dd54335de617f384359f00257063522132a06954cc78a999d2af630",
+    "src/frontend-app/tests/shortlist.test.mjs": "1bae8a7c3bfe9c7927eac5e83ed3d37922547310ea4b92c5a6ff793a3fa62793",
+    "src/frontend-app/uv.lock": "c28ddf73b2e082cbd93b18bbc9f88e700bb888904f159c93444cc6579455fdc0"
+  }
+}

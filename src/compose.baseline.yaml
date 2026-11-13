@@ -1,0 +1,7 @@
+# Explicit comparison mode: docker compose -f docker-compose.yml -f compose.baseline.yaml up -d
+services:
+  api-service:
+    environment:
+      WAYFIND_RANKER_PATH: ""
+      WAYFIND_RANKER_FACTORY: ""
+      WAYFIND_RANKER_REQUIRED: "false"

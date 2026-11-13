@@ -1,20 +1,75 @@
-# MS2 search contract
+> Current MS3 model contract: `model_version` is the actual trained ranker ID;
+> `ranker_version` remains an alias. The UI prefers `model_version`, displays it,
+> and retains it on saved courses. The native `ranker_artifact_sha256` is the
+> SHA-256 of the exact `ranker.json` bytes. Default requests use the trained model;
+> explicit comparison mode reports `ranking_mode: embedding` and null model IDs.
+
+> MS3 routes: the browser now submits to `/api/search`; the API exposes
+> `/api/status`, `/api/docs`, and `/api/openapi.json`. `/search` and `/health`
+> remain compatibility routes. The request/result fields below are unchanged.
+
+# Search contract: MS2 compatibility and MS3 reranking
+
+## MS3 additions
+
+The request and existing course fields remain compatible. The startup-loaded trained JSON
+ranker reranks 20 candidates before returning at most `top_k` courses.
+The response adds:
+
+```json
+{
+  "ranking_mode": "reranked",
+  "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+  "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+  "ranker_training_data_version": "<actual training label version>",
+  "ranker_artifact_sha256": "<SHA-256 of exact ranker.json bytes>"
+}
+```
+
+Each course additionally includes `ranker_score`. The existing `score` remains
+embedding cosine similarity; model scores are separate and are not probabilities.
+Without a configured model, `ranking_mode` is `embedding` and all ranker fields
+are null. A configured but unusable model returns 503, never baseline results.
+
+Public error codes are `RANKER_UNAVAILABLE` (loading/configuration failure) and
+`RANKER_PREDICTION_FAILED` (scoring failure or invalid scores). The proxy preserves
+these codes with generic text. The frontend explicitly displays the failure.
+`X-Request-ID` links a response to application logs and is forwarded by the proxy.
+
+The frontend displays the ranker version and retains each saved course's original
+model provenance across later searches. Legacy APIs without model metadata show
+“Ranker version not reported.” Missing metadata does not imply a trained model.
+
+See the [MS3 API handoff and smoke instructions](../../docs/ms3/api-integration.md).
+
+## Historical MS2 contract and verification
 
 **Status: implemented and verified locally through the frontend on 2026-10-18; independent peer verification remains outstanding.** [API service](../api-service/README.md#api) serves this shape at `POST /search`. `course_id` is the catalog code (e.g. `APCOMP 209A`); the numeric Harvard ID is the extra field `harvard_course_id`. `dataset_version` is the ingestion snapshot ID when the CSV provides one, otherwise `sha256-<12 hex>` of the input file. Blank or oversized queries and out-of-range `top_k` return 422; retrieval failures return 503 `{"error": "Search service unavailable"}`. The optional `requirement_area` string is displayed as a catalog category, without implying degree eligibility. Other extra fields (`embedding_model`, `score`, `chunk_id`, `harvard_course_id`) are ignored by the UI.
 
 ## Request
 
-Browser → frontend server: `POST /search`, `Content-Type: application/json`.
+Browser → frontend server: `POST /api/search`, `Content-Type: application/json`.
 Frontend server → configured `SEARCH_API_URL`: same method and JSON fields.
 
 ```json
 {
-  "query": "Interests: interpretable ML\nCareer goal: PhD / research\nBackground: Statistics and Python\nCompleted courses: APCOMP 209A",
+  "query": "interpretable ML",
   "top_k": 5
 }
 ```
 
-The frontend requires nonblank interests. Profile values are plain query text, not backend filters or an instruction to exclude completed courses. The proxy requires a nonblank query and integer `top_k` from 1 to 20; it limits request size to 16 KiB. No browser-provided URL, authorization header, or extra field is forwarded.
+The frontend requires nonblank interests and searches that text by default.
+Only when **Include my background, direction and completed courses in the search**
+is selected does it send a labeled profile query, for example
+`Interests: interpretable ML\nDirection: Responsible & Human-Centered AI\nBackground: Statistics and Python\nCompleted courses: APCOMP 209A`.
+Direction choices reflect the indexed course subjects rather than validated
+career paths. “Still exploring” adds no direction text. “Other” uses the optional
+custom description; changing back to a listed area excludes any stale custom
+text. Direction and custom text do not enter interests-only requests.
+Profile values are query text, not filters, a course-level assessment or an
+instruction to exclude completed courses. The proxy requires a nonblank query
+and integer `top_k` from 1 to 20; it limits request size to 16 KiB. No
+browser-provided URL, authorization header, or extra field is forwarded.
 
 ## Response
 

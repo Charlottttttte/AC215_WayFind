@@ -6,9 +6,13 @@ so logs record only query length, result IDs and latency, never the query itself
 
 from __future__ import annotations
 
+import json
 import logging
+import re
 import time
+import uuid
 from contextlib import asynccontextmanager
+from typing import Literal
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -17,14 +21,16 @@ from pydantic import BaseModel, Field, field_validator
 from .config import Settings
 from .embeddings import make_embedder
 from .index import ensure_index
+from .reranking import LoadedRanker, RankerLoadError, RankerPredictionError, load_ranker
 from .search import Hit, Retriever
+from .serving_ranker import load_serving_ranker
 
 log = logging.getLogger("wayfind.api")
 
 
 class SearchRequest(BaseModel):
-    query: str = Field(max_length=4000)
-    top_k: int = Field(default=5, ge=1, le=20)
+    query: str = Field(max_length=4000, strict=True)
+    top_k: int = Field(default=5, ge=1, le=20, strict=True)
 
     @field_validator("query")
     @classmethod
@@ -47,15 +53,21 @@ class CourseResult(BaseModel):
     chunk_id: str
     requirement_area: str
     harvard_course_id: str
+    ranker_score: float | None = None
 
 
 class SearchResponse(BaseModel):
     dataset_version: str
     embedding_model: str
+    ranking_mode: Literal["embedding", "reranked"]
+    model_version: str | None = None
+    ranker_version: str | None
+    ranker_training_data_version: str | None
+    ranker_artifact_sha256: str | None
     results: list[CourseResult]
 
 
-def to_result(hit: Hit) -> CourseResult:
+def to_result(hit: Hit, ranker_score: float | None = None) -> CourseResult:
     course = hit.course
     return CourseResult(
         course_id=course.course_id,
@@ -70,6 +82,7 @@ def to_result(hit: Hit) -> CourseResult:
         chunk_id=hit.chunk_id,
         requirement_area=course.requirement_area,
         harvard_course_id=course.harvard_course_id,
+        ranker_score=ranker_score,
     )
 
 
@@ -83,41 +96,112 @@ def create_app(settings: Settings | None = None, build_index: bool = True) -> Fa
         if build_index:
             ensure_index(settings, embedder)
         app.state.retriever = Retriever(settings.index_dir, embedder, settings.min_score)
-        log.info("Serving dataset %s", app.state.retriever.dataset_version)
+        app.state.ranker = None
+        app.state.ranker_error = False
+        if settings.ranker_path or settings.ranker_factory or settings.ranker_required:
+            try:
+                if not settings.ranker_path:
+                    raise RankerLoadError("Ranker path must be configured")
+                if settings.ranker_factory:
+                    # Compatibility with the earlier generic adapter contract.
+                    app.state.ranker = load_ranker(
+                        settings.ranker_path, settings.ranker_factory,
+                        dataset_version=app.state.retriever.dataset_version, embedder=embedder,
+                    )
+                else:
+                    app.state.ranker = load_serving_ranker(
+                        settings.ranker_path, app.state.retriever, candidates=settings.rerank_candidates,
+                    )
+            except Exception as exc:
+                app.state.ranker_error = True
+                log.error(json.dumps({"event": "ranker_load_failed", "error_type": type(exc).__name__}))
+        ranker = app.state.ranker
+        log.info(json.dumps({"event": "serving_started", "dataset_version": app.state.retriever.dataset_version,
+                             "ranker_status": "unavailable" if app.state.ranker_error else "ready" if ranker else "disabled",
+                             "ranker_version": ranker.version if ranker else None,
+                             "model_version": ranker.version if ranker else None}))
         yield
 
-    app = FastAPI(title="WayFind retrieval API", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="WayFind course search API", version="0.2.0", lifespan=lifespan,
+                  docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
 
-    @app.get("/health")
-    def health(request: Request) -> dict:
+    @app.middleware("http")
+    async def correlate_request(request: Request, call_next):
+        supplied = request.headers.get("X-Request-ID", "")
+        request.state.request_id = supplied if re.fullmatch(r"[A-Za-z0-9_-]{1,64}", supplied) else uuid.uuid4().hex
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request.state.request_id
+        return response
+
+    @app.get("/healthz")
+    @app.get("/live", include_in_schema=False)
+    def live() -> dict:
+        return {"status": "ok", "component": "backend"}
+
+    @app.get("/api/status")
+    @app.get("/health", include_in_schema=False)
+    def health(request: Request):
         manifest = request.app.state.retriever.manifest
-        return {
-            "status": "ok",
+        ranker: LoadedRanker | None = request.app.state.ranker
+        failed = request.app.state.ranker_error
+        body = {
+            "status": "unavailable" if failed else "ok",
             "component": "backend",
             "dataset_version": manifest["dataset_version"],
             "embedding_model": manifest["embedding_model"],
             "courses": manifest["courses"],
             "chunks": manifest["chunks"],
+            "ranker_status": "unavailable" if failed else "ready" if ranker else "disabled",
+            "ranking_mode": "unavailable" if failed else "reranked" if ranker else "embedding",
+            "ranker_version": ranker.version if ranker else None,
+            "model_version": ranker.version if ranker else None,
+            "ranker_training_data_version": ranker.training_data_version if ranker else None,
+            "ranker_artifact_sha256": ranker.artifact_sha256 if ranker else None,
         }
+        if failed:
+            body["code"] = "RANKER_UNAVAILABLE"
+        return JSONResponse(status_code=503 if failed else 200, content=body)
 
-    @app.post("/search", response_model=SearchResponse)
+    @app.post("/api/search", response_model=SearchResponse)
+    @app.post("/search", response_model=SearchResponse, include_in_schema=False)
     def search(body: SearchRequest, request: Request) -> SearchResponse | JSONResponse:
         retriever: Retriever = request.app.state.retriever
+        ranker: LoadedRanker | None = request.app.state.ranker
         started = time.perf_counter()
+        fields = {"event": "search", "request_id": request.state.request_id,
+                  "dataset_version": retriever.dataset_version,
+                  "ranker_version": ranker.version if ranker else None,
+                  "model_version": ranker.version if ranker else None,
+                  "ranker_artifact_sha256": ranker.artifact_sha256 if ranker else None,
+                  "query_chars": len(body.query), "top_k": body.top_k}
+        if request.app.state.ranker_error:
+            log.warning(json.dumps({**fields, "event": "search_failed", "code": "RANKER_UNAVAILABLE"}))
+            return JSONResponse(status_code=503, content={"code": "RANKER_UNAVAILABLE", "error": "Configured ranker is unavailable"})
         try:
-            hits = retriever.search(body.query, body.top_k)
-        except Exception:
-            log.exception("Search failed")
+            # Rerank a broader pool before selecting top_k. Baseline calls retain
+            # the previous retrieval size and ordering.
+            pool_size = max(body.top_k, settings.rerank_candidates) if ranker else body.top_k
+            hits = retriever.search(body.query, pool_size)
+        except Exception as exc:
+            log.error(json.dumps({**fields, "event": "search_failed", "code": "RETRIEVAL_FAILED", "error_type": type(exc).__name__}))
             return JSONResponse(status_code=503, content={"error": "Search service unavailable"})
-        log.info(
-            "search dataset_version=%s query_chars=%d top_k=%d results=%s latency_ms=%.0f",
-            retriever.dataset_version, len(body.query), body.top_k, [h.course.course_id for h in hits],
-            (time.perf_counter() - started) * 1000,
-        )
+        try:
+            ranked = ranker.rerank(body.query, hits, body.top_k) if ranker else [(hit, None) for hit in hits[:body.top_k]]
+        except RankerPredictionError:
+            log.error(json.dumps({**fields, "event": "search_failed", "code": "RANKER_PREDICTION_FAILED"}))
+            return JSONResponse(status_code=503, content={"code": "RANKER_PREDICTION_FAILED", "error": "Ranker prediction failed"})
+        log.info(json.dumps({**fields, "ranking_mode": "reranked" if ranker else "embedding",
+                             "candidate_count": len(hits), "results": [h.course.course_id for h, _ in ranked],
+                             "latency_ms": round((time.perf_counter() - started) * 1000, 2)}))
         return SearchResponse(
             dataset_version=retriever.dataset_version,
             embedding_model=retriever.embedder.name,
-            results=[to_result(hit) for hit in hits],
+            ranking_mode="reranked" if ranker else "embedding",
+            model_version=ranker.version if ranker else None,
+            ranker_version=ranker.version if ranker else None,
+            ranker_training_data_version=ranker.training_data_version if ranker else None,
+            ranker_artifact_sha256=ranker.artifact_sha256 if ranker else None,
+            results=[to_result(hit, score) for hit, score in ranked],
         )
 
     return app

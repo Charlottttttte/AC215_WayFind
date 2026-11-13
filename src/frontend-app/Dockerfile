@@ -5,7 +5,8 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY --chown=10001:10001 server.py ./
-COPY --chown=10001:10001 static ./static
+COPY --chown=10001:10001 index.html ./
+COPY --chown=10001:10001 src ./src
 ENV HOST=0.0.0.0 PORT=8080 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER 10001:10001
 EXPOSE 8080

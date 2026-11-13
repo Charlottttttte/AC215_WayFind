@@ -1,0 +1,76 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.86kB done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.9.5
+#3 DONE 0.4s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.12-slim
+#4 DONE 0.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1  1/13] FROM docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+#6 resolve docker.io/library/python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c done
+#6 DONE 0.0s
+
+#7 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7
+#7 resolve ghcr.io/astral-sh/uv:0.9.5@sha256:f459f6f73a8c4ef5d69f4e6fbbdb8af751d6fa40ec34b39a1ab469acd6e289b7 done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 297.37kB done
+#8 DONE 0.0s
+
+#9 [stage-1  5/13] COPY src/api-service/pyproject.toml src/api-service/uv.lock ./
+#9 CACHED
+
+#10 [stage-1 11/13] RUN /app/.venv/bin/python /tmp/prepare_snapshot.py --source /tmp/snapshot.csv --out-dir /data
+#10 CACHED
+
+#11 [stage-1  4/13] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1  3/13] RUN useradd --uid 10001 --create-home app && mkdir /index /data && chown 10001:10001 /index /data
+#12 CACHED
+
+#13 [stage-1  6/13] RUN uv sync --frozen --no-dev
+#13 CACHED
+
+#14 [stage-1  9/13] COPY src/data-collector/scripts/prepare_snapshot.py /tmp/prepare_snapshot.py
+#14 CACHED
+
+#15 [stage-1  7/13] COPY src/api-service/wayfind_retrieval ./wayfind_retrieval
+#15 CACHED
+
+#16 [stage-1  8/13] COPY src/model-deploy/artifacts/ranker.json /models/ranker.json
+#16 CACHED
+
+#17 [stage-1 10/13] COPY data/scraped_sheet1.csv /tmp/snapshot.csv
+#17 CACHED
+
+#18 [stage-1 12/13] RUN /app/.venv/bin/python -m wayfind_retrieval.index
+#18 CACHED
+
+#19 [stage-1  2/13] COPY --from=uv /uv /uvx /bin/
+#19 CACHED
+
+#20 [stage-1 13/13] RUN /app/.venv/bin/python -c "from wayfind_retrieval.cloud import create_cloud_app; from wayfind_retrieval.config import Settings; from wayfind_retrieval.embeddings import make_embedder; from wayfind_retrieval.search import Retriever; from wayfind_retrieval.serving_ranker import load_serving_ranker; s=Settings.from_env(); create_cloud_app(s); load_serving_ranker(s.ranker_path, Retriever(s.index_dir, make_embedder(s.embedder), s.min_score), candidates=s.rerank_candidates)"
+#20 CACHED
+
+#21 exporting to image
+#21 exporting layers done
+#21 exporting manifest sha256:d2e6381f04217b0e78e22037525e829448cd261d15253270d30123f57366d294 done
+#21 exporting config sha256:4e6fee760e09806959021773146d3e068e5095a6bd99fb8a1741b3f06cbe8593 done
+#21 exporting attestation manifest sha256:5691547076ea1d8fade23193c5446107a88a0c3d840e213c22569f2076d15121 done
+#21 exporting manifest list sha256:315810adedc77c830adcb17dd7bdd61281203e08d744bcb7f38bf675ca1fc080 done
+#21 naming to docker.io/library/wayfind-ms3-handoff:local done
+#21 unpacking to docker.io/library/wayfind-ms3-handoff:local done
+#21 DONE 0.0s
