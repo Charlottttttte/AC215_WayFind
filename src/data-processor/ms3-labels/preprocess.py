@@ -8,6 +8,11 @@ from pathlib import Path
 
 REQUIRED = {'query_id','student_query','course_id','relevance','split_group_id','review_status'}
 LABELS = {'0','1','2'}
+SCHOOL_PREFIXES = {
+    'harvard university': 'harvard',
+    'massachusetts institute of technology': 'mit',
+    'brown university': 'brown',
+}
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def stable_key(group): return hashlib.sha256(('wayfind-split-v1|' + group).encode()).hexdigest()
@@ -19,19 +24,35 @@ def read_csv(path):
             raise ValueError(f'{path}: invalid or duplicate headers')
         return reader.fieldnames, list(reader)
 
+def course_ids(fields, catalog):
+    if 'subject_catalog' not in fields: raise ValueError('course CSV lacks subject_catalog')
+    if 'canonical_course_id' in fields:
+        if 'school' not in fields: raise ValueError('canonical course CSV lacks school')
+        ids = set()
+        for number, row in enumerate(catalog, 2):
+            code = ' '.join((row.get('subject_catalog') or '').upper().split())
+            school = ' '.join((row.get('school') or '').casefold().split())
+            prefix = SCHOOL_PREFIXES.get(school)
+            identity = (row.get('canonical_course_id') or '').strip()
+            if not code or not prefix or identity != f'{prefix}:{code}':
+                raise ValueError(f'row {number}: invalid canonical course identity')
+            ids.add(identity)
+        return ids, 'canonical_course_id (school-aware)'
+    ids = {' '.join((row.get('subject_catalog') or '').upper().split()) for row in catalog} - {''}
+    return ids, 'normalized subject_catalog'
+
 def preprocess(labels, courses, out, dataset_version, approved_only=False):
     if not dataset_version.strip(): raise ValueError('dataset version must not be empty')
     fields, rows = read_csv(labels)
     if REQUIRED - set(fields): raise ValueError(f'missing label fields: {sorted(REQUIRED-set(fields))}')
     course_fields, catalog = read_csv(courses)
-    if 'subject_catalog' not in course_fields: raise ValueError('course CSV lacks subject_catalog')
-    ids = {r['subject_catalog'].strip().upper() for r in catalog} - {''}
+    ids, identity_mode = course_ids(course_fields, catalog)
     if not rows: raise ValueError('labels are empty')
     queries, pairs, groups, text_groups = {}, set(), {}, {}
     for n, row in enumerate(rows, 2):
         row.update({k:(v or '').strip() for k,v in row.items() if k is not None})
         if any(not row[k] for k in REQUIRED - {'relevance'}): raise ValueError(f'row {n}: empty required field')
-        if row['course_id'] != row['course_id'].upper() or row['course_id'] not in ids:
+        if row['course_id'] not in ids:
             raise ValueError(f'row {n}: unknown or noncanonical course_id {row["course_id"]}')
         if row['review_status'] not in {'unjudged','provisional','reviewed'}: raise ValueError(f'row {n}: invalid status')
         if row['review_status'] == 'unjudged' and row['relevance'] != '': raise ValueError(f'row {n}: unjudged must have empty relevance')
@@ -66,7 +87,7 @@ def preprocess(labels, courses, out, dataset_version, approved_only=False):
                 f.write(json.dumps({k:row[k] if k != 'relevance' else int(row[k]) for k in fields},ensure_ascii=False,sort_keys=True)+'\n')
                 query_counts[split].add(row['query_id'])
         counts[split] = len(subset)
-    manifest = {'dataset_version': dataset_version.strip(), 'course_identity':'normalized subject_catalog',
+    manifest = {'dataset_version': dataset_version.strip(), 'course_identity':identity_mode,
         'input_sha256': {'labels.csv':sha(labels),'courses.csv':sha(courses)},
         'split_algorithm':'sha256(wayfind-split-v1|split_group_id), sorted; first 15% test, next 15% validation; rest train',
         'split_groups':dict(sorted(assignment.items())), 'scenario_groups':dict(sorted(groups.items())),
