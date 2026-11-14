@@ -50,17 +50,30 @@ class TrainingRows:
             hits = workspace.full.search(query.text, n_courses)
             self.rows.append((query, [h.course.course_id for h in hits], extractor.features(query.text, hits)))
 
-    def fit(self, feature_set: str, l2: float, unjudged_weight: float, names: list[str]) -> tuple[LinearRanker, dict]:
+    def subset(self, queries: list[LabeledQuery]) -> "TrainingRows":
+        """The rows of these queries only (no recomputation), e.g. for cross-validation folds."""
+        wanted = {query.query_id for query in queries}
+        rows = TrainingRows.__new__(TrainingRows)
+        rows.rows = [row for row in self.rows if row[0].query_id in wanted]
+        return rows
+
+    def fit(self, feature_set: str, l2: float, unjudged_weight: float, names: list[str],
+            keep: list[str] | None = None) -> tuple[LinearRanker, dict]:
+        """Fit a pairwise model. ``keep`` (base features only) fits on just those features and
+        stores weight 0 for the rest, so the saved model has the usual format and loader."""
         width = len(BASE_FEATURES) if feature_set == "base" else None
         matrices = [features[:, :width] for _, _, features in self.rows]
         mean, std = standardization(np.vstack(matrices))
+        columns = [names.index(name) for name in keep] if keep is not None else list(range(len(names)))
         differences, weights = [], []
         for (query, course_ids, _), features in zip(self.rows, matrices):
-            scaled = (features - mean) / std
+            scaled = ((features - mean) / std)[:, columns]
             for better, worse, weight in preference_pairs(query, course_ids, unjudged_weight):
                 differences.append(scaled[better] - scaled[worse])
                 weights.append(weight)
-        w, stats = fit_pairwise(np.asarray(differences), np.asarray(weights), l2)
+        fitted, stats = fit_pairwise(np.asarray(differences), np.asarray(weights), l2)
+        w = np.zeros(len(names))
+        w[columns] = fitted
         model = LinearRanker(names, mean.round(8).tolist(), std.round(8).tolist(), w.round(8).tolist(), "", "")
         return model, stats
 

@@ -1,0 +1,388 @@
+{
+  "label_dataset_version": "ms3-labels-v0.2",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "code": {
+    "commit": "ce6f069e6d54b8818803a73257fe0e7fb4adcace",
+    "dirty": false
+  },
+  "settings": {
+    "l2_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "unjudged_weight": 0.25,
+    "k": 5,
+    "candidate_k": 20,
+    "min_score": 0.25,
+    "folds": 5,
+    "seed": 215,
+    "finance_prefix": "finance-"
+  },
+  "queries": {
+    "cv": 90,
+    "finance": 16,
+    "test": 22
+  },
+  "variants": [
+    {
+      "variant": "all_five",
+      "features": [
+        "chunk_cos",
+        "title_cos",
+        "doc_cos",
+        "lex_title",
+        "lex_doc"
+      ],
+      "l2": 0.01,
+      "val_ndcg": 0.748,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6807,
+      "cv_delta": 0.0528,
+      "cv_delta_ci95": [
+        0.0191,
+        0.0936
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.7177,
+      "finance_delta": 0.108,
+      "finance_delta_ci95": [
+        0.0028,
+        0.1865
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.6081,
+      "test_delta": -0.0295,
+      "test_delta_ci95": [
+        -0.0941,
+        0.0132
+      ],
+      "test_hit@5": 0.8182,
+      "test_mrr": 0.7727,
+      "weights": {
+        "chunk_cos": 0.649,
+        "title_cos": 0.669,
+        "doc_cos": 0.552,
+        "lex_title": 0.13,
+        "lex_doc": 0.435
+      }
+    },
+    {
+      "variant": "no_lexical",
+      "features": [
+        "chunk_cos",
+        "title_cos",
+        "doc_cos"
+      ],
+      "l2": 1.0,
+      "val_ndcg": 0.655,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6373,
+      "cv_delta": 0.0094,
+      "cv_delta_ci95": [
+        -0.0248,
+        0.048
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.6838,
+      "finance_delta": 0.0741,
+      "finance_delta_ci95": [
+        -0.0584,
+        0.147
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.6139,
+      "test_delta": -0.0237,
+      "test_delta_ci95": [
+        -0.0974,
+        0.0364
+      ],
+      "test_hit@5": 0.8182,
+      "test_mrr": 0.7955,
+      "weights": {
+        "chunk_cos": 0.19,
+        "title_cos": 0.195,
+        "doc_cos": 0.193
+      }
+    },
+    {
+      "variant": "without_chunk_cos",
+      "features": [
+        "title_cos",
+        "doc_cos",
+        "lex_title",
+        "lex_doc"
+      ],
+      "l2": 1.0,
+      "val_ndcg": 0.7365,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6692,
+      "cv_delta": 0.0413,
+      "cv_delta_ci95": [
+        0.0042,
+        0.0875
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.6898,
+      "finance_delta": 0.0801,
+      "finance_delta_ci95": [
+        -0.0326,
+        0.1941
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.5668,
+      "test_delta": -0.0708,
+      "test_delta_ci95": [
+        -0.1516,
+        0.0144
+      ],
+      "test_hit@5": 0.8182,
+      "test_mrr": 0.7364,
+      "weights": {
+        "title_cos": 0.164,
+        "doc_cos": 0.171,
+        "lex_title": 0.145,
+        "lex_doc": 0.154
+      }
+    },
+    {
+      "variant": "without_title_cos",
+      "features": [
+        "chunk_cos",
+        "doc_cos",
+        "lex_title",
+        "lex_doc"
+      ],
+      "l2": 0.01,
+      "val_ndcg": 0.739,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6933,
+      "cv_delta": 0.0654,
+      "cv_delta_ci95": [
+        0.0356,
+        0.1012
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.7048,
+      "finance_delta": 0.0951,
+      "finance_delta_ci95": [
+        -0.0408,
+        0.1885
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.6581,
+      "test_delta": 0.0205,
+      "test_delta_ci95": [
+        -0.0159,
+        0.0563
+      ],
+      "test_hit@5": 0.9091,
+      "test_mrr": 0.8636,
+      "weights": {
+        "chunk_cos": 0.84,
+        "doc_cos": 0.755,
+        "lex_title": 0.24,
+        "lex_doc": 0.428
+      }
+    },
+    {
+      "variant": "without_doc_cos",
+      "features": [
+        "chunk_cos",
+        "title_cos",
+        "lex_title",
+        "lex_doc"
+      ],
+      "l2": 0.001,
+      "val_ndcg": 0.7401,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6689,
+      "cv_delta": 0.041,
+      "cv_delta_ci95": [
+        0.0063,
+        0.0796
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.7188,
+      "finance_delta": 0.1091,
+      "finance_delta_ci95": [
+        0.0112,
+        0.1689
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.6118,
+      "test_delta": -0.0258,
+      "test_delta_ci95": [
+        -0.0906,
+        0.0123
+      ],
+      "test_hit@5": 0.8182,
+      "test_mrr": 0.75,
+      "weights": {
+        "chunk_cos": 1.405,
+        "title_cos": 1.047,
+        "lex_title": 0.049,
+        "lex_doc": 0.539
+      }
+    },
+    {
+      "variant": "without_lex_title",
+      "features": [
+        "chunk_cos",
+        "title_cos",
+        "doc_cos",
+        "lex_doc"
+      ],
+      "l2": 0.001,
+      "val_ndcg": 0.7329,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6675,
+      "cv_delta": 0.0396,
+      "cv_delta_ci95": [
+        0.0056,
+        0.0786
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.6997,
+      "finance_delta": 0.09,
+      "finance_delta_ci95": [
+        -0.01,
+        0.1604
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.6007,
+      "test_delta": -0.0369,
+      "test_delta_ci95": [
+        -0.1012,
+        0.0102
+      ],
+      "test_hit@5": 0.8182,
+      "test_mrr": 0.7424,
+      "weights": {
+        "chunk_cos": 1.055,
+        "title_cos": 1.042,
+        "doc_cos": 0.426,
+        "lex_doc": 0.56
+      }
+    },
+    {
+      "variant": "without_lex_doc",
+      "features": [
+        "chunk_cos",
+        "title_cos",
+        "doc_cos",
+        "lex_title"
+      ],
+      "l2": 0.01,
+      "val_ndcg": 0.7071,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6488,
+      "cv_delta": 0.0209,
+      "cv_delta_ci95": [
+        -0.013,
+        0.0613
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.6984,
+      "finance_delta": 0.0887,
+      "finance_delta_ci95": [
+        0.0277,
+        0.1535
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.5905,
+      "test_delta": -0.0471,
+      "test_delta_ci95": [
+        -0.118,
+        0.0136
+      ],
+      "test_hit@5": 0.8182,
+      "test_mrr": 0.7955,
+      "weights": {
+        "chunk_cos": 0.76,
+        "title_cos": 0.666,
+        "doc_cos": 0.639,
+        "lex_title": 0.251
+      }
+    },
+    {
+      "variant": "embeddings_only_chunk_title",
+      "features": [
+        "chunk_cos",
+        "title_cos"
+      ],
+      "l2": 0.01,
+      "val_ndcg": 0.6354,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6252,
+      "cv_delta": -0.0027,
+      "cv_delta_ci95": [
+        -0.0343,
+        0.0336
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.6465,
+      "finance_delta": 0.0368,
+      "finance_delta_ci95": [
+        -0.0808,
+        0.1004
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.601,
+      "test_delta": -0.0366,
+      "test_delta_ci95": [
+        -0.11,
+        0.0258
+      ],
+      "test_hit@5": 0.8182,
+      "test_mrr": 0.7652,
+      "weights": {
+        "chunk_cos": 1.168,
+        "title_cos": 0.949
+      }
+    },
+    {
+      "variant": "chunk_only",
+      "features": [
+        "chunk_cos"
+      ],
+      "l2": 1.0,
+      "val_ndcg": 0.6721,
+      "cv_baseline_ndcg": 0.6279,
+      "cv_ndcg": 0.6279,
+      "cv_delta": 0.0,
+      "cv_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "finance_baseline_ndcg": 0.6097,
+      "finance_ndcg": 0.6097,
+      "finance_delta": 0.0,
+      "finance_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "test_baseline_ndcg": 0.6376,
+      "test_ndcg": 0.6376,
+      "test_delta": 0.0,
+      "test_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "test_hit@5": 0.9091,
+      "test_mrr": 0.8333,
+      "weights": {
+        "chunk_cos": 0.323
+      }
+    }
+  ],
+  "tracking": {
+    "mode": "offline, uploaded with wandb sync",
+    "project": "wayfind-ranker",
+    "entity": "shravya29munugala-brown-university",
+    "run_id": "4h61ls91",
+    "run_name": "ablation-labels-v0.2",
+    "url": "https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/4h61ls91"
+  }
+}

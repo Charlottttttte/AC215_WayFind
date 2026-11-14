@@ -178,3 +178,32 @@ def test_crossval_reports_named_slices(splits_dir, tmp_path):
     assert slices["not_nlp"]["queries"] == 3
     assert slices["second"]["queries"] == 1  # matched by query ID, not group
     assert crossval.parse_args(["--splits", "x"]).slice == [["finance", "finance-"]]
+
+
+def test_ablation_chunk_only_reproduces_baseline_and_zeroes_dropped_weights(splits_dir, tmp_path):
+    from wayfind_training import ablation
+
+    args = ablation.parse_args(["--splits", str(splits_dir), "--courses", str(COURSES), "--index-dir", str(tmp_path / "index"),
+                                "--embedder", "hashing", "--min-score", "0", "--candidate-k", "4", "--folds", "3",
+                                "--l2", "0.1", "1.0", "--slice-prefix", "nlp", "--variants", "chunk_only", "no_lexical",
+                                "--out", str(tmp_path / "out")])
+    report = ablation.ablate(args)
+    rows = {row["variant"]: row for row in report["variants"]}
+    chunk = rows["chunk_only"]
+    # Reordering by the baseline score alone must give the baseline back exactly.
+    assert chunk["cv_delta"] == chunk["test_delta"] == chunk["finance_delta"] == 0.0
+    assert set(chunk["weights"]) == {"chunk_cos"}
+    assert set(rows["no_lexical"]["weights"]) == {"chunk_cos", "title_cos", "doc_cos"}
+    assert report["queries"] == {"cv": 5, "finance": 2, "test": 2}
+
+
+def test_training_rows_fit_with_keep_stores_zero_weights(splits_dir, tmp_path):
+    workspace = open_workspace(COURSES, tmp_path / "index", "hashing", min_score=0.0)
+    names = ["chunk_cos", "title_cos", "doc_cos", "lex_title", "lex_doc"]
+    rows = train.TrainingRows(workspace, load_split(splits_dir / "train.jsonl"))
+    model, _ = rows.fit("base", 0.1, 0.5, names, keep=["title_cos", "doc_cos"])
+    assert model.feature_names == names
+    assert model.weights[0] == model.weights[3] == model.weights[4] == 0.0
+    assert model.weights[1] != 0.0 and model.weights[2] != 0.0
+    full, _ = rows.fit("base", 0.1, 0.5, names)
+    assert full.weights == rows.fit("base", 0.1, 0.5, names, keep=names)[0].weights
