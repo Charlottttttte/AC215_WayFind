@@ -18,6 +18,11 @@ The reranker is a **pairwise linear model** (a linear RankNet) over five feature
 reuse the frozen embeddings. We don't fine-tune MiniLM because there are only about 210 judged
 labels.
 
+The current model is trained on John's multi-school catalog (`data/serving-catalog/catalog.csv`, 505
+courses) and `ms3-labels-v0.2`. Those labels name courses by school (`harvard:APCOMP 209A`), and
+`labels.catalog_aliases` maps them to the retriever's catalog codes (`APCOMP 209A`). The older single-school CSV
+needs no mapping.
+
 | Feature | Meaning |
 |---|---|
 | `chunk_cos` | the MS2 baseline score (best chunk cosine) |
@@ -57,19 +62,19 @@ run, W&B evidence, and the honest reading of the numbers.
 
 ## Run locally
 
-From this folder (needs `uv`, no GPU, about 30 s):
+From this folder (needs `uv`, no GPU; about 8 min on the 505-course catalog, mostly the 384-dim grid points):
 
 ```sh
 uv sync
 # 1. Labels -> deterministic grouped splits (John's preprocessor)
-python3 ../data-processor/ms3-labels/preprocess.py --labels ../../data/ms3-labels-v0.1/labels.csv \
-  --courses ../../data/scraped_sheet1.csv --out /tmp/wayfind-splits --dataset-version ms3-labels-v0.1
+python3 ../data-processor/ms3-labels/preprocess.py --labels ../../data/ms3-labels-v0.2/labels.csv \
+  --courses ../../data/serving-catalog/catalog.csv --out /tmp/wayfind-splits --dataset-version ms3-labels-v0.2
 # 2. Train + evaluate (W&B offline unless you are logged in; see below)
 PYTHONPATH=../api-service uv run python -m wayfind_training.train \
-  --splits /tmp/wayfind-splits --courses ../../data/scraped_sheet1.csv --out /tmp/wayfind-run
+  --splits /tmp/wayfind-splits --courses ../../data/serving-catalog/catalog.csv --out /tmp/wayfind-run
 # 3. Re-evaluate any saved model on any split
 PYTHONPATH=../api-service uv run python -m wayfind_training.evaluate --model /tmp/wayfind-run/model \
-  --split /tmp/wayfind-splits/test.jsonl --courses ../../data/scraped_sheet1.csv --out /tmp/eval.json
+  --split /tmp/wayfind-splits/test.jsonl --courses ../../data/serving-catalog/catalog.csv --out /tmp/eval.json
 ```
 
 Outputs in `--out`:
@@ -82,7 +87,8 @@ Outputs in `--out`:
 | `wandb/` | the W&B run (offline runs: upload with `wandb sync <dir>`) |
 
 Grouped cross-validation over train + validation (a second check besides the small test split; it doesn't touch test):
-`PYTHONPATH=../api-service uv run python -m wayfind_training.crossval --splits /tmp/wayfind-splits --courses ../../data/scraped_sheet1.csv --out /tmp/crossval.json`
+`PYTHONPATH=../api-service uv run python -m wayfind_training.crossval --splits /tmp/wayfind-splits --courses ../../data/serving-catalog/catalog.csv --l2 0.01 --out /tmp/crossval.json`.
+It also reports a `finance` slice (queries whose ID or scenario starts with `finance-`; change it with `--slice NAME PREFIX`).
 
 Tests (hashing embedder, offline, about 4 s): `uv run pytest --cov`. The shared loader's tests are
 in `src/api-service/tests/test_ranker.py`.

@@ -1,0 +1,144 @@
+2026-11-14T00:05:53.309193908Z		Waiting for job to be provisioned.
+2026-11-14T00:10:49.212556379Z		Vertex AI is setting up this job.
+2026-11-14T00:10:49.269777196Z		Waiting for training program to start.
+2026-11-14T00:10:50.543958836Z		Job is preparing.
+2026-11-14T00:13:51.638723079Z		2026-11-14 00:13:51,469 INFO wayfind.index: Embedding 541 chunks from 505 courses with all-MiniLM-L6-v2 (onnx)
+2026-11-14T00:13:51.681001754Z		Job is running.
+2026-11-14T00:14:28.238256769Z		2026-11-14 00:14:28,180 INFO wayfind.index: Index written to /tmp/wayfind-run/index (dataset catalog-sha256-875a4d311718)
+2026-11-14T00:14:29.637520252Z		wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+2026-11-14T00:14:30.638322279Z		wandb: Currently logged in as: shravya29munugala (shravya29munugala-brown-university) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+2026-11-14T00:14:30.837938949Z		wandb: Tracking run with wandb version 0.31.0
+2026-11-14T00:14:30.837971748Z		wandb: Run data is saved locally in /tmp/wayfind-run/wandb/run-20261114_001430-3e0c15ui
+2026-11-14T00:14:30.837990830Z		wandb: Run `wandb offline` to turn off syncing.
+2026-11-14T00:14:30.837993384Z		wandb: Syncing run vertex-20261114-000416-b1af1ed
+2026-11-14T00:14:30.837995973Z		wandb: ⭐️ View project at https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker
+2026-11-14T00:14:30.837998311Z		wandb: 🚀 View run at https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/3e0c15ui
+2026-11-14T00:14:31.037809722Z		2026-11-14 00:14:30,946 INFO wayfind.training: Computing features for 74 train and 16 validation queries
+2026-11-14T00:16:51.438249Z		2026-11-14 00:16:51,373 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.001, 'unjudged_weight': 0.25, 'train_loss': 0.05758, 'train_pair_accuracy': 0.9789, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7454}
+2026-11-14T00:17:54.637824937Z		2026-11-14 00:17:54,577 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.001, 'unjudged_weight': 1.0, 'train_loss': 0.05519, 'train_pair_accuracy': 0.98, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7439}
+2026-11-14T00:18:58.237838234Z		2026-11-14 00:18:58,063 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.01, 'unjudged_weight': 0.25, 'train_loss': 0.07389, 'train_pair_accuracy': 0.9787, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.748}
+2026-11-14T00:20:01.438009274Z		2026-11-14 00:20:01,362 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.01, 'unjudged_weight': 1.0, 'train_loss': 0.07176, 'train_pair_accuracy': 0.9798, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.748}
+2026-11-14T00:21:04.037823098Z		2026-11-14 00:21:03,940 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.1, 'unjudged_weight': 0.25, 'train_loss': 0.13678, 'train_pair_accuracy': 0.9776, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7388}
+2026-11-14T00:22:07.837908174Z		2026-11-14 00:22:07,674 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.1, 'unjudged_weight': 1.0, 'train_loss': 0.13496, 'train_pair_accuracy': 0.9787, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7388}
+2026-11-14T00:23:50.037293145Z		2026-11-14 00:23:50,012 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 1.0, 'unjudged_weight': 0.25, 'train_loss': 0.30158, 'train_pair_accuracy': 0.9758, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7386}
+2026-11-14T00:25:17.437431774Z		2026-11-14 00:25:17,309 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 1.0, 'unjudged_weight': 1.0, 'train_loss': 0.30013, 'train_pair_accuracy': 0.9768, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7386}
+2026-11-14T00:26:33.837338569Z		2026-11-14 00:26:33,653 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.001, 'unjudged_weight': 0.25, 'train_loss': 0.01575, 'train_pair_accuracy': 0.9969, 'val_hit@5': 1.0, 'val_mrr': 0.9062, 'val_ndcg@5': 0.6965}
+2026-11-14T00:28:17.638159646Z		2026-11-14 00:28:17,533 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.001, 'unjudged_weight': 1.0, 'train_loss': 0.01425, 'train_pair_accuracy': 0.9972, 'val_hit@5': 1.0, 'val_mrr': 0.9062, 'val_ndcg@5': 0.6965}
+2026-11-14T00:29:32.238137843Z		2026-11-14 00:29:32,140 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.01, 'unjudged_weight': 0.25, 'train_loss': 0.03379, 'train_pair_accuracy': 0.9939, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7131}
+2026-11-14T00:30:47.037600256Z		2026-11-14 00:30:46,940 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.01, 'unjudged_weight': 1.0, 'train_loss': 0.03195, 'train_pair_accuracy': 0.9946, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7226}
+2026-11-14T00:31:59.437937163Z		2026-11-14 00:31:59,337 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.1, 'unjudged_weight': 0.25, 'train_loss': 0.07986, 'train_pair_accuracy': 0.9897, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7339}
+2026-11-14T00:33:12.437499127Z		2026-11-14 00:33:12,388 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.1, 'unjudged_weight': 1.0, 'train_loss': 0.07787, 'train_pair_accuracy': 0.9908, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7324}
+2026-11-14T00:34:23.237972569Z		2026-11-14 00:34:23,189 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 1.0, 'unjudged_weight': 0.25, 'train_loss': 0.20359, 'train_pair_accuracy': 0.986, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7228}
+2026-11-14T00:35:33.837996686Z		2026-11-14 00:35:33,668 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 1.0, 'unjudged_weight': 1.0, 'train_loss': 0.20175, 'train_pair_accuracy': 0.9872, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7228}
+2026-11-14T00:35:33.838007621Z		2026-11-14 00:35:33,669 INFO wayfind.training: Selected {'feature_set': 'base', 'l2': 0.01, 'unjudged_weight': 0.25, 'train_loss': 0.07389, 'train_pair_accuracy': 0.9787, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.748}
+2026-11-14T00:38:05.238049067Z		wandb: updating run metadata; uploading artifact run-3e0c15ui-grid_results; uploading artifact run-3e0c15ui-test_per_query; uploading artifact wayfind-ranker
+2026-11-14T00:38:05.637528633Z		wandb: uploading artifact run-3e0c15ui-grid_results; uploading artifact run-3e0c15ui-test_per_query; uploading artifact wayfind-ranker
+2026-11-14T00:38:06.237504834Z		wandb: uploading artifact wayfind-ranker
+2026-11-14T00:38:06.437556157Z		wandb:
+2026-11-14T00:38:06.437583493Z		wandb: Run history:
+2026-11-14T00:38:06.437587173Z		wandb:                  grid/l2 ▁▁▁▁▂▂██▁▁▁▁▂▂██
+2026-11-14T00:38:06.437589909Z		wandb:                grid/step ▁▁▂▂▃▃▄▄▅▅▆▆▇▇██
+2026-11-14T00:38:06.437592533Z		wandb:          grid/train_loss ▂▂▂▂▄▄██▁▁▁▁▃▃▆▆
+2026-11-14T00:38:06.437595116Z		wandb: grid/train_pair_accuracy ▂▂▂▂▂▂▁▁██▇▇▆▆▄▅
+2026-11-14T00:38:06.437597817Z		wandb:     grid/unjudged_weight ▁█▁█▁█▁█▁█▁█▁█▁█
+2026-11-14T00:38:06.437600321Z		wandb:           grid/val_hit@5 ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+2026-11-14T00:38:06.437603014Z		wandb:             grid/val_mrr ████████▁▁▅▅▅▅▅▅
+2026-11-14T00:38:06.437605460Z		wandb:          grid/val_ndcg@5 █▇██▇▇▇▇▁▁▃▅▆▆▅▅
+2026-11-14T00:38:06.437607946Z		wandb:
+2026-11-14T00:38:06.437610781Z		wandb: Run summary:
+2026-11-14T00:38:06.437613616Z		wandb:         grid/feature_set interaction
+2026-11-14T00:38:06.437646681Z		wandb:                  grid/l2 1
+2026-11-14T00:38:06.437649262Z		wandb:                grid/step 15
+2026-11-14T00:38:06.437652158Z		wandb:          grid/train_loss 0.20175
+2026-11-14T00:38:06.437654620Z		wandb: grid/train_pair_accuracy 0.9872
+2026-11-14T00:38:06.437657165Z		wandb:     grid/unjudged_weight 1
+2026-11-14T00:38:06.437659623Z		wandb:           grid/val_hit@5 1
+2026-11-14T00:38:06.437665085Z		wandb:             grid/val_mrr 0.9375
+2026-11-14T00:38:06.437667942Z		wandb:          grid/val_ndcg@5 0.7228
+2026-11-14T00:38:06.437670566Z		wandb:            model_version linear-ms3-labels-v0...
+2026-11-14T00:38:06.437673464Z		wandb:                      +18 ...
+2026-11-14T00:38:06.437675891Z		wandb:
+2026-11-14T00:38:06.437678370Z		wandb: 🚀 View run vertex-20261114-000416-b1af1ed at: https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/3e0c15ui
+2026-11-14T00:38:06.437681041Z		wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker
+2026-11-14T00:38:06.437683408Z		wandb: Synced 5 W&B file(s), 2 media file(s), 8 artifact file(s) and 0 other file(s)
+2026-11-14T00:38:06.437686377Z		wandb: Find logs at: /tmp/wayfind-run/wandb/run-20261114_001430-3e0c15ui/logs
+2026-11-14T00:38:16.837873553Z		2026-11-14 00:38:16,806 INFO wayfind.training: Exported outputs to /gcs/macro-truck-514502-n9-wayfind/models/20261114-000416-b1af1ed
+2026-11-14T00:38:16.837902150Z		{
+2026-11-14T00:38:16.837904953Z		"model_version": "linear-ms3-labels-v0.2-641ab3db15",
+2026-11-14T00:38:16.837907444Z		"selected": {
+2026-11-14T00:38:16.837909774Z		"feature_set": "base",
+2026-11-14T00:38:16.837912297Z		"l2": 0.01,
+2026-11-14T00:38:16.837915168Z		"unjudged_weight": 0.25,
+2026-11-14T00:38:16.837916783Z		"train_loss": 0.07389,
+2026-11-14T00:38:16.837918816Z		"train_pair_accuracy": 0.9787,
+2026-11-14T00:38:16.837920346Z		"val_hit@5": 1.0,
+2026-11-14T00:38:16.837921913Z		"val_mrr": 0.9688,
+2026-11-14T00:38:16.837923295Z		"val_ndcg@5": 0.748
+2026-11-14T00:38:16.837924838Z		},
+2026-11-14T00:38:16.837928665Z		"validation": {
+2026-11-14T00:38:16.837930249Z		"baseline": {
+2026-11-14T00:38:16.837931871Z		"hit@5": 1.0,
+2026-11-14T00:38:16.837933040Z		"mrr": 0.9062,
+2026-11-14T00:38:16.837934345Z		"ndcg@5": 0.6721
+2026-11-14T00:38:16.837936176Z		},
+2026-11-14T00:38:16.837937532Z		"ranker_selected_fit_on_train": {
+2026-11-14T00:38:16.837941138Z		"hit@5": 1.0,
+2026-11-14T00:38:16.837943184Z		"mrr": 0.9688,
+2026-11-14T00:38:16.837944824Z		"ndcg@5": 0.748
+2026-11-14T00:38:16.837946139Z		}
+2026-11-14T00:38:16.837947572Z		},
+2026-11-14T00:38:16.837949275Z		"test": {
+2026-11-14T00:38:16.837951177Z		"queries": 22,
+2026-11-14T00:38:16.837952468Z		"baseline": {
+2026-11-14T00:38:16.837954034Z		"hit@5": 0.9091,
+2026-11-14T00:38:16.837957288Z		"mrr": 0.8333,
+2026-11-14T00:38:16.837959612Z		"ndcg@5": 0.6376
+2026-11-14T00:38:16.837961081Z		},
+2026-11-14T00:38:16.837962517Z		"ranker": {
+2026-11-14T00:38:16.837964044Z		"hit@5": 0.8182,
+2026-11-14T00:38:16.837965740Z		"mrr": 0.7727,
+2026-11-14T00:38:16.837967049Z		"ndcg@5": 0.6081
+2026-11-14T00:38:16.837968480Z		},
+2026-11-14T00:38:16.837970422Z		"delta": {
+2026-11-14T00:38:16.837972250Z		"hit@5": -0.0909,
+2026-11-14T00:38:16.837973782Z		"mrr": -0.0606,
+2026-11-14T00:38:16.837975205Z		"ndcg@5": -0.0295
+2026-11-14T00:38:16.837976367Z		},
+2026-11-14T00:38:16.837977757Z		"delta_bootstrap": {
+2026-11-14T00:38:16.837978996Z		"mrr": {
+2026-11-14T00:38:16.837980816Z		"ci95": [
+2026-11-14T00:38:16.837982381Z		-0.1364,
+2026-11-14T00:38:16.837983673Z		0.0
+2026-11-14T00:38:16.837984981Z		],
+2026-11-14T00:38:16.837986202Z		"groups": 6,
+2026-11-14T00:38:16.837987379Z		"fraction_of_resamples_ranker_better": 0.0
+2026-11-14T00:38:16.837990669Z		},
+2026-11-14T00:38:16.837992070Z		"ndcg@5": {
+2026-11-14T00:38:16.837995088Z		"ci95": [
+2026-11-14T00:38:16.837996505Z		-0.0941,
+2026-11-14T00:38:16.837998246Z		0.0132
+2026-11-14T00:38:16.837999973Z		],
+2026-11-14T00:38:16.838001699Z		"groups": 6,
+2026-11-14T00:38:16.838004804Z		"fraction_of_resamples_ranker_better": 0.224
+2026-11-14T00:38:16.838006209Z		}
+2026-11-14T00:38:16.838008127Z		},
+2026-11-14T00:38:16.838009619Z		"label_coverage": {
+2026-11-14T00:38:16.838011256Z		"judged_relevant": 58,
+2026-11-14T00:38:16.838012779Z		"judged_relevant_in_candidates": 43,
+2026-11-14T00:38:16.838014154Z		"fraction": 0.7414,
+2026-11-14T00:38:16.838015609Z		"queries_without_relevant_candidate": []
+2026-11-14T00:38:16.838016885Z		}
+2026-11-14T00:38:16.838018305Z		},
+2026-11-14T00:38:16.838026802Z		"tracking": {
+2026-11-14T00:38:16.838028222Z		"mode": "online",
+2026-11-14T00:38:16.838029478Z		"project": "wayfind-ranker",
+2026-11-14T00:38:16.838031155Z		"entity": "shravya29munugala-brown-university",
+2026-11-14T00:38:16.838032456Z		"run_id": "3e0c15ui",
+2026-11-14T00:38:16.838033828Z		"run_name": "vertex-20261114-000416-b1af1ed",
+2026-11-14T00:38:16.838035813Z		"url": "https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/3e0c15ui",
+2026-11-14T00:38:16.838037330Z		"local_dir": "/tmp/wayfind-run/wandb/run-20261114_001430-3e0c15ui"
+2026-11-14T00:38:16.838038683Z		}
+2026-11-14T00:38:16.838040093Z		}
+2026-11-14T00:38:32.201378406Z		Tearing down training program.
+2026-11-14T00:39:18.964711177Z		Finished tearing down training program.
+2026-11-14T00:39:19.301120787Z		Job completed successfully.

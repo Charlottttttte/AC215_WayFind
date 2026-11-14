@@ -2,7 +2,92 @@
 
 Owner: Shravya. The code and how-to are in [src/model-training](../../../src/model-training/README.md).
 
-## Recorded Vertex AI run
+There are two trained models. The **current** one is trained on John's expanded multi-school
+catalog (PR #27). The first one, further down, was trained on the original 36 Harvard courses.
+
+## Current model: expanded catalog (labels v0.2)
+
+### What changed
+
+- **Courses:** `data/serving-catalog/catalog.csv` (dataset `catalog-sha256-875a4d311718`): 505 courses from
+  Harvard (49 rows), MIT (257) and Brown (221), including the new finance and economics courses. Up from 36
+  Harvard courses.
+- **Labels:** `ms3-labels-v0.2`: 112 queries in 37 scenario groups, 466 judged pairs (286 strong, 180 related),
+  still LLM-generated and provisional. 16 queries are about finance or econometrics (`finance-*`).
+- **Course IDs:** the new labels name courses by school (`harvard:APCOMP 209A`), while the retriever uses the
+  catalog code (`APCOMP 209A`). `wayfind_training.labels.catalog_aliases` maps one to the other, and refuses a
+  catalog where two schools share a code (none do: 505 codes, 505 canonical IDs).
+- **Training code and method:** unchanged, apart from that mapping and a finance slice in the cross-validation report.
+
+### Recorded Vertex AI run
+
+| | |
+|---|---|
+| Vertex AI CustomJob | `projects/629812124305/locations/us-central1/customJobs/6099670849646755840` (`wayfind-ranker-20261114-000416-b1af1ed`) |
+| State | `JOB_STATE_SUCCEEDED`. Started 00:13:51Z, ended 00:38:32Z on 2026-11-14 (about 25 min; the larger catalog makes the 384-dim grid points slower) |
+| Project / region / machine | `macro-truck-514502-n9` / `us-central1` / `n1-standard-4` (CPU), runtime SA `wayfind-training` |
+| Image (by digest) | `us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:77c2d509…87e6` |
+| Code | commit `b1af1ed7c02b213484fd0939844ddf8f66562f37`, clean tree |
+| Model artifact | `gs://macro-truck-514502-n9-wayfind/models/20261114-000416-b1af1ed/model/ranker.json`, and a copy in [runs/…/model/ranker.json](runs/20261114-000416-b1af1ed/model/ranker.json) |
+| Model version | `linear-ms3-labels-v0.2-641ab3db15` |
+| W&B | [run `3e0c15ui`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/3e0c15ui) (`vertex-20261114-000416-b1af1ed`), logged online, with the model artifact `wayfind-ranker` |
+
+Everything the job produced is in [runs/20261114-000416-b1af1ed/](runs/20261114-000416-b1af1ed/). A local run
+of the same commit gave identical selection and metrics.
+
+### Results
+
+Selected: base features, L2 = 0.01, unjudged-pair weight 0.25, refit on train + validation. Learned weights:
+`chunk_cos` 0.65, `title_cos` 0.67, `doc_cos` 0.55, `lex_title` 0.13, `lex_doc` 0.43. The 384-dim
+`interaction` set overfit again (training pair accuracy 0.997, validation NDCG@5 at most 0.734).
+
+| Evaluation | Queries (groups) | Baseline NDCG@5 | Reranker NDCG@5 | Δ, 95% group-bootstrap interval | Reranker better / worse / tied |
+|---|---|---|---|---|---|
+| **Finance + econometrics**, 5-fold grouped CV | 16 (5) | 0.610 | **0.718** | **+0.108 [+0.003, +0.187]** | 12 / 2 / 2 |
+| Everything else, 5-fold grouped CV | 74 | 0.632 | **0.673** | +0.041 [+0.007, +0.078] | 26 / 13 / 35 |
+| All train + validation, 5-fold grouped CV | 90 (31) | 0.628 | **0.681** | +0.053 [+0.019, +0.094] | 38 / 15 / 37 |
+| Validation (used for selection) | 16 (6) | 0.672 | **0.748** | | |
+| **Official test** | 22 (6) | **0.638** | 0.608 | −0.030 [−0.094, +0.013] | |
+
+Test Hit@5 0.909 → 0.818 and MRR 0.833 → 0.773. Cross-validation details are in
+[crossval_report_v0.2.json](crossval_report_v0.2.json) (`python -m wayfind_training.crossval … --l2 0.01`).
+
+**How the finance queries were evaluated.** John's split hashes scenario groups, and none of the 4
+finance scenarios landed in test (2 in train, 2 in validation; the 2 econometrics queries sit in the
+`stat-inference` scenario in train). So the finance numbers come from grouped cross-validation: every
+finance query is scored by a model that never saw its scenario. Test was not changed or re-split.
+
+### What this means
+
+- **On finance and econometrics the reranker clearly helps.** In cross-validation it ranks better on 12 of 16
+  queries, and MRR goes from 0.81 to 0.92: the first result is a relevant course much more often. The interval only
+  just excludes zero (5 scenario groups). One econometrics query got worse (`finance-econometrics-1`, 0.62 → 0.15).
+- **Across all 90 held-out queries it is better too** (+0.053, interval above zero), unlike the first model,
+  which was on par.
+- **On the official test split it is slightly worse**, with an interval that includes zero. Test has no finance
+  queries, and the losses are on `ml-production` / `real-world-ai`. There the reranker promotes new MIT and Brown
+  courses that the labels never judged, for example MIT's "Capstone for AI Applications to Decision Making and
+  Economics" (14.C396/14.C896) for *real-world AI*. Unjudged counts as not relevant, so some of this loss is missing
+  labels rather than bad rankings. Label coverage: 43 of 58 judged-relevant test pairs (74%) are in the 20 candidates.
+- The test result stays the headline number; cross-validation is the second, larger check. The caveat from
+  before still applies: the labels are LLM judgments, not student feedback.
+
+### Serving check (local)
+
+[api-check.json](runs/20261114-000416-b1af1ed/api-check.json): the unchanged API (`create_app`) loads this
+`ranker.json` with `catalog.csv`, `WAYFIND_RANKER_REQUIRED=true`, 20 candidates and threshold 0.25. It
+reports `ranking_mode: reranked` and 505 courses, and returns finance courses for finance questions. For
+example, "corporate finance and valuation" returns MIT 15.425 Corporate Finance and Brown ECON 1780 Advanced
+Topics in Corporate Finance first. The artifact's metadata carries the catalog version and checksum that the API
+checks, so it only loads against this catalog.
+
+For deployment (Tavish): set `WAYFIND_DATA_PATH` to `data/serving-catalog/catalog.csv` and use this `ranker.json`
+in `src/model-deploy/artifacts/`, both together. I left `src/model-deploy/` unchanged, because the new model
+refuses to load against the old 36-course CSV that the current deployment still uses.
+
+## First model: Harvard-only catalog (labels v0.1)
+
+### Recorded Vertex AI run
 
 | | |
 |---|---|
@@ -164,6 +249,8 @@ Or locally in about 30 s, with no cloud needed: see [src/model-training/README.m
 ## Pending
 
 - [x] W&B screenshots: see [W&B screenshots](#wb-screenshots-run-76k7ri53).
-- [ ] Akshaya: wire `Reranker` into `/search` and return `model_version` in responses.
-- [ ] Tavish: run train → evaluate as Vertex AI Pipeline steps after John's preprocess step
-      (component arguments are in the training README), and deploy with this artifact.
+- [x] Akshaya: wire `Reranker` into `/search` and return `model_version` in responses (PR #26).
+- [x] Tavish: run train → evaluate as Vertex AI Pipeline steps after John's preprocess step (PR #25).
+- [x] Retrain and evaluate on the expanded catalog and labels v0.2 (see the current model above).
+- [ ] Tavish: point the pipeline and deployment at `catalog.csv`, labels v0.2 and the new `ranker.json`.
+- [ ] W&B screenshots of run `3e0c15ui` (the screenshots above show the first model's run).

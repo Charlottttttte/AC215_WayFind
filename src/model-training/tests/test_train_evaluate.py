@@ -172,8 +172,9 @@ def test_crossval_reports_named_slices(splits_dir, tmp_path):
 
     report = crossval.crossval(crossval.parse_args([
         "--splits", str(splits_dir), "--courses", str(COURSES), "--index-dir", str(tmp_path / "index"),
-        "--embedder", "hashing", "--min-score", "0", "--candidate-k", "4", "--folds", "3", "--slice", "nlp", "nlp"]))
+        "--embedder", "hashing", "--min-score", "0", "--candidate-k", "4", "--folds", "3", "--slice", "nlp", "nlp", "--slice", "second", "bayes-2"]))
     slices = report["grouped_cv"]["slices"]
     assert slices["nlp"]["queries"] == 2 and slices["nlp"]["groups"] == 1
     assert slices["not_nlp"]["queries"] == 3
+    assert slices["second"]["queries"] == 1  # matched by query ID, not group
     assert crossval.parse_args(["--splits", "x"]).slice == [["finance", "finance-"]]

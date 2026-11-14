@@ -1,0 +1,129 @@
+{
+  "artifacts": {
+    "images": [
+      "us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training:20261114-000416-b1af1ed"
+    ]
+  },
+  "createTime": "2026-11-14T00:04:28.070803019Z",
+  "finishTime": "2026-11-14T00:05:46.747611Z",
+  "id": "e6b0aeb1-1ef6-4be6-ae39-41b1d56581e1",
+  "images": [
+    "us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training:20261114-000416-b1af1ed"
+  ],
+  "logUrl": "https://console.cloud.google.com/cloud-build/builds;region=us-central1/e6b0aeb1-1ef6-4be6-ae39-41b1d56581e1?project=629812124305",
+  "name": "projects/629812124305/locations/us-central1/builds/e6b0aeb1-1ef6-4be6-ae39-41b1d56581e1",
+  "options": {
+    "logging": "CLOUD_LOGGING_ONLY",
+    "pool": {},
+    "workerRelease": "legacy"
+  },
+  "projectId": "macro-truck-514502-n9",
+  "queueTtl": "3600s",
+  "results": {
+    "buildStepImages": [
+      "sha256:fbc05705e6f24467e40ae8a4097ab9b8fae1116551f838fa2c55f4367427fc36"
+    ],
+    "buildStepOutputs": [
+      ""
+    ],
+    "images": [
+      {
+        "artifactRegistryPackage": "projects/macro-truck-514502-n9/locations/us-central1/repositories/wayfind/packages/training/versions/sha256:77c2d509559dcdf8c06efe65487778feee3b4ed2c811e5926822c80e5eb587e6",
+        "digest": "sha256:77c2d509559dcdf8c06efe65487778feee3b4ed2c811e5926822c80e5eb587e6",
+        "name": "us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training:20261114-000416-b1af1ed",
+        "pushTiming": {
+          "endTime": "2026-11-14T00:05:46.419551279Z",
+          "startTime": "2026-11-14T00:05:10.723070662Z"
+        }
+      }
+    ],
+    "resourceUsage": {
+      "averageCpuUtilization": 0.64601964,
+      "averageMemoryUtilization": 0.0864415,
+      "peakCpuUtilization": 0.9950495,
+      "peakMemoryUtilization": 0.107690915,
+      "totalCpuDuration": "97.740s"
+    }
+  },
+  "serviceAccount": "projects/macro-truck-514502-n9/serviceAccounts/wayfind-build@macro-truck-514502-n9.iam.gserviceaccount.com",
+  "source": {
+    "storageSource": {
+      "bucket": "macro-truck-514502-n9-wayfind",
+      "generation": "1794614667829797",
+      "object": "build-source/1794614667.467644-492931b4f3414a70bf50e9e11d7eb973.tgz"
+    }
+  },
+  "sourceProvenance": {
+    "fileHashes": {
+      "gs://macro-truck-514502-n9-wayfind/build-source/1794614667.467644-492931b4f3414a70bf50e9e11d7eb973.tgz#1794614667829797": {
+        "fileHash": [
+          {
+            "type": "MD5",
+            "value": "1Jh7_i0BWLjx74TASgYfKQ=="
+          },
+          {
+            "type": "SHA256",
+            "value": "NEywDUdqJb5YSmj98M5wQmISCVeiSCPiwEyTXJC53yM="
+          }
+        ]
+      }
+    },
+    "resolvedStorageSource": {
+      "bucket": "macro-truck-514502-n9-wayfind",
+      "generation": "1794614667829797",
+      "object": "build-source/1794614667.467644-492931b4f3414a70bf50e9e11d7eb973.tgz"
+    }
+  },
+  "startTime": "2026-11-14T00:04:28.853637969Z",
+  "status": "SUCCESS",
+  "steps": [
+    {
+      "args": [
+        "build",
+        "-f",
+        "src/model-training/Dockerfile",
+        "--build-arg",
+        "GIT_COMMIT=b1af1ed7c02b213484fd0939844ddf8f66562f37",
+        "--build-arg",
+        "GIT_DIRTY=0",
+        "-t",
+        "us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training:20261114-000416-b1af1ed",
+        "."
+      ],
+      "name": "gcr.io/cloud-builders/docker",
+      "pullTiming": {
+        "endTime": "2026-11-14T00:04:33.299878471Z",
+        "startTime": "2026-11-14T00:04:33.289627643Z"
+      },
+      "status": "SUCCESS",
+      "timing": {
+        "endTime": "2026-11-14T00:05:10.689754299Z",
+        "startTime": "2026-11-14T00:04:33.289627643Z"
+      }
+    }
+  ],
+  "substitutions": {
+    "_GIT_COMMIT": "b1af1ed7c02b213484fd0939844ddf8f66562f37",
+    "_GIT_DIRTY": "0",
+    "_IMAGE": "us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training:20261114-000416-b1af1ed"
+  },
+  "timeout": "1800s",
+  "timing": {
+    "BUILD": {
+      "endTime": "2026-11-14T00:05:10.722841949Z",
+      "startTime": "2026-11-14T00:04:32.635962979Z"
+    },
+    "FETCHSOURCE": {
+      "endTime": "2026-11-14T00:04:32.635632900Z",
+      "startTime": "2026-11-14T00:04:29.514784623Z"
+    },
+    "PUSH": {
+      "endTime": "2026-11-14T00:05:46.422786304Z",
+      "startTime": "2026-11-14T00:05:10.723056163Z"
+    },
+    "STORAGE_SOURCE": {
+      "endTime": "2026-11-14T00:04:32.635632900Z",
+      "startTime": "2026-11-14T00:04:29.514784623Z"
+    }
+  }
+}

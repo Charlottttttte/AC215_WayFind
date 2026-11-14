@@ -70,12 +70,14 @@ def crossval(args: argparse.Namespace) -> dict:
                                      args.k, args.candidate_k, args.seed)["per_query"]
     slices = {}
     for name, prefix in args.slice:
-        inside = [row for row in held_out if row["group"].startswith(prefix)]
+        # A query belongs to the slice if its ID or its scenario group starts with the prefix
+        # (e.g. finance-econometrics-1 sits in the stat-inference group).
+        member = lambda row: row["query_id"].startswith(prefix) or row["group"].startswith(prefix)
+        inside = [row for row in held_out if member(row)]
         if inside:
-            slices[name] = {"group_prefix": prefix, "groups": len({row["group"] for row in inside}),
+            slices[name] = {"prefix": prefix, "groups": len({row["group"] for row in inside}),
                             **summarize(inside, args.k, args.seed)}
-            slices[f"not_{name}"] = summarize([row for row in held_out if not row["group"].startswith(prefix)],
-                                              args.k, args.seed)
+            slices[f"not_{name}"] = summarize([row for row in held_out if not member(row)], args.k, args.seed)
     return {
         "label_dataset_version": manifest["dataset_version"],
         "embedding_model": workspace.embedder.name,
@@ -103,8 +105,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--l2", type=float, default=0.1)
     parser.add_argument("--unjudged-weight", type=float, default=0.25)
     parser.add_argument("--folds", type=int, default=5)
-    parser.add_argument("--slice", nargs=2, action="append", metavar=("NAME", "GROUP_PREFIX"),
-                        help="also report held-out queries whose scenario group starts with GROUP_PREFIX "
+    parser.add_argument("--slice", nargs=2, action="append", metavar=("NAME", "PREFIX"),
+                        help="also report held-out queries whose ID or scenario group starts with PREFIX "
                              "(default: finance finance-)")
     parser.add_argument("--seed", type=int, default=215)
     parser.add_argument("--out", type=Path)

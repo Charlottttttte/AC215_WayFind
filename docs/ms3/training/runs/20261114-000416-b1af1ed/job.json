@@ -1,0 +1,62 @@
+{
+  "createTime": "2026-11-14T00:05:52.709442Z",
+  "displayName": "wayfind-ranker-20261114-000416-b1af1ed",
+  "endTime": "2026-11-14T00:38:32Z",
+  "jobSpec": {
+    "serviceAccount": "wayfind-training@macro-truck-514502-n9.iam.gserviceaccount.com",
+    "workerPoolSpecs": [
+      {
+        "containerSpec": {
+          "args": [
+            "wayfind_training.train",
+            "--splits",
+            "/gcs/macro-truck-514502-n9-wayfind/data/ms3-labels-v0.2/splits",
+            "--courses",
+            "/gcs/macro-truck-514502-n9-wayfind/data/ms3-labels-v0.2/courses/catalog.csv",
+            "--out",
+            "/tmp/wayfind-run",
+            "--export-dir",
+            "/gcs/macro-truck-514502-n9-wayfind/models/20261114-000416-b1af1ed",
+            "--run-name",
+            "vertex-20261114-000416-b1af1ed"
+          ],
+          "env": [
+            {
+              "name": "WANDB_PROJECT",
+              "value": "wayfind-ranker"
+            },
+            {
+              "name": "WANDB_RUN_GROUP",
+              "value": "vertex"
+            },
+            {
+              "name": "WANDB_ENTITY",
+              "value": "shravya29munugala-brown-university"
+            },
+            {
+              "name": "WANDB_BASE_URL",
+              "value": "https://api.forge.coreweave.com"
+            },
+            {
+              "name": "WANDB_API_KEY_SECRET",
+              "value": "projects/macro-truck-514502-n9/secrets/wandb-api-key/versions/latest"
+            }
+          ],
+          "imageUri": "us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:77c2d509559dcdf8c06efe65487778feee3b4ed2c811e5926822c80e5eb587e6"
+        },
+        "diskSpec": {
+          "bootDiskSizeGb": 100,
+          "bootDiskType": "pd-ssd"
+        },
+        "machineSpec": {
+          "machineType": "n1-standard-4"
+        },
+        "replicaCount": "1"
+      }
+    ]
+  },
+  "name": "projects/629812124305/locations/us-central1/customJobs/6099670849646755840",
+  "startTime": "2026-11-14T00:13:51Z",
+  "state": "JOB_STATE_SUCCEEDED",
+  "updateTime": "2026-11-14T00:38:56.288141Z"
+}
