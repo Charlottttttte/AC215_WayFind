@@ -29,11 +29,11 @@ See [API integration and current evidence](docs/ms3/api-integration.md),
 [the demo runbook](docs/ms3/api-demo.md),
 [training and W&B/Vertex evidence](docs/ms3/training/README.md), and
 [Cloud Run redeployment](src/deployment/README.md).
-The team's recorded expanded-catalog Vertex and Cloud Run results are in
-[the expanded deployment run](docs/ms3/runs/20261114-023537-adf364/).
-The institution-aware loader/API/UI update is verified locally; those saved cloud
-results predate this update. Rebuild and redeploy the image to expose its new
-response fields on Cloud Run.
+The institution-aware API is deployed privately on Cloud Run revision
+`wayfind-api-00005-zvz`, with the 505-course catalog and pinned v0.2 model.
+[The current deployment record](docs/ms3/runs/20261114-053848-18c53f/) retains the
+build, source hashes, authenticated search, canonical identity check and matching
+request log. The TF has service-only invocation permission; see the submission guide.
 
 Cards show the institution and catalog code; retrieval and the shortlist use
 `canonical_course_id` to distinguish schools. The v0.2 embedding text, catalog

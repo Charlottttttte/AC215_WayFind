@@ -78,7 +78,7 @@ The training team's broader evaluation and limitations remain in
 
 ![Live financial econometrics card with school and model](screenshots/expanded-economics.png)
 
-![Saved courses retain institution and source/model provenance](screenshots/expanded-shortlist.png)
+![Saved courses retain institution and source/model provenance](screenshots/shortlist-without-flair.png)
 
 The result cards now use plain-language verification notices. Source identifier
 flags remain in API metadata, not student warnings. The original shortlist is
@@ -96,7 +96,15 @@ python3 src/frontend-app/scripts/smoke_expanded_catalog.py \
   --output artifacts/expanded-catalog-smoke.json
 ```
 
-This change was verified locally, not redeployed to Cloud Run. Cloud images bake
-their index: rebuild the full deployment image with this source, then run the
-normal authenticated smoke/log verification to publish the new identity fields.
-Previously recorded team cloud evidence remains historical and was not overwritten.
+## Verified on Cloud Run
+
+The published integration commit `5a6f27ac1232308ac6fe83fcbe8ba79721210e9b`
+was built and deployed to `wayfind-api-00005-zvz` with 100% traffic.
+[The new run](runs/20261114-053848-18c53f/) includes the immutable image digest, allowlisted
+source checksums, authenticated trained search, request-correlated logs and
+canonical identity assertions. Earlier team evidence remains historical.
+
+The service is private. The TF has service-only invocation permission; this is
+policy verification rather than impersonation or a test of their own login.
+[Fresh local test evidence](evidence/expanded-submission/validation.json) records
+all 171 passing tests and three frontend-proxy real-model searches.

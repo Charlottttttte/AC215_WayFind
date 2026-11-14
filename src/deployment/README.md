@@ -9,13 +9,15 @@ passes the real trained-model smoke; see [current integration evidence](../../do
 model version and file hash, and verifies request-correlated Cloud Logging events.
 An authorized operator can run `PROJECT_ID=ac215-508223 bash src/deployment/deploy.sh`
 from the integrated repository root. No cross-project training-bucket permission
-is needed. Existing service IAM is retained; this integration grants no access.
+is needed. The deployment script retains existing service IAM. The authorized
+submission preparation separately granted the TF service invocation; see below.
 
-The trained pipeline artifact passed authenticated search and matching Cloud
-Logging verification on revision `wayfind-api-00003-vmj` in `ac215-508223`. See
-[the current submission guide](../../docs/ms3/submission.md) and retained raw run
-records. Earlier 403 checks are historical. The older evidence and notes below
-describe Tavish's baseline deployment.
+The expanded-catalog native model passed authenticated search and matching Cloud
+Logging verification on revision `wayfind-api-00005-zvz` in `ac215-508223`, with
+100% traffic. The [current run](../../docs/ms3/runs/20261114-053848-18c53f/) also
+verifies canonical IDs, readable codes, institutions and offering IDs.
+See [the current submission guide](../../docs/ms3/submission.md).
+Earlier 403 checks and deployment records below are historical.
 
 # Cloud Run deployment
 
@@ -104,7 +106,10 @@ The reviewer signs into gcloud as that account and runs the smoke script with
 the supplied URL. A normal browser visit does not supply the required identity
 token. If reviewers need logs, grant `roles/logging.viewer` separately at project
 level; it permits reading project logs, not only this service's logs. Organization
-policies may restrict external accounts. No staff access has been granted here.
+policies may restrict external accounts. For this submission,
+`yuantang@g.harvard.edu` was granted service-level `roles/run.invoker`; no project
+administration or log-reading role was added. Policy verification does not
+impersonate the reviewer or prove their own login succeeds.
 
 ## Logs and fresh-revision check
 

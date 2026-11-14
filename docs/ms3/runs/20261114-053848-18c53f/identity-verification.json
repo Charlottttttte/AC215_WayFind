@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "cloud_revision": "wayfind-api-00005-zvz",
+  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "canonical_identity_verified": true,
+  "result_courses": [
+    {
+      "course_id": "mit:15.425",
+      "subject_catalog": "15.425",
+      "school": "Massachusetts Institute of Technology",
+      "offering_ids": [
+        "mit:15.425|"
+      ]
+    },
+    {
+      "course_id": "brown:ECON 1780",
+      "subject_catalog": "ECON 1780",
+      "school": "Brown University",
+      "offering_ids": [
+        "brown:ECON 1780|"
+      ]
+    },
+    {
+      "course_id": "mit:15.434",
+      "subject_catalog": "15.434",
+      "school": "Massachusetts Institute of Technology",
+      "offering_ids": [
+        "mit:15.434|"
+      ]
+    }
+  ]
+}
