@@ -102,6 +102,54 @@ For deployment (Tavish): set `WAYFIND_DATA_PATH` to `data/serving-catalog/catalo
 in `src/model-deploy/artifacts/`, both together. I left `src/model-deploy/` unchanged, because the new model
 refuses to load against the old 36-course CSV that the current deployment still uses.
 
+### Feature ablation: which signals help?
+
+The reranker combines five signals. To see which ones matter, [`wayfind_training.ablation`](../../../src/model-training/wayfind_training/ablation.py)
+retrains it with features removed and scores each variant the same way as above: L2 chosen on validation,
+grouped CV over train + validation (with the finance slice), and the official test split. A removed feature gets
+weight 0 in an otherwise normal model file, so every variant goes through the same loader and reranker the API
+uses. Commit `ce6f069` (clean), labels v0.2, W&B run
+[`4h61ls91`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/4h61ls91)
+(table `ablation`). Full numbers are in [ablation_report.json](ablation_report.json).
+
+![Feature ablation chart](../screenshots/ablation-chart.png)
+
+| Variant | All queries, CV Δ | Finance, CV Δ | Test Δ | Test Hit@5 |
+|---|---|---|---|---|
+| All five (current model) | +0.053 [+0.019, +0.094] | **+0.108** [+0.003, +0.187] | −0.029 | 0.818 |
+| No keyword signals (`lex_title`, `lex_doc`) | +0.009 | +0.074 | −0.024 | 0.818 |
+| Without original search score (`chunk_cos`) | +0.041 | +0.080 | −0.071 | 0.818 |
+| **Without title match (`title_cos`)** | **+0.065** [+0.036, +0.101] | +0.095 | **+0.021** [−0.016, +0.056] | **0.909** |
+| Without full-description match (`doc_cos`) | +0.041 | +0.109 | −0.026 | 0.818 |
+| Without title keywords (`lex_title`) | +0.040 | +0.090 | −0.037 | 0.818 |
+| Without description keywords (`lex_doc`) | +0.021 | +0.089 | −0.047 | 0.818 |
+| Original search score + title match only | −0.003 | +0.037 | −0.037 | 0.818 |
+| Original search score only | **0.000** | **0.000** | **0.000** | 0.909 |
+
+Δ is the NDCG@5 change vs the original search; brackets are 95% group-bootstrap intervals.
+
+What it shows:
+
+- **The setup is sound.** Reordering by the original search score alone reproduces the baseline exactly
+  (Δ = 0 everywhere), as it must.
+- **The keyword signals carry the gain**, the description keywords (`lex_doc`) most of all. Without both keyword
+  signals the overall CV gain falls from +0.053 to +0.009, and without `lex_doc` alone to +0.021. My earlier guess
+  (that the keyword features caused the test-set mistakes) was wrong.
+- **Embedding similarity alone adds nothing.** Search score + title match is no better than the baseline (−0.003).
+  The extra embeddings help only together with the description and keyword signals.
+- **The title match is redundant or slightly harmful.** Without it, the reranker is better on all held-out queries
+  (+0.065), close on finance (+0.095 vs +0.108), and the only variant that beats the original search on the
+  official test (+0.021, Hit@5 back to 0.909). Titles are short, so a title that shares one broad word with the
+  question ("AI", "economics") can get a high similarity. That fits the test errors above, where new MIT/Brown
+  courses with broad titles moved up.
+- **This doesn't replace the current model.** Validation selection would still have kept all five features
+  (validation NDCG@5 0.748 vs 0.739 without the title match), and this variant was singled out *after* seeing test
+  numbers, so its test score is optimistic. It's the most promising next step: drop `title_cos`, then confirm
+  with new labels or a fresh held-out set.
+
+Run it: `PYTHONPATH=../api-service uv run python -m wayfind_training.ablation --splits /tmp/wayfind-splits --courses ../../data/serving-catalog/catalog.csv --out /tmp/ablation`
+(from `src/model-training`, about 35 min on a laptop). Chart: `src/model-training/scripts/ablation_chart.py`.
+
 ## First model: Harvard-only catalog (labels v0.1)
 
 ### Recorded Vertex AI run

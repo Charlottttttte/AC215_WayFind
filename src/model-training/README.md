@@ -90,6 +90,9 @@ Grouped cross-validation over train + validation (a second check besides the sma
 `PYTHONPATH=../api-service uv run python -m wayfind_training.crossval --splits /tmp/wayfind-splits --courses ../../data/serving-catalog/catalog.csv --l2 0.01 --out /tmp/crossval.json`.
 It also reports a `finance` slice (queries whose ID or scenario starts with `finance-`; change it with `--slice NAME PREFIX`).
 
+Feature ablation (which of the five features help; see the [evidence page](../../docs/ms3/training/README.md#feature-ablation-which-signals-help)):
+`PYTHONPATH=../api-service uv run python -m wayfind_training.ablation --splits /tmp/wayfind-splits --courses ../../data/serving-catalog/catalog.csv --out /tmp/ablation`.
+
 Tests (hashing embedder, offline, about 4 s): `uv run pytest --cov`. The shared loader's tests are
 in `src/api-service/tests/test_ranker.py`.
 
