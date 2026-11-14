@@ -1,5 +1,15 @@
 # WayFind — AC215
 
+## Partial degree-plan validation (local implementation)
+
+`GET /api/plan/rules` and `POST /api/plan/validate` expose a deterministic,
+versioned Harvard Data Science SM non-thesis combination checker. It reports
+named-category gaps, duplicate equivalents, declared credits and known grade/level
+constraints. Elective eligibility, cohort applicability and approvals remain
+explicitly unknown; this is not degree certification or automatic planning.
+See [examples, tests and scope](docs/ms3/degree-validator.md). This addition has
+not been deployed by the implementation task; cloud evidence below predates it.
+
 ## MS3: trained-model API integration
 
 The local app now retrieves 20 candidates with MiniLM/Chroma, invokes Shravya's
