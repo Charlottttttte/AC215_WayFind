@@ -1,0 +1,140 @@
+{
+  "components": {
+    "comp-evaluate": {
+      "executorLabel": "exec-evaluate"
+    },
+    "comp-preprocess": {
+      "executorLabel": "exec-preprocess"
+    },
+    "comp-train": {
+      "executorLabel": "exec-train"
+    }
+  },
+  "deploymentSpec": {
+    "executors": {
+      "exec-evaluate": {
+        "container": {
+          "args": [
+            "--model",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/trained/model",
+            "--split",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/splits/test.jsonl",
+            "--courses",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/inputs/catalog.csv",
+            "--index-dir",
+            "/tmp/eval-index",
+            "--out",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/evaluation_report.json"
+          ],
+          "command": [
+            "/app/.venv/bin/python",
+            "-m",
+            "wayfind_training.evaluate"
+          ],
+          "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:dfd9f6ef3011e5edc6224b8489a0ba65ed2a59bd8702b280dce203c7af1532bb",
+          "resources": {
+            "cpuLimit": 4.0,
+            "memoryLimit": 17.179869184,
+            "resourceCpuLimit": "4",
+            "resourceMemoryLimit": "16Gi"
+          }
+        }
+      },
+      "exec-preprocess": {
+        "container": {
+          "args": [
+            "--labels",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/inputs/labels.csv",
+            "--courses",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/inputs/catalog.csv",
+            "--out",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/splits",
+            "--dataset-version",
+            "ms3-labels-v0.2"
+          ],
+          "command": [
+            "python",
+            "/app/preprocess.py"
+          ],
+          "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/preprocess@sha256:21150c96be1bf196a97b9e547f6cf9835eb2a286de9e52082c1777cece2435ed"
+        }
+      },
+      "exec-train": {
+        "container": {
+          "args": [
+            "--splits",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/splits",
+            "--courses",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/inputs/catalog.csv",
+            "--out",
+            "/tmp/train",
+            "--export-dir",
+            "/gcs/ac215-508223-wayfind/pipeline-runs/wayfind-20261114-015051-86602aa-8383/trained"
+          ],
+          "command": [
+            "/app/.venv/bin/python",
+            "-m",
+            "wayfind_training.train"
+          ],
+          "image": "us-central1-docker.pkg.dev/ac215-508223/wayfind/training@sha256:dfd9f6ef3011e5edc6224b8489a0ba65ed2a59bd8702b280dce203c7af1532bb",
+          "resources": {
+            "cpuLimit": 4.0,
+            "memoryLimit": 17.179869184,
+            "resourceCpuLimit": "4",
+            "resourceMemoryLimit": "16Gi"
+          }
+        }
+      }
+    }
+  },
+  "pipelineInfo": {
+    "name": "wayfind-ms3"
+  },
+  "root": {
+    "dag": {
+      "tasks": {
+        "evaluate": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-evaluate"
+          },
+          "dependentTasks": [
+            "train"
+          ],
+          "taskInfo": {
+            "name": "evaluate"
+          }
+        },
+        "preprocess": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-preprocess"
+          },
+          "taskInfo": {
+            "name": "preprocess"
+          }
+        },
+        "train": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-train"
+          },
+          "dependentTasks": [
+            "preprocess"
+          ],
+          "taskInfo": {
+            "name": "train"
+          }
+        }
+      }
+    }
+  },
+  "schemaVersion": "2.1.0",
+  "sdkVersion": "kfp-2.18.0"
+}
