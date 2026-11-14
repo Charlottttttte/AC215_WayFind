@@ -15,7 +15,7 @@ services:
       data-collector:
         condition: service_completed_successfully
     environment:
-      WAYFIND_DATA_PATH: /data/scraped_sheet1.csv
+      WAYFIND_DATA_PATH: /data/catalog.csv
       WAYFIND_INDEX_DIR: /index
     volumes:
       - course_data:/data:ro
@@ -27,7 +27,7 @@ services:
       data-processor:
         condition: service_completed_successfully
     environment:
-      WAYFIND_DATA_PATH: /data/scraped_sheet1.csv
+      WAYFIND_DATA_PATH: /data/catalog.csv
       WAYFIND_INDEX_DIR: /index
       WAYFIND_RANKER_PATH: /models/ranker.json
       WAYFIND_RANKER_REQUIRED: "true"

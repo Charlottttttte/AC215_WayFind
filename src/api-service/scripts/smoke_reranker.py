@@ -27,7 +27,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def check(url: str, *, expected_ranker_version: str | None = None, allow_baseline: bool = False,
           expected_dataset_version: str | None = None, expected_artifact_sha256: str | None = None,
-          token: str | None = None) -> dict:
+          token: str | None = None, query: str = QUERY) -> dict:
     report = {"recorded_at_utc": datetime.now(timezone.utc).isoformat(), "url": url,
               "verification": "embedding_only" if allow_baseline else "ranked_api",
               "expected_ranker_version": expected_ranker_version, "success": False}
@@ -80,7 +80,7 @@ def check(url: str, *, expected_ranker_version: str | None = None, allow_baselin
         if expected_artifact_sha256:
             require(health.get("ranker_artifact_sha256") == expected_artifact_sha256, "Unexpected ranker artifact digest")
         request_id = "ms3-smoke-" + uuid.uuid4().hex
-        payload = {"query": QUERY, "top_k": 3}
+        payload = {"query": query, "top_k": 3}
         status, body, returned_id = request("/api/search", payload, request_id)
         report.update(request_id=request_id, response_request_id=returned_id, search_status=status, request=payload)
         require(status == 200 and isinstance(body, dict), "Search did not return a successful JSON response")
@@ -124,6 +124,7 @@ def main():
     mode.add_argument("--allow-baseline", action="store_true")
     parser.add_argument("--expected-dataset-version")
     parser.add_argument("--expected-artifact-sha256")
+    parser.add_argument("--query", default=QUERY)
     parser.add_argument("--authenticated", action="store_true", help="Use the active gcloud identity; never save its token")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -136,7 +137,7 @@ def main():
             parser.error("Could not obtain identity token. Install/sign in to gcloud with an account granted Cloud Run invoker access.")
     report = check(args.url, expected_ranker_version=args.expected_ranker_version,
                    allow_baseline=args.allow_baseline, expected_dataset_version=args.expected_dataset_version,
-                   expected_artifact_sha256=args.expected_artifact_sha256, token=token)
+                   expected_artifact_sha256=args.expected_artifact_sha256, token=token, query=args.query)
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(text, encoding="utf-8")

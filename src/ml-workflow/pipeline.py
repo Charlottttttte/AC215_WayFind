@@ -7,7 +7,7 @@ from kfp import compiler, dsl
 
 
 def make_pipeline(preprocess_image, training_image, root):
-    courses = f"{root}/inputs/scraped_sheet1.csv"
+    courses = f"{root}/inputs/catalog.csv"
     splits = f"{root}/splits"
     model_run = f"{root}/trained"
 
@@ -16,7 +16,7 @@ def make_pipeline(preprocess_image, training_image, root):
         return dsl.ContainerSpec(
             image=preprocess_image, command=["python", "/app/preprocess.py"],
             args=["--labels", f"{root}/inputs/labels.csv", "--courses", courses,
-                  "--out", splits, "--dataset-version", "ms3-labels-v0.1"],
+                  "--out", splits, "--dataset-version", "ms3-labels-v0.2"],
         )
 
     @dsl.container_component

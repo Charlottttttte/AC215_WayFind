@@ -8,13 +8,13 @@ mkdir -p "$EVIDENCE"
 # Stage only required build inputs. Do not upload arbitrary local files or secrets.
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-mkdir -p "$STAGE/src/api-service" "$STAGE/src/data-collector/scripts" "$STAGE/src/deployment" "$STAGE/src/model-deploy/artifacts" "$STAGE/data"
+mkdir -p "$STAGE/src/api-service" "$STAGE/src/data-collector/scripts" "$STAGE/src/deployment" "$STAGE/src/model-deploy/artifacts" "$STAGE/data/serving-catalog"
 cp "$REPO_ROOT/src/api-service/pyproject.toml" "$REPO_ROOT/src/api-service/uv.lock" "$STAGE/src/api-service/"
 cp -R "$REPO_ROOT/src/api-service/wayfind_retrieval" "$STAGE/src/api-service/"
 find "$STAGE" -type d -name __pycache__ -prune -exec rm -rf {} +
 cp "$REPO_ROOT/src/data-collector/scripts/prepare_snapshot.py" "$STAGE/src/data-collector/scripts/"
 cp "$DEPLOY_DIR/Dockerfile" "$STAGE/src/deployment/"
-cp "$REPO_ROOT/data/scraped_sheet1.csv" "$STAGE/data/"
+cp "$REPO_ROOT/data/serving-catalog/catalog.csv" "$STAGE/data/serving-catalog/"
 cp "$REPO_ROOT/src/model-deploy/artifacts/ranker.json" "$STAGE/src/model-deploy/artifacts/"
 MODEL_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model_version"])' "$STAGE/src/model-deploy/artifacts/ranker.json")"
 ARTIFACT_SHA256="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STAGE/src/model-deploy/artifacts/ranker.json")"
@@ -43,7 +43,7 @@ gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGIO
 URL="$(gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" --format='value(status.url)')"
 printf '%s\n' "$URL" > "$EVIDENCE/url.txt"
 python3 "$REPO_ROOT/src/api-service/scripts/smoke_reranker.py" --url "$URL" --authenticated \
-  --expected-ranker-version "$MODEL_VERSION" --expected-dataset-version "$COURSE_VERSION" \
+  --query "I want courses on corporate finance and valuation" --expected-ranker-version "$MODEL_VERSION" --expected-dataset-version "$COURSE_VERSION" \
   --expected-artifact-sha256 "$ARTIFACT_SHA256" --output "$EVIDENCE/smoke.json"
 REQUEST_ID="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["request_id"])' "$EVIDENCE/smoke.json")"
 LOG_VERIFIED=false
