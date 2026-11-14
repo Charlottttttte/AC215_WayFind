@@ -62,7 +62,8 @@ def sentence_windows(text: str, max_words: int) -> list[str]:
 
 def course_header(course: Course) -> str:
     area = f" ({course.requirement_area})" if course.requirement_area else ""
-    return f"{course.course_id}: {course.title}{area}."
+    # IDs distinguish institutions; the embedding text stays identical to v0.2 training.
+    return f"{course.subject_catalog or course.course_id}: {course.title}{area}."
 
 
 def chunk_course(course: Course, max_words: int = 120) -> list[Chunk]:

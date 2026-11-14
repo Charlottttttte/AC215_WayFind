@@ -6,7 +6,12 @@ checked November 11, 2026 at template tree
 `f088790ec14093b6aac82b9e51f380a3f9cdda39`.
 Matching the structure alone does not establish cloud execution or acceptance.
 
-**November 12 integration:** the default app now requires the actual Vertex
+**Current expanded-catalog integration:** The app uses 505 school-qualified
+courses, the pinned v0.2 ranker, index schema version 2 and institution-aware
+cards/shortlist. See [the submission guide](submission.md) for current model and
+deployment evidence. The historical checks below describe earlier snapshots.
+
+**November 12 integration (historical):** the default app now requires the actual Vertex
 ranker, with code from the merged training/deployment PRs. See
 [the current API integration and evidence](api-integration.md). November 11
 verification below records the earlier baseline-only layout run.
@@ -125,7 +130,8 @@ directory via `WAYFIND_RANKER_DIR`. `WAYFIND_RANKER_FACTORY` is optional and use
 only for the legacy generic-manifest adapter path. Local model serving, training
 code, the Vertex pipeline and the Cloud Run package are now integrated. See
 [the current Git/data/cloud status](nov12-team-update.md) for remote acceptance
-and the separate, not-yet-indexed finance catalog.
+for the historical handoff. The expanded finance catalog is now indexed;
+current verification is in [the integration record](expanded-catalog-integration.md).
 
 ## Historical layout verification (before native ranker integration)
 

@@ -6,7 +6,7 @@ The local app now retrieves 20 candidates with MiniLM/Chroma, invokes Shravya's
 trained JSON reranker loaded once at startup, and returns course cards with their
 original context/sources and `model_version`. Default Compose requires the pinned
 PR #28 artifact `linear-ms3-labels-v0.2-641ab3db15` paired with
-`data/serving-catalog/catalog.csv` (505 searchable course codes). Model/data/threshold mismatches
+`data/serving-catalog/catalog.csv` (505 school-qualified courses). Model/data/threshold mismatches
 produce explicit 503 responses, with no silent baseline fallback. An explicit
 baseline override supports comparison.
 
@@ -29,16 +29,21 @@ See [API integration and current evidence](docs/ms3/api-integration.md),
 [the demo runbook](docs/ms3/api-demo.md),
 [training and W&B/Vertex evidence](docs/ms3/training/README.md), and
 [Cloud Run redeployment](src/deployment/README.md).
-The self-contained Cloud Run image passes a local trained-model smoke test.
-Brown's project invitation is now accepted. The exact pipeline model passed
-authenticated Cloud Run search and matching Cloud Logging verification on revision
-`wayfind-api-00003-vmj`. The integrated automated ML pipeline has supplied evidence of
-successful preprocessing, training and evaluation. The new finance catalog is
-not yet indexed or included in that model's training snapshot.
+The team's recorded expanded-catalog Vertex and Cloud Run results are in
+[the expanded deployment run](docs/ms3/runs/20261114-023537-adf364/).
+The institution-aware loader/API/UI update is verified locally; those saved cloud
+results predate this update. Rebuild and redeploy the image to expose its new
+response fields on Cloud Run.
 
-**Quality limitation:** held-out test NDCG@5 is 0.632 for the ranker versus 0.668
-for the baseline; labels are provisional LLM judgments. The API demonstrates
-trained-model predictions, not a proven relevance improvement.
+Cards show the institution and catalog code; retrieval and the shortlist use
+`canonical_course_id` to distinguish schools. The v0.2 embedding text, catalog
+bytes and model artifact are unchanged. See [expanded-catalog integration and
+verification](docs/ms3/expanded-catalog-integration.md).
+
+**Quality limitation:** the recorded v0.2 held-out test NDCG@5 is 0.608 for the
+ranker versus 0.638 for the baseline; labels are provisional LLM judgments.
+The targeted finance regressions verify specific searches and the integration,
+not a general improvement in recommendation quality.
 
 ## MS2 baseline (historical)
 

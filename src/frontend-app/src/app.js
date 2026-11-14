@@ -1,6 +1,6 @@
-import {buildRequest, normalizeResponse, searchCourses, rankingLabel} from './api.mjs';
+import {buildRequest, normalizeResponse, searchCourses, rankingLabel, courseNotices} from './api.mjs';
 import {mockSearch} from './mock.mjs';
-import {courseKey, toggleCourse} from './shortlist.mjs';
+import {courseKey, toggleCourse, courseLabel} from './shortlist.mjs';
 
 const $ = id => document.getElementById(id);
 const form = $('search-form');
@@ -44,15 +44,15 @@ function renderShortlist() {
     const row = element('article', '', 'saved-course');
     const heading = element('div', '', 'saved-heading');
     const title = element('div');
-    title.append(element('p', `${course.course_id}${synthetic ? ' · Synthetic sample' : ''}`, 'card-label'), element('h3', course.title));
+    title.append(element('p', `${courseLabel(course)}${synthetic ? ' · Synthetic sample' : ''}`, 'card-label'), element('h3', course.title));
     const remove = element('button', 'Remove', 'text-button');
     remove.type = 'button';
-    remove.setAttribute('aria-label', `Remove ${course.course_id} from shortlist`);
+    remove.setAttribute('aria-label', `Remove ${courseLabel(course)} from shortlist`);
     remove.addEventListener('click', () => {
       saved.delete(key);
       renderShortlist();
       updateSaveButtons();
-      $('shortlist-status').textContent = `${course.course_id} removed from your shortlist.`;
+      $('shortlist-status').textContent = `${courseLabel(course)} removed from your shortlist.`;
       $('shortlist-title').setAttribute('tabindex', '-1');
       $('shortlist-title').focus();
     });
@@ -66,7 +66,7 @@ function renderShortlist() {
 function renderCard(course, synthetic, datasetVersion, ranking = {}) {
   const card = element('article', '', 'course-card');
   const meta = element('div', '', 'course-meta');
-  meta.append(element('span', course.course_id), element('span', course.term || 'Term not provided'));
+  meta.append(element('span', courseLabel(course)), element('span', course.term || 'Term not provided'));
   card.append(meta, element('h3', course.title));
   if (synthetic) card.append(element('p', 'Synthetic sample · not a real course', 'sample-label'));
   if (course.requirement_area) card.append(element('p', `Catalog category: ${course.requirement_area}`, 'hint'));
@@ -75,17 +75,18 @@ function renderCard(course, synthetic, datasetVersion, ranking = {}) {
   context.open = true;
   context.append(element('summary', 'Read supporting course context'), element('blockquote', course.context || 'Supporting context was not provided by the search service.'));
   card.append(context, sourceLinks(course, synthetic), element('p', `Source retrieved: ${course.retrieved_at || 'Date not provided'}`, 'hint'));
-  if (course.missing_or_uncertain_fields.length) card.append(element('p', `Missing or uncertain: ${course.missing_or_uncertain_fields.join('; ')}`, 'uncertainty'));
+  const notices = courseNotices(course);
+  if (notices.length) card.append(element('p', notices.join(' '), 'uncertainty'));
   const save = element('button', 'Save course +', 'secondary-button save-course');
   save.type = 'button';
   save.dataset.courseKey = courseKey(course, synthetic);
-  save.setAttribute('aria-label', `Save or unsave ${course.course_id}`);
+  save.setAttribute('aria-label', `Save or unsave ${courseLabel(course)}`);
   save.addEventListener('click', () => {
     saved = toggleCourse(saved, course, synthetic, datasetVersion, ranking);
     const isSaved = saved.has(courseKey(course, synthetic));
     renderShortlist();
     updateSaveButtons();
-    $('shortlist-status').textContent = `${course.course_id} ${isSaved ? 'saved to' : 'removed from'} your shortlist${synthetic ? ' as a synthetic sample' : ''}.`;
+    $('shortlist-status').textContent = `${courseLabel(course)} ${isSaved ? 'saved to' : 'removed from'} your shortlist${synthetic ? ' as a synthetic sample' : ''}.`;
   });
   card.append(save);
   return card;

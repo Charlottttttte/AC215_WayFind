@@ -1,28 +1,47 @@
 # Milestone 3 submission guide
 
-This submission integrates the merged data, training, Cloud Run and Vertex
-pipeline work with Akshaya's API/frontend implementation. It follows the
-[MS3 component template](https://github.com/dlops-io/project-setup-template/tree/milestone3).
-Use the full commit hash on the repository's `milestone3` branch for Canvas;
-the course requires this branch, rather than a hash containing only the team PRs.
+This submission integrates the team's expanded catalog, trained model, automated
+Vertex pipeline and Cloud Run API with Akshaya's institution-aware serving and
+frontend. It follows the [MS3 component template](https://github.com/dlops-io/project-setup-template/tree/milestone3).
+Use the full current commit hash on the GitHub `milestone3` branch for Canvas.
 
 ## What changed since Milestone 2
 
-- The API loads the actual trained JSON reranker once, retrieves 20 MiniLM/Chroma
-  candidates at cosine threshold 0.25, and returns the model's ranked predictions.
-- Requests and responses are validated. Invalid inputs return 422; configured
-  model failures return explicit 503 responses instead of silently using a baseline.
-- The UI displays live cards, sources, model/data versions and a temporary
-  shortlist. Interests drive search by default; profile context is optional.
-  Direction options reflect the current catalog, with a custom option.
-- The component layout includes development containers, tests, indexing jobs,
-  a pinned model, training, deployment and the automated Vertex pipeline.
-- Cloud Run runs the exact pipeline artifact. Structured Cloud Logging records
-  request IDs, result IDs, model/data identity and latency without raw profiles.
+- Frozen MiniLM/Chroma retrieval proposes 20 candidates; the startup-loaded native
+  JSON reranker returns trained predictions. A configured model failure returns
+  explicit 503 responses rather than silently switching to embedding-only results.
+- The expanded serving catalog contains 527 offering rows, 505 canonical courses
+  from Harvard, MIT and Brown, and 541 indexed chunks. Seventeen indexed courses
+  lack descriptions and retain that uncertainty.
+- `course_id` and `canonical_course_id` preserve school-qualified identity;
+  `subject_catalog` is the readable course code. School, source identifier type,
+  offering IDs, supporting passages and source links survive loading and serving.
+- The UI shows institution-aware cards, plain-language verification notices,
+  optional finance/econometrics directions, model/data versions and a session
+  shortlist. Catalog-code identifier flags are retained in API metadata, not
+  shown as student warnings. There is no comparison/notes/download feature.
+- Training, W&B/Vertex evidence, a three-stage automated pipeline, Cloud Run
+  packaging, API tests, request IDs and structured Cloud Logging are integrated.
+
+## Pinned inputs
+
+| Input | Exact identity |
+| --- | --- |
+| Catalog | `data/serving-catalog/catalog.csv` |
+| Catalog version | `catalog-sha256-875a4d311718` |
+| Catalog SHA-256 | `828a72049065b0801396bb1c660fbf4ef5aa7a88579101495fcf4ce4e40f749e` |
+| Model | `src/model-deploy/artifacts/ranker.json` |
+| Model version | `linear-ms3-labels-v0.2-641ab3db15` |
+| Model SHA-256 | `61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8` |
+| Label version | `ms3-labels-v0.2` |
+
+The CSV, embedding text, five feature definitions and pinned weights are unchanged
+from the recorded v0.2 training handoff. Training and retrieval now preserve the
+same canonical IDs. Index schema version 2 rebuilds stale identity metadata.
 
 ## Reproduce the local application
 
-Requires Docker Engine/Desktop and Docker Compose. From a clean clone:
+Requires Docker Desktop/Engine and Compose. From a clean clone:
 
 ```sh
 git switch milestone3
@@ -31,90 +50,86 @@ docker compose up -d --build
 docker compose ps -a
 ```
 
-The collector and processor should exit 0; API and frontend should be healthy.
-Open <http://127.0.0.1:8080>, keep synthetic preview off, and search for Bayesian
-statistics. The cards should show source links and model
-`linear-ms3-labels-v0.1-e0c44f31f1`.
+The collector and processor exit 0; API and frontend become healthy. Open
+<http://127.0.0.1:8080>, leave synthetic preview off, and search
+`financial econometrics and time series`. Review Brown's Financial Econometrics
+and MIT's Time Series Analysis, then save a course to the ordinary shortlist.
 
 ```sh
+cd ..  # Return from src/ to the repository root.
 curl -fsS http://127.0.0.1:8080/api/search \
   -H 'Content-Type: application/json' \
-  -d '{"query":"Bayesian statistics","top_k":3}'
+  -d '{"query":"finance or econometrics","top_k":5}'
+python3 src/frontend-app/scripts/smoke_expanded_catalog.py \
+  --backend http://127.0.0.1:8000 --frontend http://127.0.0.1:8080 \
+  --output artifacts/expanded-catalog-smoke.json
 ```
 
-See [component setup and tests](repository-structure.md),
-[the API contract](../../src/frontend-app/API_CONTRACT.md), and
-[the demonstration steps](api-demo.md). API readiness is
-<http://127.0.0.1:8000/api/status>; interactive API docs are
-<http://127.0.0.1:8000/api/docs>. Local serving requires no cloud credentials.
+The Python smoke runs from the repository root. It checks three real-model finance/econometrics searches
+through the frontend proxy, canonical IDs, institutions and model/data identity.
+API readiness: <http://127.0.0.1:8000/api/status>; API docs:
+<http://127.0.0.1:8000/api/docs>. Local searches require no cloud credentials.
+See [component setup/tests](repository-structure.md),
+[the API contract](../../src/frontend-app/API_CONTRACT.md) and
+[the short demo](api-demo.md).
 
-## Training, workflow and evidence
+## Training, workflow, monitoring and evidence
 
-| MS3 requirement | Implementation and reproduction | Retained evidence |
+| MS3 requirement | Reproduce | Evidence |
 | --- | --- | --- |
-| Tracked serverless training | [Training instructions](../../src/model-training/README.md), including W&B and Vertex job configuration | [Training report and screenshots](training/README.md) |
-| Automated ML workflow | From a clean committed checkout in authorized Cloud Shell: `bash src/ml-workflow/run.sh`; see [workflow instructions](../../src/ml-workflow/README.md) | [Successful three-stage pipeline run](pipeline/runs/wayfind-20261112-201414-6f87975-5258/job.json) |
-| Deployed trained API | `PROJECT_ID=ac215-508223 bash src/deployment/deploy.sh`; see [deployment configuration](../../src/deployment/README.md) | [Cloud acceptance](evidence/nov12-upstream-update/cloud-acceptance.json) and screenshot below |
-| Monitoring | Cloud Logging filter: `resource.type="cloud_run_revision" resource.labels.service_name="wayfind-api"`; correlate `request_id`, model/artifact and result IDs | [Observed matching search event](evidence/nov12-upstream-update/cloud-acceptance.json) |
-| Documented, tested API | [API integration and endpoints](api-integration.md), [request/response contract](../../src/frontend-app/API_CONTRACT.md) | [Final backend tests](evidence/submission/backend-tests.log), [frontend tests](evidence/submission/frontend-tests.log), [deployment checks](evidence/submission/deployment-tests.log) |
+| Tracked serverless training | [Training instructions](../../src/model-training/README.md), including W&B and Vertex configuration | [v0.2 run, screenshots and evaluation](training/README.md) |
+| Automated ML workflow | `bash src/ml-workflow/run.sh` from an authenticated clean committed checkout; [workflow guide](../../src/ml-workflow/README.md) | [Successful expanded-catalog pipeline](pipeline/runs/wayfind-20261114-015051-86602aa-8383/job.json) |
+| Deployed trained API | `PROJECT_ID=ac215-508223 bash src/deployment/deploy.sh`; [deployment guide](../../src/deployment/README.md) | Latest retained deployment is described below |
+| Monitoring | Cloud Logging filter `resource.type="cloud_run_revision" resource.labels.service_name="wayfind-api"`; match request ID, model, artifact hash and result IDs | Deployment run `logs.json` and `log-verification.json` |
+| Documented/tested API | [Contract](../../src/frontend-app/API_CONTRACT.md), [integration](expanded-catalog-integration.md) | [Expanded-catalog live responses](expanded-catalog-smoke.json), test evidence and screenshots |
 
-The workflow stages committed `HEAD`, not uncommitted edits. Training/pipeline
-reruns create billable cloud jobs. Existing successful run records are retained;
-the submission checks do not launch another training run.
+The pipeline stages committed `HEAD`, not uncommitted changes. Existing successful
+training and pipeline evidence is retained; a new training run is not necessary
+for the identity/UI integration. Rerunning the pipeline launches billable jobs.
+The v0.2 model artifact came from the training handoff; this update does not claim
+to have retrained or improved it.
 
-## Access the private deployed API
+## Private Cloud Run API and reviewer access
 
 - Project: `ac215-508223`; region: `us-central1`; service: `wayfind-api`.
 - URL: <https://wayfind-api-ploiejf4oq-uc.a.run.app>.
-- Verified trained revision: `wayfind-api-00003-vmj`.
-- Verified authorized demo identity supplied by Akshaya:
-  `akshaya_jayakanth@brown.edu`.
+- Previous expanded-catalog deployment: `wayfind-api-00004-pch`, with
+  [successful trained search](runs/20261114-023537-adf364/smoke.json) and
+  [correlated logs](runs/20261114-023537-adf364/log-verification.json).
+- That recorded deployment predates canonical identity schema version 2. A new
+  deployment verification record will identify the updated serving revision.
+- Reviewer access must be checked for the TF's actual Google account. The
+  developer's Brown-account success does not establish teaching-staff access.
 
-In Cloud Shell signed in with that authorized account, from the repository root:
+An authorized reviewer signs into Cloud Shell with their own account and runs:
 
 ```sh
 python3 src/api-service/scripts/smoke_reranker.py \
-  --url https://wayfind-api-ploiejf4oq-uc.a.run.app \
-  --authenticated \
-  --expected-ranker-version linear-ms3-labels-v0.1-e0c44f31f1 \
-  --expected-dataset-version sha256-09fc6649582f \
-  --expected-artifact-sha256 e89ee2e5006fcb46e97859c8f8cc38ded3bda31c9227109f91fbd5030771ded2 \
+  --url https://wayfind-api-ploiejf4oq-uc.a.run.app --authenticated \
+  --expected-ranker-version linear-ms3-labels-v0.2-641ab3db15 \
+  --expected-dataset-version catalog-sha256-875a4d311718 \
+  --expected-artifact-sha256 61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8 \
   --output /tmp/wayfind-ms3-review.json
 ```
 
-Tokens are obtained at runtime and are not written to the evidence. A normal
-browser navigation has no Cloud Run identity token. The local frontend uses its
-local API; it is not hosted or configured to authenticate to this private cloud
-service. A TF testing with a different Google identity needs Cloud Run invoker
-access arranged with the project owner. That separate identity has not been
-provided or verified; the Brown account's successful access does not prove it.
+The script obtains an identity token at runtime without saving it. A normal
+browser navigation has no Cloud Run identity token. The frontend is a local
+application talking to its local API; frontend hosting is not added here.
+Reviewers need service-level invocation, not project administration.
 
-![Trained Cloud Run request and matching log verification](evidence/nov12-upstream-update/cloud-run-trained-success.jpg)
+## Verification and limits
 
-## Final verification
+Local verification: 111 API/retrieval tests (95% line coverage), 19 JavaScript
+checks plus syntax validation, 27 training tests and 14 collection/deployment
+checks. Fresh index creation and three actual MiniLM/native-v0.2 searches through
+the frontend passed. Browser checks confirmed institution-aware cards, ordinary
+save/remove behavior and readable notices. The personal-flair feature was removed.
+See [the integration record](expanded-catalog-integration.md).
 
-The final source snapshot passes 105 backend tests (95% line coverage), 12
-frontend tests and JavaScript syntax checks, and 7 deployment checks. A clean
-Compose startup builds the index from scratch; both jobs exit 0 and both HTTP
-services become healthy. Direct API and frontend-proxy searches return the exact
-pinned artifact, with matching request logs. The browser displays five live
-cards and preserves model/data/source provenance on a saved course.
-
-See [validation and source hashes](evidence/submission/validation.json),
-[local trained smoke](evidence/submission/local-trained-smoke.json),
-[frontend response](evidence/submission/frontend-live-response.json), and
-[the raw cloud run](runs/20261112-235553-bb2c60/).
-
-![Live frontend search](evidence/submission/live-ui.jpg)
-
-## Scope and limits
-
-- Serving still uses the original 36-course, 46-chunk snapshot. The newly merged
-  finance/economics files are available in `data/`, but are not indexed or used
-  by this model. See [the data/model audit](nov12-team-update.md).
-- Held-out NDCG@5 is 0.632 for the ranker and 0.668 for the baseline on provisional
-  LLM labels. Integration success does not establish better recommendations.
-- Monitoring includes logs and request latency, not automated drift alerts.
-- CI/CD and Vercel hosting are not restored. Tests run locally in containers.
-- This is course search with a shortlist, not a validated degree/mentor planner.
-- Canvas submission and the team presentation remain team actions.
+The recorded official v0.2 held-out test NDCG@5 is 0.608 for the ranker and 0.638
+for the baseline. Labels are provisional LLM judgments; the targeted finance
+checks establish specific regressions, not broad superiority or suitability.
+Monitoring covers errors, request/result IDs, versions and latency, not automated
+drift alerts. This is course discovery, not verified degree eligibility, future
+availability or a degree/mentor planner. CI/CD and Vercel hosting are not restored.
+Canvas submission and the team presentation remain team actions.

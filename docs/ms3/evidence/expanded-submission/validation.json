@@ -1,0 +1,22 @@
+{
+  "tested_base_commit": "1a87a9ad71ae19cfc4e10518d1e478135a5c23a6",
+  "backend": {
+    "passed": 111,
+    "coverage_percent": 95
+  },
+  "frontend": {
+    "passed": 19,
+    "syntax_check": "passed"
+  },
+  "collection_deployment": {
+    "passed": 14
+  },
+  "training": {
+    "passed": 27
+  },
+  "total_passed": 171,
+  "local_real_model_queries": 3,
+  "data_version": "catalog-sha256-875a4d311718",
+  "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "limitations": "Automated correctness and three finance searches do not establish general recommendation quality."
+}

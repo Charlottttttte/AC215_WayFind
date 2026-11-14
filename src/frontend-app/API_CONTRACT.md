@@ -1,3 +1,25 @@
+## Expanded MS3 course identity
+
+For `data/serving-catalog/catalog.csv`, `course_id` and `canonical_course_id` are
+school-qualified IDs such as `brown:ECON 1650`. `subject_catalog` is the display
+code (`ECON 1650`), and `school` is the institution (`Brown University`). Cards,
+saved courses and their accessible button labels show both code and institution.
+The shortlist keys on canonical identity and keeps live/preview records separate.
+Multiple offerings of one canonical course share a shortlist item; identical codes
+at two schools are distinct courses.
+
+`source_course_id` and `course_id_type` preserve the original identifier;
+`offering_ids` lists canonical offering IDs merged into this course.
+`harvard_course_id` is populated only for numeric Harvard identifiers, never MIT
+or Brown catalog codes. Legacy single-school datasets without canonical IDs keep
+their original catalog-code `course_id`; missing institution metadata is displayed
+as unknown. Ambiguous legacy identities fail loading rather than merge schools.
+
+Current model: `linear-ms3-labels-v0.2-641ab3db15`; catalog:
+`catalog-sha256-875a4d311718`. API model/data compatibility checks still apply.
+The index manifest now includes `course_schema_version: 2`: Compose rebuilds old
+indexes automatically, and Cloud Run requires a newly built image.
+
 > Current MS3 model contract: `model_version` is the actual trained ranker ID;
 > `ranker_version` remains an alias. The UI prefers `model_version`, displays it,
 > and retains it on saved courses. The native `ranker_artifact_sha256` is the
@@ -6,7 +28,7 @@
 
 > MS3 routes: the browser now submits to `/api/search`; the API exposes
 > `/api/status`, `/api/docs`, and `/api/openapi.json`. `/search` and `/health`
-> remain compatibility routes. The request/result fields below are unchanged.
+> remain compatibility routes. The request is unchanged; the current identity fields above supersede the historical response below.
 
 # Search contract: MS2 compatibility and MS3 reranking
 
@@ -19,8 +41,8 @@ The response adds:
 ```json
 {
   "ranking_mode": "reranked",
-  "model_version": "linear-ms3-labels-v0.1-e0c44f31f1",
-  "ranker_version": "linear-ms3-labels-v0.1-e0c44f31f1",
+  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
   "ranker_training_data_version": "<actual training label version>",
   "ranker_artifact_sha256": "<SHA-256 of exact ranker.json bytes>"
 }
@@ -106,3 +128,16 @@ The browser aborts after 15 seconds. The proxy uses a 12-second upstream timeout
 - [ ] John supplies the snapshot ID and source metadata that the API returns.
 - [x] Run Ming's five acceptance queries against the real pipeline and save input/output plus failures ([results](../../docs/ms2/retrieval-evidence.md#acceptance-queries)).
 - [ ] Another team member reproduces the UI-to-retrieval flow from a clean checkout.
+
+## Student-facing verification notices
+
+The API's `missing_or_uncertain_fields` remains unchanged. A shared frontend
+`courseNotices` formatter presents plain-language notices on result cards. Term/offering flags are grouped as
+“Semester and scheduling details haven’t been verified. Check the course source.”
+Scheduling-only gaps do not imply that the recorded semester is missing.
+Missing instructor, credit, degree-requirement, description and source-link
+information and section-dependent schedules retain separate useful notices.
+`course_id_is_catalog_code` and `course_id_not_numeric_harvard_id` describe valid
+source identifiers and do not produce student warnings. Unrecognized flags
+produce a generic verification notice; their raw values remain available in the
+API record. No absence of warnings establishes course availability or eligibility.

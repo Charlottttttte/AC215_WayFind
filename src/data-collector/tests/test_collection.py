@@ -13,6 +13,16 @@ import ingest_harvard_msds_courses as ingest
 
 
 class CollectionTests(unittest.TestCase):
+    def test_expanded_snapshot_preserves_canonical_identity_and_exact_model_input(self):
+        source = ROOT / 'data/serving-catalog/catalog.csv'
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            manifest = prepare(source, out, 'catalog.csv')
+            self.assertEqual((out / 'catalog.csv').read_bytes(), source.read_bytes())
+            self.assertEqual(manifest['unique_courses'], 505)
+            self.assertEqual(manifest['rows'], 527)
+            self.assertEqual(manifest['dataset_version'], 'catalog-sha256-875a4d311718')
+
     def test_real_snapshot_preserves_bytes_dates_and_counts(self):
         source = ROOT / 'data/scraped_sheet1.csv'
         with tempfile.TemporaryDirectory() as directory:

@@ -4,6 +4,8 @@ export function buildRequest(profile) {
   // Keep the topic intact by default. Degree/career text can dilute its embedding.
   if (profile.include_profile !== true && profile.include_profile !== 'on') return {query: interests, top_k: 5};
   const labels = {
+    economics_econometrics: 'Economics & Econometrics',
+    finance: 'Finance & Financial Economics',
     machine_learning: 'AI & Machine Learning',
     statistical_modeling: 'Statistics & Statistical Modeling',
     applied_data_science: 'Applied Data Science',
@@ -30,7 +32,12 @@ export function normalizeResponse(data) {
   const text = value => typeof value === 'string' ? value : '';
   const results = data.results.map(row => {
     if (!row || typeof row.course_id !== 'string' || !row.course_id.trim() || typeof row.title !== 'string' || !row.title.trim()) throw new Error('A course result is missing its ID or title. Please try again.');
-    return {course_id: row.course_id, title: row.title, term: text(row.term), requirement_area: text(row.requirement_area), context: text(row.context), description: text(row.description), retrieved_at: text(row.retrieved_at),
+    return {course_id: row.course_id, canonical_course_id: text(row.canonical_course_id),
+      subject_catalog: text(row.subject_catalog) || row.course_id, school: text(row.school),
+      source_course_id: text(row.source_course_id), course_id_type: text(row.course_id_type),
+      offering_ids: (Array.isArray(row.offering_ids) ? row.offering_ids : []).filter(x => typeof x === 'string'),
+      title: row.title, term: text(row.term), requirement_area: text(row.requirement_area),
+      context: text(row.context), description: text(row.description), retrieved_at: text(row.retrieved_at),
       source_urls: (Array.isArray(row.source_urls) ? row.source_urls : []).map(safeSourceUrl).filter(Boolean),
       missing_or_uncertain_fields: (Array.isArray(row.missing_or_uncertain_fields) ? row.missing_or_uncertain_fields : []).filter(x => typeof x === 'string')};
   });
@@ -45,6 +52,34 @@ export function rankingLabel(data) {
   if (data.ranking_mode === 'reranked' && data.ranker_version) return `Ranker: ${data.ranker_version}`;
   if (data.ranking_mode === 'embedding') return 'Embedding baseline';
   return 'Ranker version not reported';
+}
+
+export function courseNotices(course) {
+  // Keep source flags in the API record; translate them only for student-facing text.
+  const flags = new Set(course.missing_or_uncertain_fields || []);
+  const notices = [];
+  if (flags.has('term') || flags.has('term_specific_offering_unverified')) {
+    notices.push('Semester and scheduling details haven’t been verified. Check the course source.');
+  } else if (flags.has('meeting_days') || flags.has('meeting_time')) {
+    notices.push('Scheduling details haven’t been verified. Check the course source.');
+  }
+  const missing = [
+    ['instructors', 'instructor information'], ['credits', 'credit information'],
+    ['requirement_area', 'degree requirement information'], ['description', 'a course description'],
+    ['source_urls', 'a course source link'],
+  ].filter(([flag]) => flags.has(flag)).map(([, label]) => label);
+  if (missing.length) notices.push(`This record doesn’t include ${missing.join(', ')}.`);
+  if (flags.has('multiple_sections_meeting_schedule') || flags.has('additional_sections_not_listed_in_meeting_fields')) {
+    notices.push('Schedules may vary by section. Check the course source.');
+  }
+  const understood = new Set(['term', 'term_specific_offering_unverified', 'meeting_days', 'meeting_time',
+    'instructors', 'credits', 'requirement_area', 'description', 'source_urls',
+    'multiple_sections_meeting_schedule', 'additional_sections_not_listed_in_meeting_fields',
+    'course_id_is_catalog_code', 'course_id_not_numeric_harvard_id']);
+  if ([...flags].some(flag => !understood.has(flag))) {
+    notices.push('Some course details still need verification. Check the course source.');
+  }
+  return notices;
 }
 
 export async function searchCourses(payload, {fetchImpl = globalThis.fetch, timeoutMs = 15000} = {}) {

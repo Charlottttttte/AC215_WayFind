@@ -1,0 +1,569 @@
+{
+  "recorded_at_utc": "2026-11-14T03:37:05.321287+00:00",
+  "success": true,
+  "backend": "http://127.0.0.1:8012",
+  "frontend": "http://127.0.0.1:8092",
+  "health": {
+    "status": "ok",
+    "component": "backend",
+    "dataset_version": "catalog-sha256-875a4d311718",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "courses": 505,
+    "chunks": 541,
+    "ranker_status": "ready",
+    "ranking_mode": "reranked",
+    "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+    "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+    "ranker_training_data_version": "ms3-labels-v0.2",
+    "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8"
+  },
+  "cases": [
+    {
+      "request": {
+        "query": "finance or econometrics",
+        "top_k": 5
+      },
+      "status": 200,
+      "response": {
+        "dataset_version": "catalog-sha256-875a4d311718",
+        "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+        "ranking_mode": "reranked",
+        "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+        "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+        "ranker_training_data_version": "ms3-labels-v0.2",
+        "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8",
+        "results": [
+          {
+            "course_id": "brown:ECON 1640",
+            "canonical_course_id": "brown:ECON 1640",
+            "subject_catalog": "ECON 1640",
+            "school": "Brown University",
+            "source_course_id": "ECON 1640",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 1640|"
+            ],
+            "title": "Mathematical Econometrics II",
+            "term": "",
+            "description": "Continuation of ECON 1630 with an emphasis on econometric modeling and applications. Includes applied topics from labor, finance, and macroeconomics.",
+            "context": "Continuation of ECON 1630 with an emphasis on econometric modeling and applications. Includes applied topics from labor, finance, and macroeconomics.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id",
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "term_specific_offering_unverified"
+            ],
+            "score": 0.6504,
+            "chunk_id": "brown:ECON 1640#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 11.2977
+          },
+          {
+            "course_id": "brown:ECON 1630",
+            "canonical_course_id": "brown:ECON 1630",
+            "subject_catalog": "ECON 1630",
+            "school": "Brown University",
+            "source_course_id": "ECON 1630",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 1630|2027 Spring",
+              "brown:ECON 1630|2026 Fall"
+            ],
+            "title": "Mathematical Econometrics I",
+            "term": "2027 Spring; 2026 Fall",
+            "description": "Advanced introduction to econometrics with applications in finance and economics. How to formulate and test economic questions of interest. The multivariate linear regression model is treated in detail, including tests of the model's underlying assumptions. Other topics include: asymptotic analysis, instrumental variable estimation, and likelihood analysis. Convergence concepts and matrix algebra are used extensively.",
+            "context": "Advanced introduction to econometrics with applications in finance and economics. How to formulate and test economic questions of interest. The multivariate linear regression model is treated in detail, including tests of the model's underlying assumptions. Other topics include: asymptotic analysis, instrumental variable estimation, and likelihood analysis. Convergence concepts and matrix algebra are used extensively.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id",
+              "meeting_days",
+              "meeting_time",
+              "multiple_sections_meeting_schedule"
+            ],
+            "score": 0.6166,
+            "chunk_id": "brown:ECON 1630#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 11.1777
+          },
+          {
+            "course_id": "brown:ECON 2610",
+            "canonical_course_id": "brown:ECON 2610",
+            "subject_catalog": "ECON 2610",
+            "school": "Brown University",
+            "source_course_id": "ECON 2610",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 2610|"
+            ],
+            "title": "Applied Econometrics",
+            "term": "",
+            "description": "Topics in applied econometrics. Both cross-sectional and time series issues will be discussed. Special emphasis will be placed on the link between econometric theory and empirical work.",
+            "context": "Topics in applied econometrics. Both cross-sectional and time series issues will be discussed. Special emphasis will be placed on the link between econometric theory and empirical work.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id",
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "term_specific_offering_unverified"
+            ],
+            "score": 0.641,
+            "chunk_id": "brown:ECON 2610#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 9.8678
+          },
+          {
+            "course_id": "brown:ECON 2040",
+            "canonical_course_id": "brown:ECON 2040",
+            "subject_catalog": "ECON 2040",
+            "school": "Brown University",
+            "source_course_id": "ECON 2040",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 2040|2027 Spring"
+            ],
+            "title": "Econometric Methods",
+            "term": "2027 Spring",
+            "description": "Applications of mathematical statistics in economics. The nature of economic observations, cross-section and time series analysis, the analysis of variance and regression analysis, problems of estimation.",
+            "context": "Applications of mathematical statistics in economics. The nature of economic observations, cross-section and time series analysis, the analysis of variance and regression analysis, problems of estimation.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id"
+            ],
+            "score": 0.6024,
+            "chunk_id": "brown:ECON 2040#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 9.561
+          },
+          {
+            "course_id": "harvard:ECON 2110",
+            "canonical_course_id": "harvard:ECON 2110",
+            "subject_catalog": "ECON 2110",
+            "school": "Harvard University",
+            "source_course_id": "120668",
+            "course_id_type": "numeric_harvard_course_id",
+            "offering_ids": [
+              "harvard:ECON 2110|2026 Fall"
+            ],
+            "title": "Econometrics I",
+            "term": "2026 Fall",
+            "description": "First course in a graduate econometrics sequence, covering probability, statistics and regression methods for causal inference. Instructor consent required; enrollment is limited to listed PhD programs with possible exceptions. Prior probability and statistics, regression, linear algebra and multivariate calculus are required.",
+            "context": "First course in a graduate econometrics sequence, covering probability, statistics and regression methods for causal inference. Instructor consent required; enrollment is limited to listed PhD programs with possible exceptions. Prior probability and statistics, regression, linear algebra and multivariate calculus are required.",
+            "source_urls": [
+              "https://my.harvard.edu/course/ECON2110/2026-Fall/Full-Term/001"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "meeting_days",
+              "meeting_time",
+              "requirement_area"
+            ],
+            "score": 0.5965,
+            "chunk_id": "harvard:ECON 2110#0",
+            "requirement_area": "",
+            "harvard_course_id": "120668",
+            "ranker_score": 9.5465
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "query": "financial econometrics and time series",
+        "top_k": 5
+      },
+      "status": 200,
+      "response": {
+        "dataset_version": "catalog-sha256-875a4d311718",
+        "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+        "ranking_mode": "reranked",
+        "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+        "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+        "ranker_training_data_version": "ms3-labels-v0.2",
+        "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8",
+        "results": [
+          {
+            "course_id": "brown:ECON 1650",
+            "canonical_course_id": "brown:ECON 1650",
+            "subject_catalog": "ECON 1650",
+            "school": "Brown University",
+            "source_course_id": "ECON 1650",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 1650|"
+            ],
+            "title": "Financial Econometrics",
+            "term": "",
+            "description": "Financial time series, for example, asset returns, options and interest rates, possess a number of stylized features that are analyzed using a specific set of econometric models. This course deals with an introduction to such models. It discusses time series models for analyzing asset returns and interest rates, (GARCH) models to explain volatility, models to explain extreme events which are used for the Value at Risk and models for options prices.",
+            "context": "Financial time series, for example, asset returns, options and interest rates, possess a number of stylized features that are analyzed using a specific set of econometric models. This course deals with an introduction to such models. It discusses time series models for analyzing asset returns and interest rates, (GARCH) models to explain volatility, models to explain extreme events which are used for the Value at Risk and models for options prices.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id",
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "term_specific_offering_unverified"
+            ],
+            "score": 0.6848,
+            "chunk_id": "brown:ECON 1650#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 12.3304
+          },
+          {
+            "course_id": "mit:14.384",
+            "canonical_course_id": "mit:14.384",
+            "subject_catalog": "14.384",
+            "school": "Massachusetts Institute of Technology",
+            "source_course_id": "14.384",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "mit:14.384|"
+            ],
+            "title": "Time Series Analysis",
+            "term": "",
+            "description": "Studies theory and application of time series methods in econometrics, including spectral analysis, estimation with stationary and non-stationary processes, VARs, factor models, unit roots, cointegration, and Bayesian methods. Enrollment limited.",
+            "context": "Studies theory and application of time series methods in econometrics, including spectral analysis, estimation with stationary and non-stationary processes, VARs, factor models, unit roots, cointegration, and Bayesian methods. Enrollment limited.",
+            "source_urls": [
+              "https://fireroad.mit.edu/courses/lookup/14.384",
+              "https://catalog.mit.edu/subjects/14/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "requirement_area",
+              "term_specific_offering_unverified",
+              "course_id_is_catalog_code"
+            ],
+            "score": 0.6802,
+            "chunk_id": "mit:14.384#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 10.3496
+          },
+          {
+            "course_id": "brown:ECON 2610",
+            "canonical_course_id": "brown:ECON 2610",
+            "subject_catalog": "ECON 2610",
+            "school": "Brown University",
+            "source_course_id": "ECON 2610",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 2610|"
+            ],
+            "title": "Applied Econometrics",
+            "term": "",
+            "description": "Topics in applied econometrics. Both cross-sectional and time series issues will be discussed. Special emphasis will be placed on the link between econometric theory and empirical work.",
+            "context": "Topics in applied econometrics. Both cross-sectional and time series issues will be discussed. Special emphasis will be placed on the link between econometric theory and empirical work.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id",
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "term_specific_offering_unverified"
+            ],
+            "score": 0.7072,
+            "chunk_id": "brown:ECON 2610#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 10.2496
+          },
+          {
+            "course_id": "brown:ECON 2040",
+            "canonical_course_id": "brown:ECON 2040",
+            "subject_catalog": "ECON 2040",
+            "school": "Brown University",
+            "source_course_id": "ECON 2040",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 2040|2027 Spring"
+            ],
+            "title": "Econometric Methods",
+            "term": "2027 Spring",
+            "description": "Applications of mathematical statistics in economics. The nature of economic observations, cross-section and time series analysis, the analysis of variance and regression analysis, problems of estimation.",
+            "context": "Applications of mathematical statistics in economics. The nature of economic observations, cross-section and time series analysis, the analysis of variance and regression analysis, problems of estimation.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id"
+            ],
+            "score": 0.6217,
+            "chunk_id": "brown:ECON 2040#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 9.6467
+          },
+          {
+            "course_id": "mit:14.32",
+            "canonical_course_id": "mit:14.32",
+            "subject_catalog": "14.32",
+            "school": "Massachusetts Institute of Technology",
+            "source_course_id": "14.32",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "mit:14.32|"
+            ],
+            "title": "Econometric Data Science",
+            "term": "",
+            "description": "Introduces regression and other tools for causal inference and descriptive analysis in empirical economics. Topics include analysis of randomized experiments, instrumental variables methods and regression discontinuity designs, differences-in-differences estimation, and regression with time series data. Develops the skills needed to conduct \u2014 and critique \u2014 empirical studies in economics and related fields. Empirical applications are drawn from published examples and frontier research. Familiarity with statistical programming languages is helpful. Students taking graduate version complete an empirical project leading to a short paper. No listeners. Limited to 70 total for versions meeting together.",
+            "context": "Introduces regression and other tools for causal inference and descriptive analysis in empirical economics. Topics include analysis of randomized experiments, instrumental variables methods and regression discontinuity designs, differences-in-differences estimation, and regression with time series data. Develops the skills needed to conduct \u2014 and critique \u2014 empirical studies in economics and related fields. Empirical applications are drawn from published examples and frontier research. Familiarity with statistical programming languages is helpful. Students taking graduate version complete an empirical project leading to a short paper. No listeners. Limited to 70 total for versions meeting together.",
+            "source_urls": [
+              "https://fireroad.mit.edu/courses/lookup/14.32",
+              "https://catalog.mit.edu/subjects/14/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "requirement_area",
+              "term_specific_offering_unverified",
+              "course_id_is_catalog_code"
+            ],
+            "score": 0.5482,
+            "chunk_id": "mit:14.32#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 8.7963
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "query": "I want courses on corporate finance and valuation",
+        "top_k": 5
+      },
+      "status": 200,
+      "response": {
+        "dataset_version": "catalog-sha256-875a4d311718",
+        "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+        "ranking_mode": "reranked",
+        "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+        "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+        "ranker_training_data_version": "ms3-labels-v0.2",
+        "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8",
+        "results": [
+          {
+            "course_id": "mit:15.425",
+            "canonical_course_id": "mit:15.425",
+            "subject_catalog": "15.425",
+            "school": "Massachusetts Institute of Technology",
+            "source_course_id": "15.425",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "mit:15.425|"
+            ],
+            "title": "Corporate Finance",
+            "term": "",
+            "description": "Foundational, applied course providing instruction in the tools and techniques of corporate financial management from the perspective of the CFO. Case studies present the financial tools needed to make value-enhancing business decisions: how to decide which projects to invest in, how to finance those investments, and how to manage the cash flows of the firm. Topics include capital budgeting, investment decisions and valuation; working capital management, security issues; dividend policy; optimal capital structure; and real options analysis. Restricted to students in the Master of Finance Program.",
+            "context": "Foundational, applied course providing instruction in the tools and techniques of corporate financial management from the perspective of the CFO. Case studies present the financial tools needed to make value-enhancing business decisions: how to decide which projects to invest in, how to finance those investments, and how to manage the cash flows of the firm. Topics include capital budgeting, investment decisions and valuation; working capital management, security issues; dividend policy; optimal capital structure; and real options analysis. Restricted to students in the Master of Finance Program.",
+            "source_urls": [
+              "https://catalog.mit.edu/subjects/15/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id"
+            ],
+            "score": 0.6681,
+            "chunk_id": "mit:15.425#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 11.4127
+          },
+          {
+            "course_id": "brown:ECON 1780",
+            "canonical_course_id": "brown:ECON 1780",
+            "subject_catalog": "ECON 1780",
+            "school": "Brown University",
+            "source_course_id": "ECON 1780",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "brown:ECON 1780|"
+            ],
+            "title": "Advanced Topics in Corporate Finance",
+            "term": "",
+            "description": "This advanced, case-based seminar is focused on delving deeply into several key pillars of corporate finance: valuation, financing, cash management, and, importantly, business ethics. We will build upon concepts presented in earlier finance courses, in particular, ECON 1710 and ECON 1720, and will use MBA-level cases to explore in much greater detail several concepts introduced in these classes. This course is rigorous - we will be analyzing at least one case each week and qualitative and quantitative case write-ups will be required throughout the semester, as well as a comprehensive final project. We will have guest speakers throughout the semester.",
+            "context": "This advanced, case-based seminar is focused on delving deeply into several key pillars of corporate finance: valuation, financing, cash management, and, importantly, business ethics. We will build upon concepts presented in earlier finance courses, in particular, ECON 1710 and ECON 1720, and will use MBA-level cases to explore in much greater detail several concepts introduced in these classes. This course is rigorous - we will be analyzing at least one case each week and qualitative and quantitative case write-ups will be required throughout the semester, as well as a comprehensive final project. We will have guest speakers throughout the semester.",
+            "source_urls": [
+              "https://bulletin.brown.edu/economics/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "credits",
+              "requirement_area",
+              "course_id_not_numeric_harvard_id",
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "term_specific_offering_unverified"
+            ],
+            "score": 0.6442,
+            "chunk_id": "brown:ECON 1780#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 11.3657
+          },
+          {
+            "course_id": "mit:15.434",
+            "canonical_course_id": "mit:15.434",
+            "subject_catalog": "15.434",
+            "school": "Massachusetts Institute of Technology",
+            "source_course_id": "15.434",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "mit:15.434|"
+            ],
+            "title": "Advanced Corporate Finance",
+            "term": "",
+            "description": "Exposes students to advanced application of tools and techniques of corporate financial management. Covers complex valuations, modelling of capital structure decisions, financial restructuring, analysis and modelling of merger transactions, and real options. Additional topics include security design, choice of financial instruments, pricing of convertible bonds and convertible preferred stocks. Also covers project finance and other hybrid financing facilities.",
+            "context": "Exposes students to advanced application of tools and techniques of corporate financial management. Covers complex valuations, modelling of capital structure decisions, financial restructuring, analysis and modelling of merger transactions, and real options. Additional topics include security design, choice of financial instruments, pricing of convertible bonds and convertible preferred stocks. Also covers project finance and other hybrid financing facilities.",
+            "source_urls": [
+              "https://fireroad.mit.edu/courses/lookup/15.434",
+              "https://catalog.mit.edu/subjects/15/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "requirement_area",
+              "term_specific_offering_unverified",
+              "course_id_is_catalog_code"
+            ],
+            "score": 0.6117,
+            "chunk_id": "mit:15.434#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 10.6437
+          },
+          {
+            "course_id": "mit:15.4341",
+            "canonical_course_id": "mit:15.4341",
+            "subject_catalog": "15.4341",
+            "school": "Massachusetts Institute of Technology",
+            "source_course_id": "15.4341",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "mit:15.4341|"
+            ],
+            "title": "Advanced Corporate Finance",
+            "term": "",
+            "description": "Exposes students to advanced application of tools and techniques of corporate financial management. Covers complex valuations, modelling of capital structure decisions, financial restructuring, analysis and modelling of merger transactions, and real options. Additional topics include security design, choice of financial instruments, pricing of convertible bonds and convertible preferred stocks. Also covers project finance and other hybrid financing facilities.",
+            "context": "Exposes students to advanced application of tools and techniques of corporate financial management. Covers complex valuations, modelling of capital structure decisions, financial restructuring, analysis and modelling of merger transactions, and real options. Additional topics include security design, choice of financial instruments, pricing of convertible bonds and convertible preferred stocks. Also covers project finance and other hybrid financing facilities.",
+            "source_urls": [
+              "https://fireroad.mit.edu/courses/lookup/15.4341",
+              "https://catalog.mit.edu/subjects/15/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "requirement_area",
+              "term_specific_offering_unverified",
+              "course_id_is_catalog_code"
+            ],
+            "score": 0.5905,
+            "chunk_id": "mit:15.4341#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 10.5294
+          },
+          {
+            "course_id": "mit:15.738",
+            "canonical_course_id": "mit:15.738",
+            "subject_catalog": "15.738",
+            "school": "Massachusetts Institute of Technology",
+            "source_course_id": "15.738",
+            "course_id_type": "institution_catalog_code",
+            "offering_ids": [
+              "mit:15.738|"
+            ],
+            "title": "Corporate Finance for Turbulence and Innovation",
+            "term": "",
+            "description": "Case studies and lectures introduce financial tools needed to make value-enhancing business decisions. Topics drawn from issues such as advanced valuation analysis, capital structure decisions, debt restructuring, bankruptcy, incentive problems, real options, and valuation of international projects. Restricted to Executive MBA and Sloan Fellow MBA students.",
+            "context": "Case studies and lectures introduce financial tools needed to make value-enhancing business decisions. Topics drawn from issues such as advanced valuation analysis, capital structure decisions, debt restructuring, bankruptcy, incentive problems, real options, and valuation of international projects. Restricted to Executive MBA and Sloan Fellow MBA students.",
+            "source_urls": [
+              "https://fireroad.mit.edu/courses/lookup/15.738",
+              "https://catalog.mit.edu/subjects/15/"
+            ],
+            "retrieved_at": "2026-11-12",
+            "missing_or_uncertain_fields": [
+              "term",
+              "instructors",
+              "meeting_days",
+              "meeting_time",
+              "requirement_area",
+              "term_specific_offering_unverified",
+              "course_id_is_catalog_code"
+            ],
+            "score": 0.6237,
+            "chunk_id": "mit:15.738#0",
+            "requirement_area": "",
+            "harvard_course_id": "",
+            "ranker_score": 9.9766
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_input_status": 422
+}

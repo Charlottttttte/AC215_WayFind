@@ -15,13 +15,15 @@ query ─► Retriever (MS2, unchanged) ─► top 20 candidates ─► Reranker
 ```
 
 The reranker is a **pairwise linear model** (a linear RankNet) over five features that
-reuse the frozen embeddings. We don't fine-tune MiniLM because there are only about 210 judged
-labels.
+reuse the frozen embeddings. We don't fine-tune MiniLM because the current v0.2 dataset has only 466 judged
+pairs (the original v0.1 dataset had 210).
 
 The current model is trained on John's multi-school catalog (`data/serving-catalog/catalog.csv`, 505
 courses) and `ms3-labels-v0.2`. Those labels name courses by school (`harvard:APCOMP 209A`), and
-`labels.catalog_aliases` maps them to the retriever's catalog codes (`APCOMP 209A`). The older single-school CSV
-needs no mapping.
+training and retrieval now retain those same canonical IDs. `labels.catalog_aliases`
+translates catalog-only legacy labels only when their institution is unambiguous.
+The recorded v0.2 run used the older catalog-code mapping; embedding text and
+feature definitions are unchanged by the identity update.
 
 | Feature | Meaning |
 |---|---|

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from wayfind_training.fit import fit_pairwise, preference_pairs, standardization
-from wayfind_training.labels import LabeledQuery, catalog_aliases, load_split, load_splits
+from wayfind_training.labels import LabeledQuery, catalog_aliases, load_split, load_splits, translate
 
 from conftest import SPLITS, write_splits
 
@@ -30,13 +30,20 @@ def test_canonical_label_ids_are_mapped_to_retriever_ids(tmp_path):
     catalog = write_catalog(tmp_path / "catalog.csv",
                             [("TEST 101", "test:TEST 101"), ("TEST 202", "test:TEST 202"), ("TEST 303", "test:TEST 303")])
     splits, _ = load_splits(write_splits(tmp_path / "splits", canonical), catalog)
-    assert splits["train"][1].relevance == {"TEST 101": 2, "TEST 303": 1}
+    assert splits["train"][1].relevance == {"test:TEST 101": 2, "test:TEST 303": 1}
 
 
-def test_catalog_code_shared_by_two_schools_is_rejected(tmp_path):
+def test_catalog_code_shared_by_two_schools_preserves_canonical_labels(tmp_path):
     catalog = write_catalog(tmp_path / "catalog.csv", [("ECON 101", "brown:ECON 101"), ("ECON 101", "mit:ECON 101")])
-    with pytest.raises(ValueError, match="share catalog code"):
-        catalog_aliases(catalog)
+    assert catalog_aliases(catalog) == {"brown:ECON 101": "brown:ECON 101", "mit:ECON 101": "mit:ECON 101"}
+    with pytest.raises(ValueError, match="ambiguous"):
+        translate([LabeledQuery('q', 'finance', 'g', {'ECON 101': 2})], catalog_aliases(catalog))
+
+
+def test_legacy_labels_translate_only_unambiguous_codes(tmp_path):
+    catalog = write_catalog(tmp_path / 'catalog.csv', [('ECON 101', 'brown:ECON 101')])
+    query = LabeledQuery('q', 'finance', 'g', {'ECON 101': 2})
+    assert translate([query], catalog_aliases(catalog))[0].relevance == {'brown:ECON 101': 2}
 
 
 def test_single_school_csv_needs_no_aliases(splits_dir):

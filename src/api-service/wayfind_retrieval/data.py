@@ -1,7 +1,7 @@
 """Load the processed course CSV into one record per course.
 
 The ingestion output has one row per offering (course x term). Retrieval works on courses,
-so offerings of the same catalog number are merged and their terms listed together.
+so offerings of the same canonical course are merged and their terms listed together.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ NOTES = re.compile(r"\s*Notes:\s*")
 
 @dataclass
 class Course:
-    course_id: str  # catalog code, e.g. "APCOMP 209A"
+    course_id: str  # canonical school-qualified ID; catalog code for legacy snapshots
     title: str
     summary: str  # description without the "Notes:" and "Course site:" trailers
     notes: str
@@ -32,6 +32,12 @@ class Course:
     source_urls: list[str] = field(default_factory=list)
     retrieved_at: str = ""
     missing_or_uncertain_fields: list[str] = field(default_factory=list)
+    canonical_course_id: str = ""
+    subject_catalog: str = ""
+    school: str = ""
+    source_course_id: str = ""
+    course_id_type: str = ""
+    offering_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -89,11 +95,16 @@ def load_dataset(path: Path, version: str | None = None) -> Dataset:
 
     courses: dict[str, Course] = {}
     for row in rows:
-        course_id = row["subject_catalog"].strip()
-        if not course_id or not row["title"].strip():
+        code = row["subject_catalog"].strip()
+        canonical = row.get("canonical_course_id", "").strip()
+        course_id = canonical or code
+        school = row.get("school", "").strip()
+        if not code or not row["title"].strip():
             continue
         summary, notes, site = split_description(row["description"])
         course = courses.get(course_id)
+        if course is not None and (course.school != school or course.subject_catalog != code):
+            raise ValueError(f"Ambiguous course identity {course_id!r}; provide distinct canonical_course_id values")
         if course is None:
             course = courses[course_id] = Course(
                 course_id=course_id,
@@ -103,9 +114,16 @@ def load_dataset(path: Path, version: str | None = None) -> Dataset:
                 description=row["description"].strip(),
                 requirement_area=row.get("requirement_area", "").strip(),
                 department=row.get("department", "").strip(),
-                harvard_course_id=row.get("course_id", "").strip(),
+                harvard_course_id=(row.get("course_id", "").strip()
+                                   if row.get("course_id_type") == "numeric_harvard_course_id" else ""),
                 retrieved_at=row.get("retrieved_at", "").strip(),
+                canonical_course_id=canonical,
+                subject_catalog=code,
+                school=school,
+                source_course_id=row.get("course_id", "").strip(),
+                course_id_type=row.get("course_id_type", "").strip(),
             )
+        merge_unique(course.offering_ids, split_list(row.get("canonical_offering_id")))
         merge_unique(course.terms, split_list(row.get("term")))
         merge_unique(course.instructors, split_list(row.get("instructors")))
         merge_unique(course.source_urls, split_list(row.get("source_urls")) + ([site] if site else []))
