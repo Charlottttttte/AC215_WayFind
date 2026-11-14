@@ -5,7 +5,8 @@
 The local app now retrieves 20 candidates with MiniLM/Chroma, invokes Shravya's
 trained JSON reranker loaded once at startup, and returns course cards with their
 original context/sources and `model_version`. Default Compose requires the pinned
-Vertex artifact `linear-ms3-labels-v0.1-e0c44f31f1`. Model/data/threshold mismatches
+PR #28 artifact `linear-ms3-labels-v0.2-641ab3db15` paired with
+`data/serving-catalog/catalog.csv` (505 searchable course codes). Model/data/threshold mismatches
 produce explicit 503 responses, with no silent baseline fallback. An explicit
 baseline override supports comparison.
 
@@ -17,7 +18,7 @@ The training, label data and Cloud Run code are integrated from merged team PRs
 [#23](https://github.com/Charlottttttte/AC215_WayFind/pull/23). The Vertex pipeline
 from [#25](https://github.com/Charlottttttte/AC215_WayFind/pull/25) and new
 finance/economics files from #22 are also integrated. See
-[the current Git/data/cloud status](docs/ms3/nov12-team-update.md). Akshaya's
+[the November 12 Git/data/cloud record](docs/ms3/nov12-team-update.md). Akshaya's
 API/frontend changes are included by this submission integration.
 
 Start with [the MS3 submission guide](docs/ms3/submission.md) for reproduction,

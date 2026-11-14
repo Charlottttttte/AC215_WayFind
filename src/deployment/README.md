@@ -31,7 +31,7 @@ On November 5 the MS2 course search API passed a live search on two Cloud Run re
 | Runtime | 1 CPU, 2 GiB, concurrency 4 |
 | Scaling | 0 minimum, 1 maximum revision instance |
 | Access | Authenticated; no public access granted |
-| Data | Only `data/scraped_sheet1.csv` |
+| Data | `data/serving-catalog/catalog.csv` paired with the v0.2 model from PR #28 |
 
 Override `REGION`, `REPOSITORY`, `BUCKET`, or `SERVICE` consistently if needed.
 Scaling limits are not spending caps: builds, storage and requests can cost money.

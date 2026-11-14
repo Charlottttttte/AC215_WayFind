@@ -7,4 +7,4 @@ RUN uv sync --frozen --no-dev && mkdir /data && chown 10001:10001 /data
 COPY scripts ./scripts
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER 10001:10001
-CMD ["/app/.venv/bin/python", "scripts/prepare_snapshot.py", "--source", "/input/scraped_sheet1.csv", "--out-dir", "/data"]
+CMD ["/app/.venv/bin/python", "scripts/prepare_snapshot.py", "--source", "/input/serving-catalog/catalog.csv", "--out-dir", "/data", "--output-name", "catalog.csv"]
