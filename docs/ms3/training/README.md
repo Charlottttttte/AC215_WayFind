@@ -35,6 +35,23 @@ catalog (PR #27). The first one, further down, was trained on the original 36 Ha
 Everything the job produced is in [runs/20261114-000416-b1af1ed/](runs/20261114-000416-b1af1ed/). A local run
 of the same commit gave identical selection and metrics.
 
+### W&B screenshots (run `3e0c15ui`)
+
+Captured on 2026-11-13.
+
+| Screenshot | What it shows |
+|---|---|
+| [Overview 1](../screenshots/wandb-v2-overview-1.png) | the run ran on Vertex AI: hostname `cmle-training-workerpool0-…`, Linux x86, runtime 23m 36s |
+| [Overview 2](../screenshots/wandb-v2-overview-2.png) | the exact command (`ms3-labels-v0.2` splits, `catalog.csv`, `/gcs/...` export) and `code.commit = b1af1ed…`, `dirty: false` |
+| [Overview 3](../screenshots/wandb-v2-overview-3.png) | course dataset version and checksum, the grid in the config; `model_version …641ab3db15` and the `selected/*` model in the summary |
+| [Overview 4](../screenshots/wandb-v2-overview-4.png) / [Artifacts](../screenshots/wandb-v2-artifacts.png) | the run's outputs, including the model `wayfind-ranker:v1` |
+| [Grid charts](../screenshots/wandb-v2-grid-charts.png) | validation NDCG@5 / MRR / Hit@5, train loss and pair accuracy for each grid point |
+| [Grid results](../screenshots/wandb-v2-grid-results.png) | the grid table (the selected row: base, L2 0.01, weight 0.25, val NDCG@5 0.748) |
+| [Test per query](../screenshots/wandb-v2-test-per-query.png) | test-set rankings and NDCG@5 for the baseline vs the reranker, per query |
+| [System](../screenshots/wandb-v2-system.png) | Vertex machine metrics during the job (no out-of-memory kills) |
+
+![W&B run 3e0c15ui: config and selected model](../screenshots/wandb-v2-overview-3.png)
+
 ### Results
 
 Selected: base features, L2 = 0.01, unjudged-pair weight 0.25, refit on train + validation. Learned weights:
@@ -253,4 +270,4 @@ Or locally in about 30 s, with no cloud needed: see [src/model-training/README.m
 - [x] Tavish: run train → evaluate as Vertex AI Pipeline steps after John's preprocess step (PR #25).
 - [x] Retrain and evaluate on the expanded catalog and labels v0.2 (see the current model above).
 - [ ] Tavish: point the pipeline and deployment at `catalog.csv`, labels v0.2 and the new `ranker.json`.
-- [ ] W&B screenshots of run `3e0c15ui` (the screenshots above show the first model's run).
+- [x] W&B screenshots of run `3e0c15ui`: see [the current model's screenshots](#wb-screenshots-run-3e0c15ui).
