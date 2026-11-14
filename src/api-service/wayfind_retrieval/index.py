@@ -30,6 +30,7 @@ MANIFEST = "manifest.json"
 COURSES = "courses.json"
 CHROMA_DIR = "chroma"
 ACTIVE = "active"
+COURSE_SCHEMA_VERSION = 2  # canonical identities and institution metadata in courses.json
 STAGING = "staging"
 log = logging.getLogger("wayfind.index")
 
@@ -50,6 +51,7 @@ def read_manifest(index_dir: Path) -> dict | None:
 def expected_manifest(settings: Settings, embedder: Embedder) -> dict:
     dataset = load_dataset(settings.data_path, settings.dataset_version)
     return {
+        "course_schema_version": COURSE_SCHEMA_VERSION,
         "dataset_version": dataset.version,
         "dataset_sha256": dataset.sha256,
         "embedding_model": embedder.name,
@@ -94,6 +96,7 @@ def build_index(settings: Settings, embedder: Embedder) -> dict:
         metadatas=[{"course_id": c.course_id, "body": c.body} for c in chunks],
     )
     manifest = {
+        "course_schema_version": COURSE_SCHEMA_VERSION,
         "dataset_version": dataset.version,
         "dataset_sha256": dataset.sha256,
         "dataset_path": str(settings.data_path),

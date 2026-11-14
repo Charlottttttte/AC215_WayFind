@@ -50,29 +50,31 @@ def load_split(path: Path) -> list[LabeledQuery]:
 def catalog_aliases(courses: Path) -> dict[str, str]:
     """Map label course IDs to the IDs the retriever uses.
 
-    The multi-school serving catalog labels courses by ``canonical_course_id``
-    (``harvard:APCOMP 209A``), while the retriever keys courses by ``subject_catalog``
-    (``APCOMP 209A``). Older single-school CSVs have no canonical column and need no mapping.
-    Fails if two schools share a catalog code, because the retriever would merge them.
+    Both labels and retrieval now use ``canonical_course_id``. Preserve those IDs.
+    Translate older catalog-only labels only when the code has a unique owner;
+    ambiguous codes cannot be assigned to an institution safely.
     """
     with courses.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     aliases: dict[str, str] = {}
-    owner: dict[str, str] = {}
+    owners: dict[str, set[str]] = {}
     for row in rows:
         canonical = (row.get("canonical_course_id") or "").strip()
         code = (row.get("subject_catalog") or "").strip()
         if not canonical or not code:
             continue
-        if owner.setdefault(code, canonical) != canonical:
-            raise ValueError(f"{courses}: {owner[code]} and {canonical} share catalog code {code!r}; "
-                             "the retriever would merge them")
-        aliases[canonical] = code
+        owners.setdefault(code, set()).add(canonical)
+        aliases[canonical] = canonical
+    for code, candidates in owners.items():
+        if len(candidates) == 1:
+            aliases[code] = next(iter(candidates))
     return aliases
 
 
 def translate(queries: list[LabeledQuery], aliases: dict[str, str]) -> list[LabeledQuery]:
     for query in queries:
+        if aliases and (unknown := set(query.relevance) - aliases.keys()):
+            raise ValueError(f"Unknown or ambiguous labeled course IDs: {sorted(unknown)}")
         query.relevance = {aliases.get(course, course): grade for course, grade in query.relevance.items()}
     return queries
 

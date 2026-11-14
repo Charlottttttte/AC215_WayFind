@@ -1,0 +1,113 @@
+
+> wayfind-frontend@0.1.0 test
+> node --test tests/shortlist.test.mjs
+
+TAP version 13
+# Subtest: economics profile searches the stated interests by default through the API
+ok 1 - economics profile searches the stated interests by default through the API
+  ---
+  duration_ms: 1.951458
+  ...
+# Subtest: profile context is included only when explicitly selected
+ok 2 - profile context is included only when explicitly selected
+  ---
+  duration_ms: 0.149792
+  ...
+# Subtest: an undecided or unknown direction never silently adds an ML career goal
+ok 3 - an undecided or unknown direction never silently adds an ML career goal
+  ---
+  duration_ms: 0.122125
+  ...
+# Subtest: selected and custom directions are explicit query context, not filters
+ok 4 - selected and custom directions are explicit query context, not filters
+  ---
+  duration_ms: 0.138542
+  ...
+# Subtest: native model_version reaches the UI and saved provenance through /api/search
+ok 5 - native model_version reaches the UI and saved provenance through /api/search
+  ---
+  duration_ms: 0.187667
+  ...
+# Subtest: saving and unsaving the same course does not duplicate it or mutate prior state
+ok 6 - saving and unsaving the same course does not duplicate it or mutate prior state
+  ---
+  duration_ms: 0.061125
+  ...
+# Subtest: model provenance stays with a saved course across later searches
+ok 7 - model provenance stays with a saved course across later searches
+  ---
+  duration_ms: 0.130375
+  ...
+# Subtest: response metadata distinguishes a ranker, baseline, and legacy API
+ok 8 - response metadata distinguishes a ranker, baseline, and legacy API
+  ---
+  duration_ms: 0.067709
+  ...
+# Subtest: model failure produces an explicit error instead of preview results
+ok 9 - model failure produces an explicit error instead of preview results
+  ---
+  duration_ms: 0.383125
+  ...
+# Subtest: synthetic and live courses with the same ID remain separately labeled
+ok 10 - synthetic and live courses with the same ID remain separately labeled
+  ---
+  duration_ms: 0.316334
+  ...
+# Subtest: saving a second course preserves the first source record and dataset version
+ok 11 - saving a second course preserves the first source record and dataset version
+  ---
+  duration_ms: 0.1065
+  ...
+# Subtest: optional catalog category is preserved without accepting unsafe source links
+ok 12 - optional catalog category is preserved without accepting unsafe source links
+  ---
+  duration_ms: 0.089417
+  ...
+# Subtest: expanded economics results retain institution identity and source/model provenance
+ok 13 - expanded economics results retain institution identity and source/model provenance
+  ---
+  duration_ms: 0.1715
+  ...
+# Subtest: shortlist distinguishes identical catalog codes at different institutions
+ok 14 - shortlist distinguishes identical catalog codes at different institutions
+  ---
+  duration_ms: 0.067542
+  ...
+# Subtest: finance and econometrics directions enter the query only with profile context
+ok 15 - finance and econometrics directions enter the query only with profile context
+  ---
+  duration_ms: 0.072958
+  ...
+# Subtest: cards and shortlist labels show catalog code and institution, including missing metadata
+ok 16 - cards and shortlist labels show catalog code and institution, including missing metadata
+  ---
+  duration_ms: 0.042917
+  ...
+# Subtest: student notices explain unavailable details without leaking identifier flags or changing API metadata
+ok 17 - student notices explain unavailable details without leaking identifier flags or changing API metadata
+  ---
+  duration_ms: 0.123417
+  ...
+# Subtest: catalog-code identity alone is not a student warning
+ok 18 - catalog-code identity alone is not a student warning
+  ---
+  duration_ms: 0.051375
+  ...
+# Subtest: notices distinguish scheduling gaps, section differences and other unresolved details
+ok 19 - notices distinguish scheduling gaps, section differences and other unresolved details
+  ---
+  duration_ms: 0.099834
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44.723667
+
+> wayfind-frontend@0.1.0 check
+> node --check src/app.js && node --check src/api.mjs && node --check src/shortlist.mjs
+

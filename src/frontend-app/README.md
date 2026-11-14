@@ -79,3 +79,22 @@ not a new backend taxonomy or validated academic sequences.
 Manual checks: submit a whitespace-only query; run all three synthetic scenarios; retry after error; deselect synthetic mode and verify a backend-unavailable error; repeat at a narrow viewport. Confirm inputs remain editable, old results clear, status is announced, and unsafe source schemes cannot become links.
 
 See [VERIFICATION.md](VERIFICATION.md) for the earlier frontend observations and [the integration report](../../docs/ms2/integration-report.md) for the team’s recorded container run.
+
+## Expanded catalog and institution-aware cards
+
+The full `src/docker-compose.yml` pipeline stages `data/serving-catalog/catalog.csv`
+and loads the pinned v0.2 ranker. Cards and saved courses show the school and
+catalog code. Canonical IDs prevent courses at different institutions from
+colliding. Finance and econometrics direction choices are optional query context,
+not filters or validated career/degree paths.
+
+Run the real-model regression from the repository root after Compose is healthy:
+
+```sh
+python3 src/frontend-app/scripts/smoke_expanded_catalog.py \
+  --backend http://127.0.0.1:8000 --frontend http://127.0.0.1:8080 \
+  --output artifacts/expanded-catalog-smoke.json
+```
+
+See [the integration record](../../docs/ms3/expanded-catalog-integration.md) for
+local verification, screenshots, model identity and the cloud rebuild boundary.

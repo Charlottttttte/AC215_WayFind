@@ -42,6 +42,12 @@ class SearchRequest(BaseModel):
 
 class CourseResult(BaseModel):
     course_id: str
+    canonical_course_id: str
+    subject_catalog: str
+    school: str
+    source_course_id: str
+    course_id_type: str
+    offering_ids: list[str]
     title: str
     term: str
     description: str
@@ -71,6 +77,12 @@ def to_result(hit: Hit, ranker_score: float | None = None) -> CourseResult:
     course = hit.course
     return CourseResult(
         course_id=course.course_id,
+        canonical_course_id=course.canonical_course_id,
+        subject_catalog=course.subject_catalog,
+        school=course.school,
+        source_course_id=course.source_course_id,
+        course_id_type=course.course_id_type,
+        offering_ids=course.offering_ids,
         title=course.title,
         term="; ".join(course.terms),
         description=course.description,

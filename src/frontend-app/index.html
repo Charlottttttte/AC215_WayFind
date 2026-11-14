@@ -21,6 +21,8 @@
           <label for="goal">What is your direction? <span>Optional</span></label>
           <select id="goal" name="goal" aria-describedby="direction-help">
             <option value="still_exploring" selected>Still exploring</option>
+            <option value="economics_econometrics">Economics &amp; Econometrics</option>
+            <option value="finance">Finance &amp; Financial Economics</option>
             <option value="machine_learning">AI &amp; Machine Learning</option>
             <option value="statistical_modeling">Statistics &amp; Statistical Modeling</option>
             <option value="applied_data_science">Applied Data Science</option>
@@ -36,7 +38,7 @@
           <label for="interests">What would you like to explore?</label><textarea id="interests" name="interests" rows="3" required maxlength="1500" placeholder="E.g. interpretable machine learning and responsible AI"></textarea>
           <label class="check"><input type="checkbox" name="include_profile" id="include-profile">Include my background, direction and completed courses in the search</label>
           <p class="hint" id="profile-help">Search uses your interests by default. Adding profile context can change the matches; it does not check course level, prerequisites or exclude completed courses.</p>
-          <div class="examples" aria-label="Example interests"><span>Start with an idea</span><button type="button" data-example="Bayesian statistics" data-goal="statistical_modeling">Bayesian statistics</button><button type="button" data-example="Deep learning and computer vision" data-goal="machine_learning">Deep learning</button><button type="button" data-example="Interpretable machine learning and responsible AI" data-goal="responsible_ai">Responsible AI</button></div>
+          <div class="examples" aria-label="Example interests"><span>Start with an idea</span><button type="button" data-example="finance or econometrics" data-goal="economics_econometrics">Finance &amp; econometrics</button><button type="button" data-example="Bayesian statistics" data-goal="statistical_modeling">Bayesian statistics</button><button type="button" data-example="Deep learning and computer vision" data-goal="machine_learning">Deep learning</button><button type="button" data-example="Interpretable machine learning and responsible AI" data-goal="responsible_ai">Responsible AI</button></div>
           <details class="preview-settings"><summary>Preview options</summary><label class="check"><input type="checkbox" id="mock-mode">Use synthetic sample results</label><label for="scenario">Sample scenario</label><select id="scenario"><option value="success">Results</option><option value="empty">No matches</option><option value="error">Service error</option></select><p class="hint">For interface testing only. Samples are not real courses or retrieval evidence.</p></details>
           <button id="submit" type="submit">Explore courses <span aria-hidden="true">↗</span></button>
         </form>
@@ -45,7 +47,7 @@
         <p id="status" role="status" aria-live="polite">Start with what interests you. We’ll take it from there.</p><p id="error" role="alert" hidden></p><p id="provenance" class="hint"></p>
         <p id="search-summary" class="search-summary" hidden></p><button type="button" id="retry-search" class="secondary-button" hidden>Retry this search ↗</button>
         <div id="results" aria-busy="false"><div class="empty-state"><div class="compass" aria-hidden="true">↗</div><h3>There’s more than one way forward.</h3><p>Tell us what you know and what you’re curious about. Your course matches and their sources will appear here.</p><div class="steps"><span>YOUR INTERESTS</span><b>→</b><span>RELEVANT COURSES</span><b>→</b><span>SUPPORTING SOURCES</span></div></div></div>
-        <p class="advising-note">Search covers a limited data science course snapshot, not the full Harvard catalog. Your subject may be missing; returned courses can teach related methods without covering the subject itself. Confirm degree requirements, prerequisites, course level and future offerings with your program advisor.</p>
+        <p class="advising-note">Search covers selected data science, economics and finance courses from Harvard, MIT and Brown, not their full catalogs. Courses at another institution are discovery references; enrollment or transfer credit is not guaranteed. Your subject may be missing; returned courses can teach related methods without covering the subject itself. Confirm degree requirements, prerequisites, course level and future offerings with your program advisor.</p>
         <section class="shortlist panel" aria-labelledby="shortlist-title"><div class="section-heading"><span class="step">03</span><div><p class="eyebrow">KEEP WHAT SPARKS AN IDEA</p><h2 id="shortlist-title">Your course shortlist</h2></div><span id="shortlist-count" class="badge">0 saved</span></div><p class="hint">Save courses to revisit during this session. Refreshing clears the list. Saving a course does not add it to a validated degree plan.</p><p id="shortlist-status" role="status" aria-live="polite" class="hint"></p><div id="shortlist"><p class="shortlist-empty">See something interesting? Choose “Save course” on a result to keep it here.</p></div></section>
       </section>
     </div>

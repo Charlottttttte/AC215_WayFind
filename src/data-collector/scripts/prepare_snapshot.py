@@ -37,7 +37,7 @@ def prepare(source: Path, output: Path, output_name: str = "scraped_sheet1.csv")
         'dataset_sha256': digest,
         'dataset_version': version,
         'rows': len(rows),
-        'unique_courses': len({row['subject_catalog'].strip() for row in rows}),
+        'unique_courses': len({(row.get('canonical_course_id') or row['subject_catalog']).strip() for row in rows}),
         'source_dates': sorted({row['retrieved_at'] for row in rows}),
         'output_file': output_name,
         'note': 'Validated byte-preserving replay of a processed snapshot; no live collection performed.',

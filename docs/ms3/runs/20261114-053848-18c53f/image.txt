@@ -1,0 +1,1 @@
+us-central1-docker.pkg.dev/ac215-508223/wayfind/backend@sha256:69b67a226d9470fd06a7fcb4411466bfaaf0c13b270f0f10ea0c128ab8f794e2

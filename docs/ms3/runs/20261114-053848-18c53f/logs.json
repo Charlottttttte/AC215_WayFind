@@ -1,0 +1,22 @@
+[
+  {
+    "insertId": "6af7f54e0002abdacf7bd897",
+    "labels": {
+      "instanceId": "00e8a408bd6ebaef361d352667af51ba1646e940dcecd91aa55d7ad09eee90252c976dabc316d340314c0d7601e8ba792c7f404f7b87ec9f253d20190ccb9a4c4d846f6ca13b4295af18ca3c06b3c8a7a62f5e2798a94bb37b0f"
+    },
+    "logName": "projects/ac215-508223/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-11-14T05:44:46.301425181Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "wayfind-api",
+        "location": "us-central1",
+        "project_id": "ac215-508223",
+        "revision_name": "wayfind-api-00005-zvz",
+        "service_name": "wayfind-api"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-11-14 05:44:46,175 INFO wayfind.api: {\"event\": \"search\", \"request_id\": \"ms3-smoke-63065f6c072b411ab3915342b0d4045e\", \"dataset_version\": \"catalog-sha256-875a4d311718\", \"ranker_version\": \"linear-ms3-labels-v0.2-641ab3db15\", \"model_version\": \"linear-ms3-labels-v0.2-641ab3db15\", \"ranker_artifact_sha256\": \"61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8\", \"query_chars\": 49, \"top_k\": 3, \"ranking_mode\": \"reranked\", \"candidate_count\": 20, \"results\": [\"mit:15.425\", \"brown:ECON 1780\", \"mit:15.434\"], \"latency_ms\": 275.36}",
+    "timestamp": "2026-11-14T05:44:46.175066Z"
+  }
+]

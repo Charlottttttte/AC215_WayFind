@@ -14,10 +14,12 @@ catalog (PR #27). The first one, further down, was trained on the original 36 Ha
   Harvard courses.
 - **Labels:** `ms3-labels-v0.2`: 112 queries in 37 scenario groups, 466 judged pairs (286 strong, 180 related),
   still LLM-generated and provisional. 16 queries are about finance or econometrics (`finance-*`).
-- **Course IDs:** the new labels name courses by school (`harvard:APCOMP 209A`), while the retriever uses the
-  catalog code (`APCOMP 209A`). `wayfind_training.labels.catalog_aliases` maps one to the other, and refuses a
-  catalog where two schools share a code (none do: 505 codes, 505 canonical IDs).
-- **Training code and method:** unchanged, apart from that mapping and a finance slice in the cross-validation report.
+- **Course IDs:** the recorded v0.2 run mapped school-qualified labels onto catalog codes.
+  The [subsequent serving integration](../expanded-catalog-integration.md) now preserves canonical IDs
+  in both retrieval and training; unique legacy codes can still be translated. Codes shared by
+  schools remain distinct. The catalog bytes, embedding text, feature definitions and pinned model
+  weights are unchanged; the recorded training run itself has not been rerun by that integration.
+- **Training method:** the recorded run added the mapping and a finance slice in the cross-validation report.
 
 ### Recorded Vertex AI run
 

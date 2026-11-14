@@ -1,3 +1,8 @@
+> Current submission: [505-course v0.2 integration and access instructions](submission.md).
+> The November 11–12 records below retain their original versions and evidence.
+> Current canonical course identity, student notices and test results are in
+> [the expanded integration record](expanded-catalog-integration.md).
+
 # MS3 API integration — Akshaya
 
 Latest Git, data, pipeline-model and GCP status:

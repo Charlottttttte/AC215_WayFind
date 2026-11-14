@@ -1,0 +1,13 @@
+{
+  "source_commit": "5a6f27ac1232308ac6fe83fcbe8ba79721210e9b",
+  "source_branch": "akshaya/ms3-expanded-course-cards",
+  "pull_request": "https://github.com/Charlottttttte/AC215_WayFind/pull/31",
+  "archive_sha256": "821710e35ff6aff7f48688e10d12ab671d69822eee87e48561d0aa7d20d34fff",
+  "archive_method": "git archive with allowlisted deployment inputs from the published commit",
+  "upload_destination": "Brown Cloud Shell for ac215-508223",
+  "reason": "Cloud Shell has no GitHub authentication; no GitHub credentials were copied.",
+  "deployment_run": "20261114-053848-18c53f",
+  "deployed_revision": "wayfind-api-00005-zvz",
+  "deployed_source_hashes_match_published_files": true,
+  "evidence_archive_sha256": "7268c68703d55e851e5fcd06899ba20c308d6f2d406d043e7f02fc004d6f039c"
+}
