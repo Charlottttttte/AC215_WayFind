@@ -66,7 +66,7 @@ class TrainingRows:
 
 
 def train(args: argparse.Namespace) -> dict:
-    splits, split_manifest = load_splits(args.splits)
+    splits, split_manifest = load_splits(args.splits, args.courses)
     workspace = open_workspace(args.courses, args.index_dir, args.embedder, args.min_score)
     label_version = split_manifest["dataset_version"]
     dims = len(workspace.embedder.embed(["dimension probe"])[0])

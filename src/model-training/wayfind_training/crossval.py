@@ -51,7 +51,7 @@ def summarize(per_query: list[dict], k: int, seed: int) -> dict:
 
 
 def crossval(args: argparse.Namespace) -> dict:
-    splits, manifest = load_splits(args.splits)
+    splits, manifest = load_splits(args.splits, args.courses)
     workspace = open_workspace(args.courses, args.index_dir, args.embedder, args.min_score)
     settings = (args.feature_set, args.l2, args.unjudged_weight)
 
@@ -68,13 +68,24 @@ def crossval(args: argparse.Namespace) -> dict:
         scored = [q for q in pool if q.group in fold]
         held_out += evaluate_queries(scored, workspace.serving, fit_reranker(workspace, fit_on, *settings),
                                      args.k, args.candidate_k, args.seed)["per_query"]
+    slices = {}
+    for name, prefix in args.slice:
+        # A query belongs to the slice if its ID or its scenario group starts with the prefix
+        # (e.g. finance-econometrics-1 sits in the stat-inference group).
+        member = lambda row: row["query_id"].startswith(prefix) or row["group"].startswith(prefix)
+        inside = [row for row in held_out if member(row)]
+        if inside:
+            slices[name] = {"prefix": prefix, "groups": len({row["group"] for row in inside}),
+                            **summarize(inside, args.k, args.seed)}
+            slices[f"not_{name}"] = summarize([row for row in held_out if not member(row)], args.k, args.seed)
     return {
         "label_dataset_version": manifest["dataset_version"],
         "embedding_model": workspace.embedder.name,
         "settings": {"feature_set": args.feature_set, "l2": args.l2, "unjudged_weight": args.unjudged_weight,
                      "k": args.k, "candidate_k": args.candidate_k, "min_score": args.min_score, "seed": args.seed},
         "train_in_sample": summarize(in_sample["per_query"], args.k, args.seed),
-        "grouped_cv": {"folds": args.folds, "groups": len(groups), **summarize(held_out, args.k, args.seed)},
+        "grouped_cv": {"folds": args.folds, "groups": len(groups), **summarize(held_out, args.k, args.seed),
+                       "slices": slices},
         "per_query": [{key: row[key] for key in ("query_id", "group", "baseline_metrics", "ranker_metrics")} for row in held_out],
     }
 
@@ -94,9 +105,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--l2", type=float, default=0.1)
     parser.add_argument("--unjudged-weight", type=float, default=0.25)
     parser.add_argument("--folds", type=int, default=5)
+    parser.add_argument("--slice", nargs=2, action="append", metavar=("NAME", "PREFIX"),
+                        help="also report held-out queries whose ID or scenario group starts with PREFIX "
+                             "(default: finance finance-)")
     parser.add_argument("--seed", type=int, default=215)
     parser.add_argument("--out", type=Path)
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    args.slice = args.slice or [["finance", "finance-"]]
+    return args
 
 
 def main(argv: list[str] | None = None) -> None:

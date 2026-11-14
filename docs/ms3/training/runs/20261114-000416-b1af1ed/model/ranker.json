@@ -1,0 +1,64 @@
+{
+  "format": "wayfind-linear-ranker/v1",
+  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "dataset_version": "ms3-labels-v0.2",
+  "feature_names": [
+    "chunk_cos",
+    "title_cos",
+    "doc_cos",
+    "lex_title",
+    "lex_doc"
+  ],
+  "mean": [
+    0.18972874,
+    0.16673691,
+    0.18999755,
+    0.01692315,
+    0.08611774
+  ],
+  "std": [
+    0.12037262,
+    0.1201236,
+    0.12286818,
+    0.06365875,
+    0.14371195
+  ],
+  "weights": [
+    0.64910195,
+    0.66868906,
+    0.55152941,
+    0.12951218,
+    0.43471853
+  ],
+  "metadata": {
+    "label_dataset_version": "ms3-labels-v0.2",
+    "split_manifest_sha256": "af6bdf0ac56e3071928136af0675de425b59a790bbb45dcfa4de9b659a4d6f31",
+    "split_files_sha256": {
+      "test": "2131c75519163bd7bda037c832b3abd094e4137d8146437d47eda9a1df4c9627",
+      "train": "43bc55e8e89e25acbb2da734b3132c5775ae46dc71f02dc294d7143ed07c4e6b",
+      "validation": "67c995d6316297915fb9d6a1e8e96052fbcd63e297042cc073fdaa333378dc9b"
+    },
+    "course_dataset_version": "catalog-sha256-875a4d311718",
+    "course_dataset_sha256": "828a72049065b0801396bb1c660fbf4ef5aa7a88579101495fcf4ce4e40f749e",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "code": {
+      "commit": "b1af1ed7c02b213484fd0939844ddf8f66562f37",
+      "dirty": false
+    },
+    "seed": 215,
+    "feature_set": "base",
+    "l2": 0.01,
+    "unjudged_weight": 0.25,
+    "fit_on": "train+validation",
+    "fit": {
+      "iterations": 10,
+      "loss": 0.08348401231867748,
+      "pairs": 203752,
+      "pair_accuracy": 0.9749322228940337
+    },
+    "k": 5,
+    "candidate_k": 20,
+    "min_score": 0.25
+  }
+}

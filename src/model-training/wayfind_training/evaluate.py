@@ -29,7 +29,7 @@ from wayfind_retrieval.search import Retriever
 
 import numpy as np
 
-from .labels import LabeledQuery, load_split
+from .labels import LabeledQuery, catalog_aliases, load_split, translate
 
 DEFAULT_K = 5
 DEFAULT_CANDIDATE_K = 20
@@ -150,7 +150,7 @@ def main(argv: list[str] | None = None) -> None:
         "course_dataset_version": workspace.index_manifest["dataset_version"],
         "embedding_model": workspace.embedder.name,
         "split": str(args.split),
-        **evaluate_queries(load_split(args.split), workspace.serving, reranker, args.k, args.candidate_k, args.seed),
+        **evaluate_queries(translate(load_split(args.split), catalog_aliases(args.courses)), workspace.serving, reranker, args.k, args.candidate_k, args.seed),
     }
     text = json.dumps(report, indent=2)
     if args.out:

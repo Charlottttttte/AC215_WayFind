@@ -1,0 +1,52 @@
+{
+  "what": "Local check: the API (create_app, unchanged) loads this model with data/serving-catalog/catalog.csv, WAYFIND_RANKER_REQUIRED=true, 20 candidates, min_score 0.25",
+  "code_commit": "b1af1ed7c02b213484fd0939844ddf8f66562f37",
+  "searches": [
+    {
+      "query": "I want courses on corporate finance and valuation",
+      "http_status": 200,
+      "ranking_mode": "reranked",
+      "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+      "results": [
+        "15.425 - Corporate Finance",
+        "ECON 1780 - Advanced Topics in Corporate Finance",
+        "15.434 - Advanced Corporate Finance",
+        "15.4341 - Advanced Corporate Finance",
+        "15.738 - Corporate Finance for Turbulence and Innovation"
+      ]
+    },
+    {
+      "query": "econometrics for causal inference with economic data",
+      "http_status": 200,
+      "ranking_mode": "reranked",
+      "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+      "results": [
+        "14.381 - Estimation and Inference for Linear Causal and Structural Models",
+        "14.320 - Econometric Data Science",
+        "14.32 - Econometric Data Science",
+        "ECON 2390 - Applied Econometrics I",
+        "14.36 - Advanced Econometrics"
+      ]
+    },
+    {
+      "query": "I want to deploy and maintain machine learning systems.",
+      "http_status": 200,
+      "ranking_mode": "reranked",
+      "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+      "results": [
+        "CSCI 1420 - Machine Learning",
+        "COMPSCI 1810 - Machine Learning",
+        "6.7900 - Machine Learning",
+        "DATA 2060 - Machine Learning: from Theory to Algorithms",
+        "COMPSCI 2822R - Topics in Machine Learning: Effective AI Support in Human+AI Settings"
+      ]
+    }
+  ],
+  "status": {
+    "status": "ok",
+    "ranking_mode": "reranked",
+    "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
+    "dataset_version": "catalog-sha256-875a4d311718",
+    "courses": 505
+  }
+}

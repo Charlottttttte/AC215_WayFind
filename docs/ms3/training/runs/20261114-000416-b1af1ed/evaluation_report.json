@@ -1,0 +1,804 @@
+{
+  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "split": "test",
+  "label_dataset_version": "ms3-labels-v0.2",
+  "split_manifest_sha256": "af6bdf0ac56e3071928136af0675de425b59a790bbb45dcfa4de9b659a4d6f31",
+  "split_files_sha256": {
+    "test": "2131c75519163bd7bda037c832b3abd094e4137d8146437d47eda9a1df4c9627",
+    "train": "43bc55e8e89e25acbb2da734b3132c5775ae46dc71f02dc294d7143ed07c4e6b",
+    "validation": "67c995d6316297915fb9d6a1e8e96052fbcd63e297042cc073fdaa333378dc9b"
+  },
+  "course_dataset_version": "catalog-sha256-875a4d311718",
+  "course_dataset_sha256": "828a72049065b0801396bb1c660fbf4ef5aa7a88579101495fcf4ce4e40f749e",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "code": {
+    "commit": "b1af1ed7c02b213484fd0939844ddf8f66562f37",
+    "dirty": false
+  },
+  "seed": 215,
+  "k": 5,
+  "candidate_k": 20,
+  "min_score": 0.25,
+  "queries": 22,
+  "baseline": {
+    "hit@5": 0.9091,
+    "mrr": 0.8333,
+    "ndcg@5": 0.6376
+  },
+  "ranker": {
+    "hit@5": 0.8182,
+    "mrr": 0.7727,
+    "ndcg@5": 0.6081
+  },
+  "delta": {
+    "hit@5": -0.0909,
+    "mrr": -0.0606,
+    "ndcg@5": -0.0295
+  },
+  "delta_bootstrap": {
+    "mrr": {
+      "ci95": [
+        -0.1364,
+        0.0
+      ],
+      "groups": 6,
+      "fraction_of_resamples_ranker_better": 0.0
+    },
+    "ndcg@5": {
+      "ci95": [
+        -0.0941,
+        0.0132
+      ],
+      "groups": 6,
+      "fraction_of_resamples_ranker_better": 0.224
+    }
+  },
+  "label_coverage": {
+    "judged_relevant": 58,
+    "judged_relevant_in_candidates": 43,
+    "fraction": 0.7414,
+    "queries_without_relevant_candidate": []
+  },
+  "per_query": [
+    {
+      "query_id": "ai-planning-1",
+      "group": "ai-planning",
+      "relevant": [
+        "COMPSCI 1820",
+        "COMPSCI 1840"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1820",
+        "COMPSCI 2822R",
+        "DATA 2010",
+        "COMPSCI 1840",
+        "COMPSCI 1810"
+      ],
+      "ranker": [
+        "COMPSCI 1820",
+        "COMPSCI 1810",
+        "COMPSCI 2822R",
+        "COMPSCI 1840",
+        "BIOL 2595"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      }
+    },
+    {
+      "query_id": "ai-planning-2",
+      "group": "ai-planning",
+      "relevant": [
+        "COMPSCI 1820",
+        "COMPSCI 1840"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1820",
+        "COMPSCI 1840",
+        "COMPSCI 2822R",
+        "14.C896",
+        "14.C396"
+      ],
+      "ranker": [
+        "COMPSCI 1820",
+        "COMPSCI 1840",
+        "COMPSCI 2822R",
+        "COMPSCI 2821R",
+        "14.C896"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "ai-sequential-decisions-1",
+      "group": "reinforcement",
+      "relevant": [
+        "COMPSCI 1820",
+        "COMPSCI 1840"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1820",
+        "COMPSCI 1840",
+        "6.7940",
+        "6.5340",
+        "15.C57"
+      ],
+      "ranker": [
+        "COMPSCI 1840",
+        "COMPSCI 1820",
+        "14.163",
+        "6.5340",
+        "14.C395"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "ai-sequential-decisions-2",
+      "group": "reinforcement",
+      "relevant": [
+        "COMPSCI 1820",
+        "COMPSCI 1840"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1820",
+        "COMPSCI 1840",
+        "COMPSCI 2822R",
+        "ECON 2090",
+        "14.C895"
+      ],
+      "ranker": [
+        "COMPSCI 1820",
+        "14.C396",
+        "14.C896",
+        "COMPSCI 1840",
+        "14.C895"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      }
+    },
+    {
+      "query_id": "data-systems-1",
+      "group": "data-systems",
+      "relevant": [
+        "APCOMP 215",
+        "COMPSCI 1650",
+        "DATA 1050"
+      ],
+      "relevant_in_candidates": 3,
+      "baseline": [
+        "COMPSCI 1650",
+        "DATA 1050",
+        "6.5230",
+        "15.458",
+        "6.5080"
+      ],
+      "ranker": [
+        "COMPSCI 1650",
+        "DATA 1050",
+        "6.5230",
+        "15.458",
+        "COMPSCI 1450"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "data-systems-2",
+      "group": "data-systems",
+      "relevant": [
+        "APCOMP 215",
+        "COMPSCI 1650",
+        "DATA 1050"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1650",
+        "DATA 1050",
+        "6.5230",
+        "15.458",
+        "DATA 2050"
+      ],
+      "ranker": [
+        "COMPSCI 1650",
+        "DATA 1050",
+        "ECON 0180A",
+        "ECON 1000",
+        "6.5230"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "distributed-data-1",
+      "group": "data-systems",
+      "relevant": [
+        "COMPSCI 1450",
+        "COMPSCI 1650",
+        "DATA 1050"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "DATA 1050",
+        "COMPSCI 1650",
+        "ECON 1660",
+        "ECON 1000",
+        "ECON 0180A"
+      ],
+      "ranker": [
+        "COMPSCI 1650",
+        "ECON 1000",
+        "ECON 1660",
+        "ECON 0180A",
+        "DATA 1050"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6508205185601091
+      }
+    },
+    {
+      "query_id": "distributed-data-2",
+      "group": "data-systems",
+      "relevant": [
+        "COMPSCI 1450",
+        "COMPSCI 1650",
+        "DATA 1050"
+      ],
+      "relevant_in_candidates": 3,
+      "baseline": [
+        "COMPSCI 1650",
+        "DATA 1050",
+        "APCOMP 209A",
+        "DATA 2050",
+        "DATA 2060"
+      ],
+      "ranker": [
+        "COMPSCI 1650",
+        "DATA 1050",
+        "APCOMP 215",
+        "DATA 2050",
+        "DATA 1030"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "fairness-1",
+      "group": "fairness",
+      "relevant": [
+        "APCOMP 221",
+        "COMPSCI 2822R",
+        "CSCI 1420",
+        "DATA 2050"
+      ],
+      "relevant_in_candidates": 3,
+      "baseline": [
+        "APCOMP 221",
+        "CSCI 1491",
+        "DATA 2050",
+        "DATA 1250",
+        "STAT 2550"
+      ],
+      "ranker": [
+        "APCOMP 221",
+        "DATA 2050",
+        "CSCI 1491",
+        "DATA 2980",
+        "APCOMP 209A"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5855700749881525
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      }
+    },
+    {
+      "query_id": "fairness-2",
+      "group": "fairness",
+      "relevant": [
+        "APCOMP 221",
+        "COMPSCI 2822R",
+        "CSCI 1420",
+        "DATA 2050"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "DATA 2050",
+        "APCOMP 221",
+        "ECON 0180A",
+        "ECON 1000",
+        "COMPSCI 1650"
+      ],
+      "ranker": [
+        "DATA 2050",
+        "APCOMP 221",
+        "ECON 0180A",
+        "ECON 1000",
+        "14.310"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      }
+    },
+    {
+      "query_id": "language-applications-1",
+      "group": "language-models",
+      "relevant": [
+        "6.8610",
+        "COMPSCI 1810",
+        "COMPSCI 1870"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1870",
+        "6.8610",
+        "APCOMP 215",
+        "COMPSCI 2821R",
+        "COMPSCI 2822R"
+      ],
+      "ranker": [
+        "COMPSCI 1870",
+        "6.8610",
+        "COMPSCI 1520",
+        "COMPSCI 2821R",
+        "APCOMP 215"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "language-applications-2",
+      "group": "language-models",
+      "relevant": [
+        "6.8610",
+        "COMPSCI 1810",
+        "COMPSCI 1870"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1870",
+        "ECON 2460",
+        "6.8610",
+        "DATA 2060",
+        "APCOMP 299R"
+      ],
+      "ranker": [
+        "ECON 2460",
+        "COMPSCI 1870",
+        "6.8610",
+        "ECON 1680",
+        "APCOMP 299R"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7039180890341347
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.5307212739772434
+      }
+    },
+    {
+      "query_id": "language-models-1",
+      "group": "language-models",
+      "relevant": [
+        "6.8610",
+        "COMPSCI 1810",
+        "COMPSCI 1870"
+      ],
+      "relevant_in_candidates": 3,
+      "baseline": [
+        "COMPSCI 1870",
+        "6.8610",
+        "DATA 2010",
+        "DATA 2060",
+        "DATA 1030"
+      ],
+      "ranker": [
+        "COMPSCI 1870",
+        "6.8610",
+        "COMPSCI 1520",
+        "COMPSCI 2821R",
+        "DATA 2010"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "language-models-2",
+      "group": "language-models",
+      "relevant": [
+        "6.8610",
+        "COMPSCI 1810",
+        "COMPSCI 1870"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1870",
+        "ECON 2460",
+        "DATA 2060",
+        "APCOMP 297R",
+        "APCOMP 299R"
+      ],
+      "ranker": [
+        "COMPSCI 1870",
+        "ECON 2460",
+        "COMPSCI 1520",
+        "6.8610",
+        "COMPSCI 1820"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6713860725233041
+      }
+    },
+    {
+      "query_id": "ml-production-1",
+      "group": "ml-production",
+      "relevant": [
+        "APCOMP 215",
+        "COMPSCI 1650"
+      ],
+      "relevant_in_candidates": 1,
+      "baseline": [
+        "DATA 2060",
+        "COMPSCI 1810",
+        "APCOMP 215",
+        "CSCI 1420",
+        "6.7900"
+      ],
+      "ranker": [
+        "CSCI 1420",
+        "COMPSCI 1810",
+        "6.7900",
+        "DATA 2060",
+        "COMPSCI 2822R"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.3065735963827292
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "ml-production-2",
+      "group": "ml-production",
+      "relevant": [
+        "APCOMP 215",
+        "COMPSCI 1650"
+      ],
+      "relevant_in_candidates": 1,
+      "baseline": [
+        "COMPSCI 1820",
+        "COMPSCI 2822R",
+        "14.C896",
+        "14.C396",
+        "COMPSCI 2823R"
+      ],
+      "ranker": [
+        "COMPSCI 2821R",
+        "COMPSCI 1820",
+        "COMPSCI 2822R",
+        "CSCI 1302",
+        "14.C896"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "privacy-1",
+      "group": "fairness",
+      "relevant": [
+        "APCOMP 215",
+        "APCOMP 221"
+      ],
+      "relevant_in_candidates": 1,
+      "baseline": [
+        "APCOMP 221",
+        "COMPSCI 1650",
+        "ECON 0180D",
+        "CSCI 1420",
+        "DATA 2050"
+      ],
+      "ranker": [
+        "APCOMP 221",
+        "COMPSCI 1650",
+        "ECON 0180D",
+        "DATA 2050",
+        "DATA 1050"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "privacy-2",
+      "group": "fairness",
+      "relevant": [
+        "APCOMP 215",
+        "APCOMP 221"
+      ],
+      "relevant_in_candidates": 1,
+      "baseline": [
+        "DATA 2050",
+        "APCOMP 221",
+        "APCOMP 209A",
+        "6.3732",
+        "DATA 1030"
+      ],
+      "ranker": [
+        "DATA 2050",
+        "APCOMP 221",
+        "DATA 1030",
+        "DATA 2980",
+        "APCOMP 209A"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      }
+    },
+    {
+      "query_id": "real-world-ai-1",
+      "group": "ml-production",
+      "relevant": [
+        "APCOMP 209B",
+        "APCOMP 215"
+      ],
+      "relevant_in_candidates": 1,
+      "baseline": [
+        "COMPSCI 2822R",
+        "APCOMP 215",
+        "COMPSCI 1820",
+        "14.C896",
+        "14.C396"
+      ],
+      "ranker": [
+        "14.C896",
+        "14.C396",
+        "CSCI 1302",
+        "COMPSCI 1820",
+        "COMPSCI 2822R"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "real-world-ai-2",
+      "group": "ml-production",
+      "relevant": [
+        "APCOMP 209B",
+        "APCOMP 215"
+      ],
+      "relevant_in_candidates": 1,
+      "baseline": [
+        "COMPSCI 1820",
+        "14.C396",
+        "COMPSCI 2822R",
+        "14.C896",
+        "COMPSCI 2823R"
+      ],
+      "ranker": [
+        "COMPSCI 1820",
+        "14.C396",
+        "14.C896",
+        "COMPSCI 2822R",
+        "CSCI 1302"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "reinforcement-1",
+      "group": "reinforcement",
+      "relevant": [
+        "6.7940",
+        "COMPSCI 1820",
+        "COMPSCI 1840"
+      ],
+      "relevant_in_candidates": 3,
+      "baseline": [
+        "COMPSCI 1840",
+        "COMPSCI 1820",
+        "6.7940",
+        "COMPSCI 2822R",
+        "6.7900"
+      ],
+      "ranker": [
+        "COMPSCI 1840",
+        "6.7940",
+        "COMPSCI 1820",
+        "APMTH 226",
+        "COMPSCI 2822R"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "reinforcement-2",
+      "group": "reinforcement",
+      "relevant": [
+        "6.7940",
+        "COMPSCI 1820",
+        "COMPSCI 1840"
+      ],
+      "relevant_in_candidates": 2,
+      "baseline": [
+        "COMPSCI 1840",
+        "14.164",
+        "ECON 2190E",
+        "ECON 2530",
+        "14.13"
+      ],
+      "ranker": [
+        "COMPSCI 1840",
+        "14.13",
+        "14.131",
+        "COMPSCI 1820",
+        "ECON 2530"
+      ],
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6713860725233041
+      }
+    }
+  ]
+}

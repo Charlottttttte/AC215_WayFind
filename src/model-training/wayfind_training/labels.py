@@ -11,6 +11,7 @@ catalog course is *unjudged* for that query: unknown, not a verified negative.
 
 from __future__ import annotations
 
+import csv
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -46,10 +47,44 @@ def load_split(path: Path) -> list[LabeledQuery]:
     return sorted(queries.values(), key=lambda q: q.query_id)
 
 
-def load_splits(directory: Path) -> tuple[dict[str, list[LabeledQuery]], dict]:
-    """Return ({split: queries}, split_manifest) and check that no scenario group leaks."""
+def catalog_aliases(courses: Path) -> dict[str, str]:
+    """Map label course IDs to the IDs the retriever uses.
+
+    The multi-school serving catalog labels courses by ``canonical_course_id``
+    (``harvard:APCOMP 209A``), while the retriever keys courses by ``subject_catalog``
+    (``APCOMP 209A``). Older single-school CSVs have no canonical column and need no mapping.
+    Fails if two schools share a catalog code, because the retriever would merge them.
+    """
+    with courses.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    aliases: dict[str, str] = {}
+    owner: dict[str, str] = {}
+    for row in rows:
+        canonical = (row.get("canonical_course_id") or "").strip()
+        code = (row.get("subject_catalog") or "").strip()
+        if not canonical or not code:
+            continue
+        if owner.setdefault(code, canonical) != canonical:
+            raise ValueError(f"{courses}: {owner[code]} and {canonical} share catalog code {code!r}; "
+                             "the retriever would merge them")
+        aliases[canonical] = code
+    return aliases
+
+
+def translate(queries: list[LabeledQuery], aliases: dict[str, str]) -> list[LabeledQuery]:
+    for query in queries:
+        query.relevance = {aliases.get(course, course): grade for course, grade in query.relevance.items()}
+    return queries
+
+
+def load_splits(directory: Path, courses: Path | None = None) -> tuple[dict[str, list[LabeledQuery]], dict]:
+    """Return ({split: queries}, split_manifest) and check that no scenario group leaks.
+
+    With ``courses``, label course IDs are translated to retriever IDs (see ``catalog_aliases``).
+    """
     manifest = json.loads((directory / "split_manifest.json").read_text())
-    splits = {name: load_split(directory / f"{name}.jsonl") for name in SPLITS}
+    aliases = catalog_aliases(courses) if courses else {}
+    splits = {name: translate(load_split(directory / f"{name}.jsonl"), aliases) for name in SPLITS}
     seen: dict[str, str] = {}
     for name, queries in splits.items():
         for query in queries:

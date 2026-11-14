@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from wayfind_training.fit import fit_pairwise, preference_pairs, standardization
-from wayfind_training.labels import LabeledQuery, load_split, load_splits
+from wayfind_training.labels import LabeledQuery, catalog_aliases, load_split, load_splits
 
 from conftest import SPLITS, write_splits
 
@@ -16,6 +16,33 @@ def test_load_splits_groups_queries(splits_dir):
     bayes = splits["train"][1]
     assert bayes.relevance == {"TEST 101": 2, "TEST 303": 1}
     assert bayes.relevant == {"TEST 101", "TEST 303"}
+
+
+def write_catalog(path, rows):
+    path.write_text("subject_catalog,title,description,canonical_course_id\n"
+                    + "".join(f"{code},T,D,{canonical}\n" for code, canonical in rows))
+    return path
+
+
+def test_canonical_label_ids_are_mapped_to_retriever_ids(tmp_path):
+    canonical = {name: [(qid, text, group, {f"test:{c}": g for c, g in grades.items()})
+                        for qid, text, group, grades in queries] for name, queries in SPLITS.items()}
+    catalog = write_catalog(tmp_path / "catalog.csv",
+                            [("TEST 101", "test:TEST 101"), ("TEST 202", "test:TEST 202"), ("TEST 303", "test:TEST 303")])
+    splits, _ = load_splits(write_splits(tmp_path / "splits", canonical), catalog)
+    assert splits["train"][1].relevance == {"TEST 101": 2, "TEST 303": 1}
+
+
+def test_catalog_code_shared_by_two_schools_is_rejected(tmp_path):
+    catalog = write_catalog(tmp_path / "catalog.csv", [("ECON 101", "brown:ECON 101"), ("ECON 101", "mit:ECON 101")])
+    with pytest.raises(ValueError, match="share catalog code"):
+        catalog_aliases(catalog)
+
+
+def test_single_school_csv_needs_no_aliases(splits_dir):
+    from conftest import COURSES
+    assert catalog_aliases(COURSES) == {}
+    assert load_splits(splits_dir, COURSES)[0]["train"][1].relevance == {"TEST 101": 2, "TEST 303": 1}
 
 
 def test_group_leak_across_splits_is_rejected(tmp_path):
