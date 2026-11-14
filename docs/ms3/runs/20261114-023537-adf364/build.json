@@ -1,0 +1,123 @@
+{
+  "artifacts": {
+    "images": [
+      "us-central1-docker.pkg.dev/ac215-508223/wayfind/backend:20261114-023537-adf364"
+    ]
+  },
+  "createTime": "2026-11-14T02:35:39.957197733Z",
+  "finishTime": "2026-11-14T02:40:41.166615Z",
+  "id": "38c551fc-fc1e-4b6f-ae49-62ff0654bc68",
+  "images": [
+    "us-central1-docker.pkg.dev/ac215-508223/wayfind/backend:20261114-023537-adf364"
+  ],
+  "logUrl": "https://console.cloud.google.com/cloud-build/builds;region=us-central1/38c551fc-fc1e-4b6f-ae49-62ff0654bc68?project=761715295725",
+  "name": "projects/761715295725/locations/us-central1/builds/38c551fc-fc1e-4b6f-ae49-62ff0654bc68",
+  "options": {
+    "logging": "CLOUD_LOGGING_ONLY",
+    "pool": {},
+    "workerRelease": "legacy"
+  },
+  "projectId": "ac215-508223",
+  "queueTtl": "3600s",
+  "results": {
+    "buildStepImages": [
+      "sha256:fbc05705e6f24467e40ae8a4097ab9b8fae1116551f838fa2c55f4367427fc36"
+    ],
+    "buildStepOutputs": [
+      ""
+    ],
+    "images": [
+      {
+        "artifactRegistryPackage": "projects/ac215-508223/locations/us-central1/repositories/wayfind/packages/backend/versions/sha256:a52ead4fe8d0f5cfa83db137c358fc1fcaa2361795653272548d33e2a3cfbce0",
+        "digest": "sha256:a52ead4fe8d0f5cfa83db137c358fc1fcaa2361795653272548d33e2a3cfbce0",
+        "name": "us-central1-docker.pkg.dev/ac215-508223/wayfind/backend:20261114-023537-adf364",
+        "pushTiming": {
+          "endTime": "2026-11-14T02:40:34.882194153Z",
+          "startTime": "2026-11-14T02:39:57.596749538Z"
+        }
+      }
+    ],
+    "resourceUsage": {
+      "averageCpuUtilization": 0.5479826,
+      "averageMemoryUtilization": 0.14828598,
+      "peakCpuUtilization": 1.0,
+      "peakMemoryUtilization": 0.17737007,
+      "totalCpuDuration": "319.020s"
+    }
+  },
+  "serviceAccount": "projects/ac215-508223/serviceAccounts/wayfind-build@ac215-508223.iam.gserviceaccount.com",
+  "source": {
+    "storageSource": {
+      "bucket": "ac215-508223-wayfind",
+      "generation": "1794623739648004",
+      "object": "build-source/1794623739.253666-c64074e9d2a34e0f8fe0ef1339225fa7.tgz"
+    }
+  },
+  "sourceProvenance": {
+    "fileHashes": {
+      "gs://ac215-508223-wayfind/build-source/1794623739.253666-c64074e9d2a34e0f8fe0ef1339225fa7.tgz#1794623739648004": {
+        "fileHash": [
+          {
+            "type": "MD5",
+            "value": "3W-nHmuQEaKnl87-ng8tYA=="
+          },
+          {
+            "type": "SHA256",
+            "value": "1qpxo-MXDyI6kXbDhQaMpjUjxTq9RwHk0UJxVNQbqks="
+          }
+        ]
+      }
+    },
+    "resolvedStorageSource": {
+      "bucket": "ac215-508223-wayfind",
+      "generation": "1794623739648004",
+      "object": "build-source/1794623739.253666-c64074e9d2a34e0f8fe0ef1339225fa7.tgz"
+    }
+  },
+  "startTime": "2026-11-14T02:35:40.482928253Z",
+  "status": "SUCCESS",
+  "steps": [
+    {
+      "args": [
+        "build",
+        "-f",
+        "src/deployment/Dockerfile",
+        "-t",
+        "us-central1-docker.pkg.dev/ac215-508223/wayfind/backend:20261114-023537-adf364",
+        "."
+      ],
+      "name": "gcr.io/cloud-builders/docker",
+      "pullTiming": {
+        "endTime": "2026-11-14T02:35:45.383855519Z",
+        "startTime": "2026-11-14T02:35:45.374855010Z"
+      },
+      "status": "SUCCESS",
+      "timing": {
+        "endTime": "2026-11-14T02:39:57.557557208Z",
+        "startTime": "2026-11-14T02:35:45.374855010Z"
+      }
+    }
+  ],
+  "substitutions": {
+    "_IMAGE": "us-central1-docker.pkg.dev/ac215-508223/wayfind/backend:20261114-023537-adf364"
+  },
+  "timeout": "1800s",
+  "timing": {
+    "BUILD": {
+      "endTime": "2026-11-14T02:39:57.596554666Z",
+      "startTime": "2026-11-14T02:35:44.780657137Z"
+    },
+    "FETCHSOURCE": {
+      "endTime": "2026-11-14T02:35:44.780395010Z",
+      "startTime": "2026-11-14T02:35:41.904103826Z"
+    },
+    "PUSH": {
+      "endTime": "2026-11-14T02:40:34.884155167Z",
+      "startTime": "2026-11-14T02:39:57.596728649Z"
+    },
+    "STORAGE_SOURCE": {
+      "endTime": "2026-11-14T02:35:44.780395010Z",
+      "startTime": "2026-11-14T02:35:41.904103826Z"
+    }
+  }
+}
