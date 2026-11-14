@@ -27,7 +27,7 @@ catalog (PR #27). The first one, further down, was trained on the original 36 Ha
 | State | `JOB_STATE_SUCCEEDED`. Started 00:13:51Z, ended 00:38:32Z on 2026-11-14 (about 25 min; the larger catalog makes the 384-dim grid points slower) |
 | Project / region / machine | `macro-truck-514502-n9` / `us-central1` / `n1-standard-4` (CPU), runtime SA `wayfind-training` |
 | Image (by digest) | `us-central1-docker.pkg.dev/macro-truck-514502-n9/wayfind/training@sha256:77c2d509…87e6` |
-| Code | commit `b1af1ed7c02b213484fd0939844ddf8f66562f37`, clean tree |
+| Code | commit `b1af1ed7c02b213484fd0939844ddf8f66562f37`, clean tree. That commit was later rebased onto `main` as `9f85196`, which has byte-identical `src/model-training`, `src/api-service` and `src/data-processor` trees (git tree `0fdfe78`, `cc4bb1d`, `f856684`) |
 | Model artifact | `gs://macro-truck-514502-n9-wayfind/models/20261114-000416-b1af1ed/model/ranker.json`, and a copy in [runs/…/model/ranker.json](runs/20261114-000416-b1af1ed/model/ranker.json) |
 | Model version | `linear-ms3-labels-v0.2-641ab3db15` |
 | W&B | [run `3e0c15ui`](https://forge.coreweave.com/wandb/shravya29munugala-brown-university/wayfind-ranker/runs/3e0c15ui) (`vertex-20261114-000416-b1af1ed`), logged online, with the model artifact `wayfind-ranker` |
