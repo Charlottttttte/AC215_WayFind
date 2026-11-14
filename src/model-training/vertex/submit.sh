@@ -22,11 +22,11 @@ mkdir -p "$EVIDENCE"
 
 # 1. Versioned inputs.
 python3 "$REPO_ROOT/src/data-processor/ms3-labels/preprocess.py" \
-  --labels "$REPO_ROOT/data/$LABEL_VERSION/labels.csv" --courses "$REPO_ROOT/data/scraped_sheet1.csv" \
+  --labels "$REPO_ROOT/data/$LABEL_VERSION/labels.csv" --courses "$REPO_ROOT/$COURSES_CSV" \
   --out "$STAGE/splits" --dataset-version "$LABEL_VERSION" >/dev/null
 DATA_URI="gs://$BUCKET/data/$LABEL_VERSION"
 gcloud storage cp "$STAGE"/splits/* "$DATA_URI/splits/" --project="$PROJECT_ID" --quiet
-gcloud storage cp "$REPO_ROOT/data/scraped_sheet1.csv" "$DATA_URI/courses/scraped_sheet1.csv" --project="$PROJECT_ID" --quiet
+gcloud storage cp "$REPO_ROOT/$COURSES_CSV" "$DATA_URI/courses/$(basename "$COURSES_CSV")" --project="$PROJECT_ID" --quiet
 cp "$STAGE/splits/split_manifest.json" "$EVIDENCE/split_manifest.json"
 
 # 2. Image: upload only the build inputs, never the whole working tree.
@@ -61,7 +61,7 @@ cat > "$EVIDENCE/job-spec.yaml" <<EOF
       "imageUri": "$IMAGE_BY_DIGEST",
       "args": ["wayfind_training.train",
                "--splits", "/gcs/$BUCKET/data/$LABEL_VERSION/splits",
-               "--courses", "/gcs/$BUCKET/data/$LABEL_VERSION/courses/scraped_sheet1.csv",
+               "--courses", "/gcs/$BUCKET/data/$LABEL_VERSION/courses/$(basename "$COURSES_CSV")",
                "--out", "/tmp/wayfind-run",
                "--export-dir", "/gcs/$BUCKET/models/$TAG",
                "--run-name", "vertex-$TAG"],
