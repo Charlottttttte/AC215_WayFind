@@ -72,20 +72,17 @@ already installed in the tool image; a committed lock mismatch requires rebuildi
 No container runtime pip installation is performed. The launcher only trains and
 evaluates: it does not replace the API's pinned model or redeploy Cloud Run.
 
-The original Cloud Shell entrypoint is still available, now requiring uv:
+The original Cloud Shell entrypoint remains byte-for-byte unchanged from main:
 
 ```bash
-# If uv is missing: python3 -m pip install --user uv==0.9.5
-# Ensure the user scripts directory is on PATH.
-bash src/ml-workflow/run.sh --compile-only
-bash src/ml-workflow/run.sh --submit
-# No arguments preserves the original submit behavior:
 bash src/ml-workflow/run.sh
 ```
 
-Cloud Shell submission uses uv run --frozen against the staged committed project,
-replacing the former ad-hoc pip install of kfp. It still requires git, Python/uv,
-gcloud, curl and tar on the host. The Docker route supplies those tools instead.
+It retains the original temporary virtualenv and pinned KFP installation; uv is
+not a new requirement for this existing path. The optional Docker submit path uses
+`run-container.sh` and its baked, locked environment. Local offline compilation:
+`uv run --frozen --project src/ml-workflow python src/ml-workflow/compile_only.py`.
+The optional container submission path still needs cloud verification.
 
 ## Validation status for this change
 
