@@ -43,6 +43,24 @@ needed. Local trained search needs no cloud credentials. Secrets remain outside 
 versioned under `src/model-deploy/artifacts/` for reproducible serving. The existing MS2 documentation/evidence
 is historical; its old service names and paths describe those recorded runs.
 
+## Explicit template differences and dependency ownership
+
+- Workflow: the original Cloud Shell `run.sh` retains its temporary virtualenv and
+  KFP 2.18.0 installation. Optional Docker tools use `run-container.sh` and a separate
+  workflow lockfile. The Docker cloud-submit path remains unverified.
+- Deployment: a pinned JSON model is served inside Cloud Run. No Vertex Model
+  Registry or Vertex Endpoint is used. Vertex still runs training and pipelines;
+  API deployment is a separate step.
+- API, collector, frontend Python proxy and model-training have independent
+  pyproject.toml/uv.lock files. Data-processor indexing shares the API lock/code.
+  Label preprocessing is standard-library Python. Optional workflow tooling owns
+  another lock; the preserved legacy launcher does not consume it.
+- Frontend JavaScript has no third-party dependencies; package.json provides test
+  commands. The Python proxy replaces template React/nginx, and embedded Chroma
+  replaces its standalone vector service. No unused PostgreSQL is added.
+- PR #32 adds a partial degree validator, not a template requirement. PR #33 provides
+  an optional container compiler without replacing the demonstrated submit path.
+
 ## Start the complete local app
 
 Requires Docker Desktop or Docker Engine with Compose. From the repository root:
