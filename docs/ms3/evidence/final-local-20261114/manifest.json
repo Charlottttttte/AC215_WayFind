@@ -1,0 +1,12 @@
+{
+  "tested_commit": "6e8aeb511d43c54f4c307c92f96fb55b20c5a8f8",
+  "recorded_at_utc": "2026-11-15T01:20:58.775444+00:00",
+  "python_tests": 193,
+  "frontend_tests": 19,
+  "compose_project": "wayfind-ms3-final",
+  "backend_port": 18000,
+  "frontend_port": 18080,
+  "cloud_submission_performed": false,
+  "cloud_deployment_performed": false,
+  "scope": "Fresh local Linux container validation; historic cloud evidence is separate."
+}

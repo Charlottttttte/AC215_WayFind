@@ -10,6 +10,18 @@ explicitly unknown; this is not degree certification or automatic planning.
 See [examples, tests and scope](docs/ms3/degree-validator.md). This addition has
 not been deployed by the implementation task; cloud evidence below predates it.
 
+## Merged MS3 validation and optional tooling
+
+PR #32 adds strict label checks, a real-data audit, request-validation tests and
+the partial degree-plan API. The historical Cloud Run deployment below predates
+these source changes; redeployment is required to expose the new endpoints.
+
+PR #33 adds optional Docker workflow tooling and offline compilation. The original
+Cloud Shell `run.sh` is preserved unchanged. Optional `run-container.sh` uses locked
+dependencies and still needs cloud submission verification. See
+[workflow instructions](src/ml-workflow/README.md). See the [final local container
+verification and reproduction steps](docs/ms3/final-local-verification.md).
+
 ## MS3: trained-model API integration
 
 The local app now retrieves 20 candidates with MiniLM/Chroma, invokes Shravya's
@@ -259,7 +271,7 @@ docker compose down              # stop/remove services; keeps the index volume
 docker compose up -d             # restart in the background
 ```
 
-The ingestion source is the committed `data/scraped_sheet1.csv`. This Compose workflow
+The default ingestion source is `data/serving-catalog/catalog.csv`, staged as `/data/catalog.csv`. The old `scraped_sheet1.csv` is historical MS2 data. This Compose workflow
 validates and stages the snapshot in a collector container, then indexes it; it **does not** scrape new data by default. See [collector instructions](src/data-collector/README.md) for the optional containerized live update. See [API service](src/api-service/README.md) for the
 retriever, [frontend](src/frontend-app/README.md) for the UI, and
 [`docs/ms2/integration-report.md`](docs/ms2/integration-report.md) for verified

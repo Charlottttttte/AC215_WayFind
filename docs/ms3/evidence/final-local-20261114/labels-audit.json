@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "checks": [
+    "all raw label references exist in catalog",
+    "review status and relevance agree",
+    "unjudged rows are excluded from exported labels",
+    "judged grades and course identities survive loading unchanged",
+    "scenario groups do not overlap across splits"
+  ],
+  "counts": {
+    "candidates": 1542,
+    "queries": 112,
+    "scenarios": 56,
+    "groups": 37,
+    "review_status": {
+      "provisional": 466,
+      "unjudged": 1076
+    },
+    "exported_rows": {
+      "train": 306,
+      "validation": 102,
+      "test": 58
+    },
+    "exported_queries": {
+      "train": 74,
+      "validation": 16,
+      "test": 22
+    }
+  },
+  "input_sha256": {
+    "labels.csv": "bb9eb1eafe65a84a4dfcc8dca35580d28a0b18402c107559f8415254849b3eb5",
+    "courses.csv": "828a72049065b0801396bb1c660fbf4ef5aa7a88579101495fcf4ce4e40f749e"
+  },
+  "relevance_counts": {
+    "2": 286,
+    "1": 180,
+    "unjudged": 1076
+  },
+  "limitations": "Structural validation is not expert validation of relevance. Training still uses unjudged candidates as downweighted weak comparisons; evaluation treats unjudged as zero gain. No model retraining or cloud deployment performed."
+}
