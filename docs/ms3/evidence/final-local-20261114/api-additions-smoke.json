@@ -1,0 +1,214 @@
+{
+  "success": true,
+  "rules": {
+    "status": 200,
+    "request_id": "5c58da8fd94243e88acbdd366ff804b6",
+    "body": {
+      "version": "harvard-ds-sm-nonthesis-2026-11-14-v1",
+      "source": "https://seas.harvard.edu/masters-data-science/degree-requirements",
+      "retrieved_at": "2026-11-14",
+      "review_status": "source-transcribed; program-advisor review pending",
+      "cohort": "not confirmed; verify applicability with program advisor",
+      "minimum_credits": 48,
+      "minimum_course_grade": 2.0,
+      "minimum_gpa": 3.0,
+      "maximum_lower_level_equivalents": 6,
+      "maximum_independent_study_semesters": 1,
+      "core_choices_required": 3,
+      "core_choices": {
+        "data_science_1": [
+          "APCOMP 209A",
+          "COMPSCI 1090A"
+        ],
+        "data_science_2": [
+          "APCOMP 209B",
+          "COMPSCI 1090B"
+        ],
+        "machine_learning": [
+          "COMPSCI 1810"
+        ],
+        "statistics": [
+          "STAT 111",
+          "STAT 139",
+          "STAT 149",
+          "STAT 211",
+          "STAT 244"
+        ]
+      },
+      "computing": [
+        "APCOMP 215",
+        "APMTH 215",
+        "COMPSCI 2050",
+        "STAT 221"
+      ],
+      "ethics": [
+        "APCOMP 221"
+      ],
+      "research": [
+        "APCOMP 297R"
+      ],
+      "equivalence_groups": [
+        [
+          "APCOMP 209A",
+          "COMPSCI 1090A"
+        ],
+        [
+          "APCOMP 209B",
+          "COMPSCI 1090B"
+        ]
+      ],
+      "electives": {
+        "computer_science": 1,
+        "statistics": 1,
+        "additional": 4
+      },
+      "limitations": [
+        "No elective eligibility map or individual approvals have been reviewed.",
+        "No thesis, waiver, prerequisite, timetable or future-offering validation.",
+        "Inputs are self-reported; this is not a transcript or degree certification."
+      ]
+    }
+  },
+  "partial_plan": {
+    "status": 200,
+    "request_id": "9cd4f0d217fe495198617aeb48a92600",
+    "body": {
+      "rules_version": "harvard-ds-sm-nonthesis-2026-11-14-v1",
+      "status": "violated",
+      "scope": "Partial non-thesis plan check; not degree approval",
+      "rules": [
+        {
+          "rule_id": "no_double_counting",
+          "status": "satisfied",
+          "detail": "Repeated IDs and source-listed equivalent courses count only once.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "course_eligibility",
+          "status": "satisfied",
+          "detail": "Checks explicit level/grade exclusions; unlisted courses require eligibility review. School prefixes must identify the actual school; harvard does not include Extension.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "declared_credit_total",
+          "status": "violated",
+          "detail": "4 declared credits after deduplication; target 48. This is not an approved-credit total.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "lower_level_limit",
+          "status": "satisfied",
+          "detail": "Known Harvard lower-level course equivalents: 0; maximum 6. MIT level and unreviewed courses remain unresolved.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "independent_study",
+          "status": "satisfied",
+          "detail": "At most one independent-study semester; repeated course IDs are rejected and term/approval review is required.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "core_choices",
+          "status": "violated",
+          "detail": "0 of 3 required distinct core options matched: none. Multiple statistics options count as one core option.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "computing",
+          "status": "violated",
+          "detail": "Requires one full source-listed course; substitutions/waivers are not evaluated.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "ethics",
+          "status": "satisfied",
+          "detail": "Requires one full source-listed course; substitutions/waivers are not evaluated.",
+          "course_ids": [
+            "harvard:APCOMP 221"
+          ],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "research",
+          "status": "violated",
+          "detail": "Requires one full source-listed course; substitutions/waivers are not evaluated.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "elective_allocation",
+          "status": "unknown",
+          "detail": "Requires separate CS and statistics electives plus four additional electives. No advisor-reviewed elective mapping exists; category assignment and no-double-counting need review.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "grades",
+          "status": "unknown",
+          "detail": "Planned courses and missing grades cannot establish completed letter-grade requirements.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        },
+        {
+          "rule_id": "policy_applicability",
+          "status": "unknown",
+          "detail": "Program-advisor review of cohort rules, approvals and official records is pending.",
+          "course_ids": [],
+          "source": "https://seas.harvard.edu/masters-data-science/degree-requirements"
+        }
+      ],
+      "limitations": [
+        "No elective eligibility map or individual approvals have been reviewed.",
+        "No thesis, waiver, prerequisite, timetable or future-offering validation.",
+        "Inputs are self-reported; this is not a transcript or degree certification."
+      ]
+    }
+  },
+  "invalid_input": {
+    "status": 422,
+    "request_id": "ming-final-invalid-01",
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "query"
+          ],
+          "msg": "Value error, query must not be blank",
+          "input": " ",
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  },
+  "replaced_request_id": {
+    "status": 422,
+    "request_id": "6594668a92904f06b710974bac3043f5",
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "query"
+          ],
+          "msg": "Value error, query must not be blank",
+          "input": "",
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  }
+}

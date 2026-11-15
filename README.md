@@ -19,7 +19,8 @@ these source changes; redeployment is required to expose the new endpoints.
 PR #33 adds optional Docker workflow tooling and offline compilation. The original
 Cloud Shell `run.sh` is preserved unchanged. Optional `run-container.sh` uses locked
 dependencies and still needs cloud submission verification. See
-[workflow instructions](src/ml-workflow/README.md).
+[workflow instructions](src/ml-workflow/README.md). See the [final local container
+verification and reproduction steps](docs/ms3/final-local-verification.md).
 
 ## MS3: trained-model API integration
 

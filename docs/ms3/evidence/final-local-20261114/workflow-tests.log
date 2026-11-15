@@ -1,0 +1,8 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_compile.py::test_compiler_preserves_three_stage_contract
+  /tmp/workflow-venv/lib/python3.12/site-packages/kfp/compiler/compiler.py:89: DeprecationWarning: Compiling to JSON is deprecated and will be removed in a future version. Please compile to a YAML file by providing a file path with a .yaml extension instead.
+    builder.write_pipeline_spec_to_file(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 7.48s

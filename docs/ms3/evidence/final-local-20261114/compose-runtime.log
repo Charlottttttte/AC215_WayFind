@@ -1,0 +1,58 @@
+api-service-1     | INFO:     Started server process [1]
+data-processor-1  | 2026-11-15 01:17:42,389 INFO wayfind.index: Embedding 541 chunks from 505 courses with all-MiniLM-L6-v2 (onnx)
+data-collector-1  | {
+data-processor-1  | 2026-11-15 01:18:05,415 INFO wayfind.index: Index written to /index (dataset catalog-sha256-875a4d311718)
+data-processor-1  | {
+data-processor-1  |   "course_schema_version": 2,
+data-processor-1  |   "dataset_version": "catalog-sha256-875a4d311718",
+data-processor-1  |   "dataset_sha256": "828a72049065b0801396bb1c660fbf4ef5aa7a88579101495fcf4ce4e40f749e",
+frontend-app-1    | WayFind frontend: http://0.0.0.0:8080
+data-collector-1  |   "mode": "offline_processed_snapshot",
+frontend-app-1    | 127.0.0.1 - - [15/Nov/2026 01:19:16] "GET /health HTTP/1.1" 200 -
+data-processor-1  |   "dataset_path": "/data/catalog.csv",
+api-service-1     | INFO:     Waiting for application startup.
+frontend-app-1    | 172.19.0.1 - - [15/Nov/2026 01:19:28] "POST /api/search HTTP/1.1" 200 -
+frontend-app-1    | 172.19.0.1 - - [15/Nov/2026 01:19:28] "POST /api/search HTTP/1.1" 200 -
+frontend-app-1    | 172.19.0.1 - - [15/Nov/2026 01:19:28] "POST /api/search HTTP/1.1" 200 -
+frontend-app-1    | 127.0.0.1 - - [15/Nov/2026 01:19:47] "GET /health HTTP/1.1" 200 -
+data-collector-1  |   "source_file": "catalog.csv",
+data-processor-1  |   "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+data-collector-1  |   "dataset_sha256": "828a72049065b0801396bb1c660fbf4ef5aa7a88579101495fcf4ce4e40f749e",
+data-collector-1  |   "dataset_version": "catalog-sha256-875a4d311718",
+api-service-1     | 2026-11-15 01:18:11,058 INFO wayfind.index: Index in /index is current; reusing it
+data-processor-1  |   "embedding_dimensions": 384,
+api-service-1     | 2026-11-15 01:18:45,048 INFO wayfind.api: {"event": "serving_started", "dataset_version": "catalog-sha256-875a4d311718", "ranker_status": "ready", "ranker_version": "linear-ms3-labels-v0.2-641ab3db15", "model_version": "linear-ms3-labels-v0.2-641ab3db15"}
+api-service-1     | INFO:     Application startup complete.
+data-processor-1  |   "distance": "cosine",
+data-collector-1  |   "rows": 527,
+data-collector-1  |   "unique_courses": 505,
+data-collector-1  |   "source_dates": [
+data-collector-1  |     "2026-10-08",
+data-processor-1  |   "max_chunk_words": 120,
+data-collector-1  |     "2026-11-10",
+api-service-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+data-processor-1  |   "courses": 505,
+data-processor-1  |   "chunks": 541,
+data-collector-1  |     "2026-11-12"
+data-processor-1  |   "courses_without_description": 17,
+data-collector-1  |   ],
+data-processor-1  |   "built_at": "2026-11-15T01:18:05+00:00"
+api-service-1     | INFO:     127.0.0.1:47646 - "GET /health HTTP/1.1" 200 OK
+data-collector-1  |   "output_file": "catalog.csv",
+api-service-1     | INFO:     127.0.0.1:45136 - "GET /health HTTP/1.1" 200 OK
+data-collector-1  |   "note": "Validated byte-preserving replay of a processed snapshot; no live collection performed."
+data-processor-1  | }
+data-collector-1  | }
+api-service-1     | INFO:     172.19.0.1:39642 - "GET /api/status HTTP/1.1" 200 OK
+api-service-1     | 2026-11-15 01:19:28,278 INFO wayfind.api: {"event": "search", "request_id": "expanded-catalog-smoke", "dataset_version": "catalog-sha256-875a4d311718", "ranker_version": "linear-ms3-labels-v0.2-641ab3db15", "model_version": "linear-ms3-labels-v0.2-641ab3db15", "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8", "query_chars": 23, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 20, "results": ["brown:ECON 1640", "brown:ECON 1630", "brown:ECON 2610", "brown:ECON 2040", "harvard:ECON 2110"], "latency_ms": 435.06}
+api-service-1     | INFO:     172.19.0.3:47766 - "POST /api/search HTTP/1.1" 200 OK
+api-service-1     | 2026-11-15 01:19:28,592 INFO wayfind.api: {"event": "search", "request_id": "expanded-catalog-smoke", "dataset_version": "catalog-sha256-875a4d311718", "ranker_version": "linear-ms3-labels-v0.2-641ab3db15", "model_version": "linear-ms3-labels-v0.2-641ab3db15", "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8", "query_chars": 38, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 20, "results": ["brown:ECON 1650", "mit:14.384", "brown:ECON 2610", "brown:ECON 2040", "mit:14.32"], "latency_ms": 271.55}
+api-service-1     | INFO:     172.19.0.3:47780 - "POST /api/search HTTP/1.1" 200 OK
+api-service-1     | INFO:     172.19.0.3:47790 - "POST /api/search HTTP/1.1" 200 OK
+api-service-1     | 2026-11-15 01:19:28,862 INFO wayfind.api: {"event": "search", "request_id": "expanded-catalog-smoke", "dataset_version": "catalog-sha256-875a4d311718", "ranker_version": "linear-ms3-labels-v0.2-641ab3db15", "model_version": "linear-ms3-labels-v0.2-641ab3db15", "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8", "query_chars": 49, "top_k": 5, "ranking_mode": "reranked", "candidate_count": 20, "results": ["mit:15.425", "brown:ECON 1780", "mit:15.434", "mit:15.4341", "mit:15.738"], "latency_ms": 247.9}
+api-service-1     | INFO:     172.19.0.1:39656 - "POST /api/search HTTP/1.1" 422 Unprocessable Entity
+api-service-1     | INFO:     172.19.0.1:43142 - "GET /api/plan/rules HTTP/1.1" 200 OK
+api-service-1     | INFO:     172.19.0.1:43144 - "POST /api/plan/validate HTTP/1.1" 200 OK
+api-service-1     | INFO:     172.19.0.1:43150 - "POST /api/search HTTP/1.1" 422 Unprocessable Entity
+api-service-1     | INFO:     172.19.0.1:43154 - "POST /api/search HTTP/1.1" 422 Unprocessable Entity
+api-service-1     | INFO:     127.0.0.1:48304 - "GET /health HTTP/1.1" 200 OK
