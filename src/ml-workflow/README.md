@@ -1,4 +1,101 @@
-# MS3 training pipeline
+# Containerized MS3 workflow tooling
+
+This directory now provides a Docker tool environment for compiling and submitting
+our existing preprocessing -> training -> evaluation pipeline. It does not run
+training locally or deploy the API. Python dependencies are locked in uv.lock;
+KFP remains 2.18.0. The Docker image uses versioned gcloud and uv base tags.
+
+## Offline verification (PowerShell, from repository root)
+
+Start Docker Desktop with its Linux engine. No GCP login is needed for these steps:
+
+```powershell
+docker build -t wayfind-workflow-tools:local src/ml-workflow
+docker run --rm wayfind-workflow-tools:local gcloud version
+docker run --rm --network none --mount "type=bind,source=$($PWD.Path),target=/workspace" wayfind-workflow-tools:local --compile-only
+Get-Content artifacts/workflow-compile/request.json
+```
+
+The output contains three tasks, with train depending on preprocess and evaluate
+on train. It contains placeholder images and identity and MUST NOT be submitted.
+The network-disabled run demonstrates that compilation makes no cloud calls.
+Output is written under ignored artifacts/, never into the model artifact folder.
+
+Without Docker, verify the same compiler using local uv/Python:
+
+```powershell
+uv sync --frozen --project src/ml-workflow
+uv run --frozen --project src/ml-workflow python src/ml-workflow/compile_only.py
+uv run --frozen --project src/ml-workflow pytest -c src/ml-workflow/pyproject.toml src/ml-workflow/tests -q
+```
+
+## Linux / WSL / Cloud Shell Docker wrapper
+
+```bash
+bash src/ml-workflow/docker-shell.sh --compile-only
+bash src/ml-workflow/docker-shell.sh
+```
+
+The shell wrapper builds the image and mounts the repository. For shell/submission
+mode it mounts Git metadata read-only with explicit GIT_DIR/GIT_COMMON_DIR so linked
+worktrees work as well as normal clones. It uses a dedicated host gcloud directory
+(default ~/.config/wayfind-workflow-gcloud; override WORKFLOW_GCLOUD_CONFIG), not
+credentials baked into an image. No Docker socket is mounted: image builds use
+Cloud Build. Use the native PowerShell commands above for Windows offline checks;
+the wrapper is intended for a Linux filesystem/environment, not Git Bash paths.
+
+In the tool shell, authenticate with your own authorized team identity:
+
+```bash
+gcloud auth login --no-launch-browser
+gcloud config set project ac215-508223
+gcloud auth list
+exit
+```
+
+This stores credentials in the dedicated host directory. Do not commit that
+directory. Existing project service accounts/permissions must already be configured.
+
+## Submit a real run (billable)
+
+Commit workflow changes first: submission stages committed HEAD, not working-tree
+edits. Check the account/project before submission. Then:
+
+```bash
+bash src/ml-workflow/docker-shell.sh --submit
+```
+
+PROJECT_ID, REGION, BUCKET and REPOSITORY overrides are forwarded by the wrapper.
+Submission retains the existing GCS inputs, Cloud Build, digest-pinned step images,
+Vertex submission, polling and evidence collection. It uses the Python environment
+already installed in the tool image; a committed lock mismatch requires rebuilding.
+No container runtime pip installation is performed. The launcher only trains and
+evaluates: it does not replace the API's pinned model or redeploy Cloud Run.
+
+The original Cloud Shell entrypoint is still available, now requiring uv:
+
+```bash
+# If uv is missing: python3 -m pip install --user uv==0.9.5
+# Ensure the user scripts directory is on PATH.
+bash src/ml-workflow/run.sh --compile-only
+bash src/ml-workflow/run.sh --submit
+# No arguments preserves the original submit behavior:
+bash src/ml-workflow/run.sh
+```
+
+Cloud Shell submission uses uv run --frozen against the staged committed project,
+replacing the former ad-hoc pip install of kfp. It still requires git, Python/uv,
+gcloud, curl and tar on the host. The Docker route supplies those tools instead.
+
+## Validation status for this change
+
+Local locked-environment compilation, compiler tests and Bash syntax checks were
+run during implementation. Docker's Linux engine was unavailable, so image build,
+network-disabled container compilation, mounted authentication and container-based
+Vertex submission still require teammate verification. Historical successful runs
+below validate the earlier launcher, not this new container entrypoint.
+
+# Existing pipeline behavior and cloud evidence
 
 From a Git checkout containing the expanded catalog, v0.2 labels and PR #28, run the following in an authenticated Google Cloud Shell:
 

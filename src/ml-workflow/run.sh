@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 # Run from a Git checkout that includes PR #24 and this workflow.
 set -euo pipefail
+workflow_source=$(cd "$(dirname "$0")" && pwd)
+case "${1:-submit}" in
+  --compile-only) shift; exec uv run --frozen --project "$workflow_source" python "$workflow_source/compile_only.py" "$@" ;;
+  --submit|submit) ;;
+  *) echo "Usage: run.sh [--compile-only [--out PATH] | --submit]" >&2; exit 2 ;;
+esac
+if [[ $# -gt 1 ]]; then echo "Unexpected submit arguments" >&2; exit 2; fi
 cd "$(git rev-parse --show-toplevel)"
 project=${PROJECT_ID:-ac215-508223}
 region=${REGION:-us-central1}
@@ -21,8 +28,12 @@ train="$stage/src/model-training"
 pre="$stage/src/data-processor/ms3-labels"
 registry="$region-docker.pkg.dev/$project/$repo"
 build=(gcloud builds submit --project="$project" --region="$region" --service-account="$build_sa" --gcs-source-staging-dir="gs://$bucket/build-source")
-python3 -m venv "$stage/venv"
-"$stage/venv/bin/pip" -q install "kfp==2.18.0"
+if [[ -n "${WAYFIND_WORKFLOW_PYTHON:-}" ]]; then
+    cmp "$workflow/uv.lock" /opt/workflow/uv.lock || { echo "Rebuild workflow image: committed lock changed" >&2; exit 1; }
+    runner=("$WAYFIND_WORKFLOW_PYTHON")
+else
+    runner=(uv run --frozen --project "$workflow" python)
+fi
 mkdir "$stage/build"
 cp -R "$stage/src" "$stage/build/"
 gcloud storage cp "$stage/data/serving-catalog/catalog.csv" "$stage/data/ms3-labels-v0.2/labels.csv" "$prefix/inputs/"
@@ -31,7 +42,7 @@ gcloud storage cp "$stage/data/serving-catalog/catalog.csv" "$stage/data/ms3-lab
 digest() {
     gcloud artifacts docker images describe "$1:$job" --project="$project" --format='value(image_summary.digest)'
 }
-"$stage/venv/bin/python" "$workflow/pipeline.py" --bucket "$bucket" --job "$job" --service-account "$pipeline_sa" --out "$evidence" \
+"${runner[@]}" "$workflow/pipeline.py" --bucket "$bucket" --job "$job" --service-account "$pipeline_sa" --out "$evidence" \
     --preprocess-image "$registry/preprocess@$(digest "$registry/preprocess")" \
     --training-image "$registry/training@$(digest "$registry/training")"
 api="https://$region-aiplatform.googleapis.com/v1/projects/$project/locations/$region/pipelineJobs"

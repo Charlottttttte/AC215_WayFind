@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!pipeline.py
+!compile_only.py
+!run.sh
+!docker-entrypoint.sh
