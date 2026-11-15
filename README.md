@@ -67,6 +67,124 @@ ranker versus 0.638 for the baseline; labels are provisional LLM judgments.
 The targeted finance regressions verify specific searches and the integration,
 not a general improvement in recommendation quality.
 
+## MS3 deliverables: changes and reproduction
+
+### Changes since Milestone 2
+
+MS2 provided snapshot ingestion, frozen MiniLM embeddings, Chroma retrieval and
+local course search. MS3 adds the 505-course multi-school catalog and canonical
+identities; a trained pairwise linear reranker and evaluation; W&B experiment
+tracking and Vertex AI training; a preprocessing → training → evaluation pipeline;
+and authenticated Cloud Run serving with request-correlated logs. The UI exposes
+institution and model/data identity. PR #32 adds stricter label validation and a
+partial degree-plan API; PR #33 adds optional Docker workflow tools. Automatic
+planning and official degree approval are not implemented.
+
+### Reproduce training and experiment tracking
+
+Run these Bash commands from the repository root in Linux, WSL or Cloud Shell.
+Local training needs Python 3.12 and uv. The following uses the committed catalog
+and v0.2 labels, and records W&B experiments offline without a cloud account:
+
+```bash
+uv sync --frozen --project src/model-training
+python3 src/data-processor/ms3-labels/preprocess.py \
+  --labels data/ms3-labels-v0.2/labels.csv \
+  --courses data/serving-catalog/catalog.csv \
+  --out /tmp/wayfind-splits --dataset-version ms3-labels-v0.2
+WANDB_MODE=offline PYTHONPATH=src/api-service:src/model-training \
+  uv run --frozen --project src/model-training python -m wayfind_training.train \
+  --splits /tmp/wayfind-splits --courses data/serving-catalog/catalog.csv \
+  --out /tmp/wayfind-run
+```
+
+The output includes `model/ranker.json`, training/evaluation reports and `wandb/`.
+For online tracking, run `uv run --project src/model-training wandb login`, set
+`WANDB_MODE=online`, and optionally set `WANDB_PROJECT` (default `wayfind-ranker`)
+and `WANDB_ENTITY`. For an existing offline run, use
+`uv run --project src/model-training wandb sync <offline-run-directory>`.
+Set `WANDB_BASE_URL` before login if your W&B account uses a different host.
+
+To reproduce cloud training, use an authorized, billing-enabled GCP project:
+
+```bash
+export PROJECT_ID=ac215-508223
+export REGION=us-central1
+export MACHINE_TYPE=n1-standard-4
+bash src/model-training/vertex/setup.sh
+bash src/model-training/vertex/submit.sh
+```
+
+The scripts configure a `wayfind-training` service account, build a digest-pinned
+training image, submit a CPU Vertex AI CustomJob, and export results to
+`gs://$PROJECT_ID-wayfind/models/<tag>/`. Online Vertex tracking uses the
+`wandb-api-key` Secret Manager secret, never a key in Git or the image. Follow
+[the tracking secret and job configuration instructions](src/model-training/README.md)
+when setting up a new project. Setup changes cloud resources/IAM and submission
+starts billable training. Re-running with current code is a new experiment; the
+recorded v0.2 artifact remains pinned for serving until explicitly replaced.
+
+### Deploy the service and run the ML pipeline
+
+Run from the repository root in authenticated Cloud Shell:
+
+```bash
+export PROJECT_ID=ac215-508223
+export REGION=us-central1
+# Once for a new project; requires resource-creation and IAM permissions:
+bash src/deployment/bootstrap.sh
+# Build and deploy the pinned model/catalog to Cloud Run:
+bash src/deployment/deploy.sh
+# Separately run preprocessing -> training -> evaluation on Vertex:
+bash src/ml-workflow/run.sh
+```
+
+Cloud Run defaults: service `wayfind-api`, 1 CPU, 2 GiB memory, concurrency 4,
+minimum 0 and maximum 1 revision instance, authenticated invocation. Deployment
+uses the committed JSON model; no Vertex Model Registry or Endpoint is used.
+The ML workflow stages committed HEAD and saves outputs under
+`gs://$PROJECT_ID-wayfind/pipeline-runs/<run-id>/`; it does not replace the API
+model or deploy the API. Both commands launch billable cloud operations. See
+[deployment configuration](src/deployment/README.md) and
+[workflow configuration and optional Docker entrypoint](src/ml-workflow/README.md).
+
+### Access the deployed API
+
+An authorized reviewer signs into gcloud with their own account. The service is
+private; ordinary unauthenticated browser requests return 403. From Cloud Shell:
+
+```bash
+URL=https://wayfind-api-ploiejf4oq-uc.a.run.app
+curl --fail-with-body --silent --show-error "$URL/api/search" \
+  -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"corporate finance and valuation","top_k":3}'
+```
+
+Search: `POST /api/search`; readiness/model identity: `GET /api/status`;
+health: `GET /health`; interactive API docs: `GET /api/docs`. The local default
+base URL is `http://127.0.0.1:8000` and needs no token. The new
+`GET /api/plan/rules` and `POST /api/plan/validate` routes are verified locally;
+the recorded Cloud Run revision predates them. See
+[degree-plan request examples](docs/ms3/degree-validator.md).
+
+### Running-system evidence
+
+The [W&B v0.2 evidence](docs/ms3/training/README.md) includes run `3e0c15ui`,
+configuration, metrics and model artifacts:
+
+![Completed W&B training run on Vertex AI](docs/ms3/screenshots/wandb-v2-overview-1.png)
+
+The [recorded Cloud Run HTTP 200 response](docs/ms3/runs/20261114-053848-18c53f/smoke.json)
+and [correlated logs](docs/ms3/runs/20261114-053848-18c53f/log-verification.json)
+identify revision `wayfind-api-00005-zvz` and the pinned v0.2 model.
+[The existing screenshot](docs/ms3/screenshots/submission-cloud-verification.png)
+shows the verification summary, not the raw HTTP response.
+The [PowerShell live request script](docs/ms3/evidence/deliverables-cloud/request.ps1)
+prints a credential-free response excerpt and saves the full response alongside
+it when run by an authorized account. Capture its terminal output for direct
+request/response screenshot evidence; do not display or save the identity token.
+
 ## MS2 baseline (historical)
 
 MS2 delivers versioned course-snapshot ingestion, validation, chunking, MiniLM embeddings, Chroma retrieval, and a working local form-to-API application with context, source links and a temporary shortlist. **Agentic search is a later extension, not implemented or required for this submission.** Multi-step tool use, LLM query rewriting, trained reranking, degree planning and hosting are deferred. See [scope, rubric and Q&A preparation](docs/ms2/scope-and-preparation.md).
