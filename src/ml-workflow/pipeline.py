@@ -45,19 +45,24 @@ def make_pipeline(preprocess_image, training_image, root):
     return workflow
 
 
+def compile_request(preprocess_image, training_image, bucket, job, service_account, out):
+    prefix = f"{bucket}/pipeline-runs/{job}"
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    template = out / "pipeline.json"
+    workflow = make_pipeline(preprocess_image, training_image, f"/gcs/{prefix}")
+    compiler.Compiler().compile(workflow, str(template))
+    spec = json.loads(template.read_text())
+    for task in spec["root"]["dag"]["tasks"].values():
+        task["cachingOptions"] = {"enableCache": False}
+    request = {"displayName": job, "pipelineSpec": spec, "serviceAccount": service_account,
+               "runtimeConfig": {"gcsOutputDirectory": f"gs://{prefix}/vertex"}}
+    (out / "request.json").write_text(json.dumps(request, indent=2))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for name in ("preprocess-image", "training-image", "bucket", "job", "service-account", "out"):
         parser.add_argument(f"--{name}", required=True)
     args = parser.parse_args()
-    prefix = f"{args.bucket}/pipeline-runs/{args.job}"
-    out = Path(args.out)
-    template = out / "pipeline.json"
-    workflow = make_pipeline(args.preprocess_image, args.training_image, f"/gcs/{prefix}")
-    compiler.Compiler().compile(workflow, str(template))
-    spec = json.loads(template.read_text())
-    for task in spec["root"]["dag"]["tasks"].values():
-        task["cachingOptions"] = {"enableCache": False}
-    request = {"displayName": args.job, "pipelineSpec": spec, "serviceAccount": args.service_account,
-               "runtimeConfig": {"gcsOutputDirectory": f"gs://{prefix}/vertex"}}
-    (out / "request.json").write_text(json.dumps(request, indent=2))
+    compile_request(args.preprocess_image, args.training_image, args.bucket, args.job, args.service_account, args.out)
