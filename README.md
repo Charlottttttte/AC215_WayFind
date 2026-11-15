@@ -1,20 +1,24 @@
 # WayFind — AC215
 
-## Partial degree-plan validation (local implementation)
+## Partial degree-plan validation (deployed on Cloud Run)
 
 `GET /api/plan/rules` and `POST /api/plan/validate` expose a deterministic,
 versioned Harvard Data Science SM non-thesis combination checker. It reports
 named-category gaps, duplicate equivalents, declared credits and known grade/level
 constraints. Elective eligibility, cohort applicability and approvals remain
 explicitly unknown; this is not degree certification or automatic planning.
-See [examples, tests and scope](docs/ms3/degree-validator.md). This addition has
-not been deployed by the implementation task; cloud evidence below predates it.
+See [examples, tests and scope](docs/ms3/degree-validator.md). PR #35 records
+these endpoints running on Cloud Run revision `wayfind-api-00006-cqb`, deployed
+from source commit `34c5ac0`. The [rules response](docs/ms3/runs/20261115-013605-5e590f/degree-rules.json)
+and [one-course validation response](docs/ms3/runs/20261115-013605-5e590f/degree-validation.json)
+show overall `violated`, ethics `satisfied`, and elective allocation `unknown`.
 
 ## Merged MS3 validation and optional tooling
 
 PR #32 adds strict label checks, a real-data audit, request-validation tests and
-the partial degree-plan API. The historical Cloud Run deployment below predates
-these source changes; redeployment is required to expose the new endpoints.
+the partial degree-plan API. PR #35 redeploys the API and records successful
+finance search, matching cloud logs and the deployed degree endpoints. The
+existing v0.2 model is reused; this deployment does not retrain the model.
 
 PR #33 adds optional Docker workflow tooling and offline compilation. The original
 Cloud Shell `run.sh` is preserved unchanged. Optional `run-container.sh` uses locked
@@ -52,10 +56,11 @@ See [API integration and current evidence](docs/ms3/api-integration.md),
 [training and W&B/Vertex evidence](docs/ms3/training/README.md), and
 [Cloud Run redeployment](src/deployment/README.md).
 The institution-aware API is deployed privately on Cloud Run revision
-`wayfind-api-00005-zvz`, with the 505-course catalog and pinned v0.2 model.
-[The current deployment record](docs/ms3/runs/20261114-053848-18c53f/) retains the
-build, source hashes, authenticated search, canonical identity check and matching
-request log. The TF has service-only invocation permission; see the submission guide.
+`wayfind-api-00006-cqb`, recorded ready with 100% of traffic, the 505-course
+catalog and pinned v0.2 model. [The current deployment record](docs/ms3/runs/20261115-013605-5e590f/)
+retains the build, source hashes, authenticated finance search, matching request
+log and degree-validator responses. The earlier canonical-identity and TF
+service-invocation IAM records remain historical evidence; see the submission guide.
 
 Cards show the institution and catalog code; retrieval and the shortlist use
 `canonical_course_id` to distinguish schools. The v0.2 embedding text, catalog
@@ -164,8 +169,8 @@ curl --fail-with-body --silent --show-error "$URL/api/search" \
 Search: `POST /api/search`; readiness/model identity: `GET /api/status`;
 health: `GET /health`; interactive API docs: `GET /api/docs`. The local default
 base URL is `http://127.0.0.1:8000` and needs no token. The new
-`GET /api/plan/rules` and `POST /api/plan/validate` routes are verified locally;
-the recorded Cloud Run revision predates them. See
+`GET /api/plan/rules` and `POST /api/plan/validate` routes are also verified on
+Cloud Run revision `wayfind-api-00006-cqb`. See
 [degree-plan request examples](docs/ms3/degree-validator.md).
 
 ### Running-system evidence
@@ -175,11 +180,13 @@ configuration, metrics and model artifacts:
 
 ![Completed W&B training run on Vertex AI](docs/ms3/screenshots/wandb-v2-overview-1.png)
 
-The [recorded Cloud Run HTTP 200 response](docs/ms3/runs/20261114-053848-18c53f/smoke.json)
-and [correlated logs](docs/ms3/runs/20261114-053848-18c53f/log-verification.json)
-identify revision `wayfind-api-00005-zvz` and the pinned v0.2 model.
+The [recorded Cloud Run HTTP 200 response](docs/ms3/runs/20261115-013605-5e590f/smoke.json)
+and [correlated logs](docs/ms3/runs/20261115-013605-5e590f/log-verification.json)
+identify revision `wayfind-api-00006-cqb` and the pinned v0.2 model.
 [The existing screenshot](docs/ms3/screenshots/submission-cloud-verification.png)
-shows the verification summary, not the raw HTTP response.
+shows an earlier revision's verification summary, not the current raw HTTP response.
+A new direct-response screenshot is deferred; the linked JSON records contain
+the deployed request, HTTP 200 response and matching log evidence.
 The [PowerShell live request script](docs/ms3/evidence/deliverables-cloud/request.ps1)
 prints a credential-free response excerpt and saves the full response alongside
 it when run by an authorized account. Capture its terminal output for direct

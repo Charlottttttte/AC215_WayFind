@@ -95,9 +95,10 @@ to have retrained or improved it.
 - URL: <https://wayfind-api-ploiejf4oq-uc.a.run.app>.
 - Current revision: `wayfind-api-00006-cqb`, ready with 100% of traffic.
 - The [authenticated trained search](runs/20261115-013605-5e590f/smoke.json),
-  [matching request log](runs/20261115-013605-5e590f/log-verification.json) and
+  [matching request log](runs/20261115-013605-5e590f/log-verification.json)
+  verify the deployed API and pinned v0.2 model. The earlier revision's
   [canonical identity check](runs/20261114-053848-18c53f/identity-verification.json)
-  verify the updated institution-aware API and pinned v0.2 model.
+  remains historical evidence, not a new check of revision 00006.
 - [Service IAM](runs/20261114-053848-18c53f/reviewer-iam.json) records the reviewer grant;
   [unauthenticated access](evidence/expanded-submission/unauthenticated-access.json)
   returns HTTP 403.
@@ -121,7 +122,9 @@ The script obtains an identity token at runtime without saving it. A normal
 browser navigation has no Cloud Run identity token. The frontend is a local
 application talking to its local API; frontend hosting is not added here.
 Reviewers need service-level invocation, not project administration.
-[Cloud verification screenshot](screenshots/submission-cloud-verification.png).
+[Historical revision-00005 verification screenshot](screenshots/submission-cloud-verification.png).
+A direct-response screenshot for revision 00006 is deferred; its JSON response
+and correlated log evidence are linked above.
 
 ## Verification and limits
 
@@ -136,8 +139,10 @@ new coverage percentage is claimed for the final source. Prior browser and cloud
 evidence retain their original revision and scope.
 
 PR #32's partial degree validator and label/request validation changes and PR #33's
-optional Docker tooling are included in this source. The recorded Cloud Run
-revision predates those additions; new degree endpoints require redeployment.
+optional Docker tooling are included in this source. PR #35 records deployment
+of source `34c5ac0` to revision `wayfind-api-00006-cqb`, including the degree
+endpoints. This API deployment does not verify the optional Docker workflow
+cloud-submit path, which remains unverified.
 
 The recorded official v0.2 held-out test NDCG@5 is 0.608 for the ranker and 0.638
 for the baseline. Labels are provisional LLM judgments; the targeted finance

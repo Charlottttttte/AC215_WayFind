@@ -13,9 +13,11 @@ is needed. The deployment script retains existing service IAM. The authorized
 submission preparation separately granted the TF service invocation; see below.
 
 The expanded-catalog native model passed authenticated search and matching Cloud
-Logging verification on revision `wayfind-api-00005-zvz` in `ac215-508223`, with
-100% traffic. The [current run](../../docs/ms3/runs/20261114-053848-18c53f/) also
-verifies canonical IDs, readable codes, institutions and offering IDs.
+Logging verification on revision `wayfind-api-00006-cqb` in `ac215-508223`,
+recorded ready with 100% traffic. The [current run](../../docs/ms3/runs/20261115-013605-5e590f/)
+deploys source `34c5ac0` and also records the degree-rules and partial-plan API
+responses. The v0.2 model is unchanged. The previous revision's canonical-identity
+verification remains historical evidence.
 See [the current submission guide](../../docs/ms3/submission.md).
 Earlier 403 checks and deployment records below are historical.
 

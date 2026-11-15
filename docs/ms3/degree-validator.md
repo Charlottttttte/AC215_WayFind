@@ -84,3 +84,13 @@ The next step is to review course/category eligibility and policy applicability
 with the program advisor, then implement distinct elective-slot assignment so the
 same course is not counted twice. Rule changes require a new version and tests.
 Automatic planning should call this validator independently on its output.
+
+## Recorded cloud deployment
+
+PR #35 records source `34c5ac0` deployed as `wayfind-api-00006-cqb`, ready with
+100% traffic. The authenticated Cloud Run API serves `GET /api/plan/rules` and
+`POST /api/plan/validate`. Saved [rules](runs/20261115-013605-5e590f/degree-rules.json)
+and [one-course response](runs/20261115-013605-5e590f/degree-validation.json)
+confirm overall `violated`, ethics `satisfied`, and elective allocation `unknown`.
+This confirms deployed behavior for that example, not complete policy coverage
+or advisor approval. The existing v0.2 search model was reused without retraining.
