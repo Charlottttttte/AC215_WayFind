@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "request_id": "ms3-smoke-c80cac7652904c96b4c7c59312d88be6",
+  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "dataset_version": "catalog-sha256-875a4d311718",
+  "ranker_artifact_sha256": "61b9561be2b86b35e2888120425e3d6c21c9c0140b8749edb767cda1a05f3cb8",
+  "result_ids": [
+    "mit:15.425",
+    "brown:ECON 1780",
+    "mit:15.434"
+  ],
+  "latency_ms": 402.15,
+  "cloud_revision": "wayfind-api-00006-cqb"
+}

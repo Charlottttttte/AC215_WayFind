@@ -79,7 +79,7 @@ See [component setup/tests](repository-structure.md),
 | --- | --- | --- |
 | Tracked serverless training | [Training instructions](../../src/model-training/README.md), including W&B and Vertex configuration | [v0.2 run, screenshots and evaluation](training/README.md) |
 | Automated ML workflow | `bash src/ml-workflow/run.sh` from an authenticated clean committed checkout; [workflow guide](../../src/ml-workflow/README.md) | [Successful expanded-catalog pipeline](pipeline/runs/wayfind-20261114-015051-86602aa-8383/job.json) |
-| Deployed trained API | `PROJECT_ID=ac215-508223 bash src/deployment/deploy.sh`; [deployment guide](../../src/deployment/README.md) | [Verified revision 00005](runs/20261114-053848-18c53f/log-verification.json) |
+| Deployed trained API | `PROJECT_ID=ac215-508223 bash src/deployment/deploy.sh`; [deployment guide](../../src/deployment/README.md) | [Verified revision 00006](runs/20261115-013605-5e590f/log-verification.json) |
 | Monitoring | Cloud Logging filter `resource.type="cloud_run_revision" resource.labels.service_name="wayfind-api"`; match request ID, model, artifact hash and result IDs | Deployment run `logs.json` and `log-verification.json` |
 | Documented/tested API | [Contract](../../src/frontend-app/API_CONTRACT.md), [integration](expanded-catalog-integration.md) | [Expanded-catalog live responses](expanded-catalog-smoke.json), test evidence and screenshots |
 
@@ -93,9 +93,9 @@ to have retrained or improved it.
 
 - Project: `ac215-508223`; region: `us-central1`; service: `wayfind-api`.
 - URL: <https://wayfind-api-ploiejf4oq-uc.a.run.app>.
-- Current revision: `wayfind-api-00005-zvz`, ready with 100% of traffic.
-- The [authenticated trained search](runs/20261114-053848-18c53f/smoke.json),
-  [matching request log](runs/20261114-053848-18c53f/log-verification.json) and
+- Current revision: `wayfind-api-00006-cqb`, ready with 100% of traffic.
+- The [authenticated trained search](runs/20261115-013605-5e590f/smoke.json),
+  [matching request log](runs/20261115-013605-5e590f/log-verification.json) and
   [canonical identity check](runs/20261114-053848-18c53f/identity-verification.json)
   verify the updated institution-aware API and pinned v0.2 model.
 - [Service IAM](runs/20261114-053848-18c53f/reviewer-iam.json) records the reviewer grant;
@@ -146,3 +146,17 @@ Monitoring covers errors, request/result IDs, versions and latency, not automate
 drift alerts. This is course discovery, not verified degree eligibility, future
 availability or a degree/mentor planner. CI/CD and Vercel hosting are not restored.
 Canvas submission and the team presentation remain team actions.
+
+## Deployed partial degree validator
+
+Revision `wayfind-api-00006-cqb` also serves `GET /api/plan/rules`
+and `POST /api/plan/validate`.
+
+Saved cloud responses show the
+[versioned rules](runs/20261115-013605-5e590f/degree-rules.json)
+and a [one-course plan check](runs/20261115-013605-5e590f/degree-validation.json).
+The plan returns overall `violated`, ethics `satisfied`, and elective
+allocation `unknown`, as expected. Advisor review remains pending.
+
+The earlier revision's canonical-identity verification and reviewer IAM
+record are retained as historical evidence.
