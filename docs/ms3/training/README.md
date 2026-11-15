@@ -319,5 +319,5 @@ Or locally in about 30 s, with no cloud needed: see [src/model-training/README.m
 - [x] Akshaya: wire `Reranker` into `/search` and return `model_version` in responses (PR #26).
 - [x] Tavish: run train → evaluate as Vertex AI Pipeline steps after John's preprocess step (PR #25).
 - [x] Retrain and evaluate on the expanded catalog and labels v0.2 (see the current model above).
-- [ ] Tavish: point the pipeline and deployment at `catalog.csv`, labels v0.2 and the new `ranker.json`.
+- [x] Expanded catalog/v0.2 pipeline and deployment completed: see the [successful pipeline](../pipeline/runs/wayfind-20261114-015051-86602aa-8383/job.json) and [Cloud Run response](../runs/20261114-053848-18c53f/smoke.json). These recorded runs predate PR #32/#33 and do not validate the optional Docker submit path.
 - [x] W&B screenshots of run `3e0c15ui`: see [the current model's screenshots](#wb-screenshots-run-3e0c15ui).

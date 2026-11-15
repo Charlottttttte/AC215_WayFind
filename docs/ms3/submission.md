@@ -125,13 +125,19 @@ Reviewers need service-level invocation, not project administration.
 
 ## Verification and limits
 
-Local verification: 111 API/retrieval tests (95% line coverage), 19 JavaScript
-checks plus syntax validation, 27 training tests and 14 collection/deployment
-checks. Fresh index creation and three actual MiniLM/native-v0.2 searches through
-the frontend passed. Browser checks confirmed institution-aware cards, ordinary
-save/remove behavior and readable notices. The personal-flair feature was removed.
-See [the integration record](expanded-catalog-integration.md) and
-[the fresh test summary](evidence/expanded-submission/validation.json).
+Final source validation at `34c5ac0802faf5553ded0a79a7533f86c4acb0ef` passed
+134 API/retrieval tests, 43 model-training tests, 14 collector/deployment tests,
+2 workflow tests and 19 frontend JavaScript tests, plus syntax checks. Compose,
+three real MiniLM/native-v0.2 searches, the label audit and new degree/request-ID
+API smoke passed. Optional workflow compilation also passed without networking.
+See [final verification and reproduction steps](final-local-verification.md).
+The earlier 95% API line coverage belongs to the earlier 111-test snapshot; no
+new coverage percentage is claimed for the final source. Prior browser and cloud
+evidence retain their original revision and scope.
+
+PR #32's partial degree validator and label/request validation changes and PR #33's
+optional Docker tooling are included in this source. The recorded Cloud Run
+revision predates those additions; new degree endpoints require redeployment.
 
 The recorded official v0.2 held-out test NDCG@5 is 0.608 for the ranker and 0.638
 for the baseline. Labels are provisional LLM judgments; the targeted finance
