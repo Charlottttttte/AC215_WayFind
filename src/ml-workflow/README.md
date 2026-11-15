@@ -89,11 +89,14 @@ gcloud, curl and tar on the host. The Docker route supplies those tools instead.
 
 ## Validation status for this change
 
-Local locked-environment compilation, compiler tests and Bash syntax checks were
-run during implementation. Docker's Linux engine was unavailable, so image build,
-network-disabled container compilation, mounted authentication and container-based
-Vertex submission still require teammate verification. Historical successful runs
-below validate the earlier launcher, not this new container entrypoint.
+Local Docker verification completed on November 14, 2026: image build, gcloud
+version check, Python/KFP imports, and network-disabled compilation from a Windows
+worktree all passed. The generated request has the expected three-stage dependency
+chain and disabled caching. See [docker-verification.json](docker-verification.json).
+The entrypoint configures Git from /tmp so offline compilation never tries to
+resolve a host-specific worktree .git pointer. Mounted authentication, Linux wrapper
+Git mounts and a real container-based Vertex submission remain unverified.
+Historical cloud evidence does not validate those new submission paths.
 
 # Existing pipeline behavior and cloud evidence
 

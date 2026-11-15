@@ -1,0 +1,14 @@
+{
+  "verified_date": "2026-11-14",
+  "docker_server": "29.8.0",
+  "image_id": "sha256:fad8f1016b11327acc2489dde1992ff8f1fd136ec3025630f092cc6348e6363d",
+  "image_build": "passed",
+  "network_disabled_compile": "passed",
+  "three_stage_dependency_check": "passed",
+  "gcloud": "573.0.0",
+  "python": "3.12.12",
+  "kfp": "2.18.0",
+  "worktree_compile": "passed",
+  "cloud_submission": "not_run",
+  "authentication": "not_tested"
+}
