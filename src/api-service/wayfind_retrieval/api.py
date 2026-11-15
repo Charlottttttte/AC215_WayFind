@@ -19,6 +19,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
 from .config import Settings
+from .degree import router as degree_router
 from .embeddings import make_embedder
 from .index import ensure_index
 from .reranking import LoadedRanker, RankerLoadError, RankerPredictionError, load_ranker
@@ -136,6 +137,7 @@ def create_app(settings: Settings | None = None, build_index: bool = True) -> Fa
 
     app = FastAPI(title="WayFind course search API", version="0.2.0", lifespan=lifespan,
                   docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
+    app.include_router(degree_router)
 
     @app.middleware("http")
     async def correlate_request(request: Request, call_next):

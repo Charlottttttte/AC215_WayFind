@@ -16,7 +16,7 @@ from .labels import LabeledQuery
 def preference_pairs(query: LabeledQuery, course_ids: list[str], unjudged_weight: float) -> list[tuple[int, int, float]]:
     """(better_row, worse_row, weight) pairs for one query's candidate rows.
 
-    Judged pairs (grade 2 above grade 1) get weight 1. Judged-above-unjudged pairs are only
+    Judged pairs (including explicit grade 0 negatives) get weight 1. Judged-above-unjudged pairs are only
     a weak assumption -- an unjudged course might be relevant -- so they get
     ``unjudged_weight`` (< 1 means "trust this less").
     """
@@ -25,7 +25,7 @@ def preference_pairs(query: LabeledQuery, course_ids: list[str], unjudged_weight
     for i, better in enumerate(grades):
         for j, worse in enumerate(grades):
             if better > worse:
-                pairs.append((i, j, 1.0 if worse > 0 else unjudged_weight))
+                pairs.append((i, j, 1.0 if course_ids[j] in query.relevance else unjudged_weight))
     return pairs
 
 

@@ -48,8 +48,71 @@ def test_legacy_labels_translate_only_unambiguous_codes(tmp_path):
 
 def test_single_school_csv_needs_no_aliases(splits_dir):
     from conftest import COURSES
-    assert catalog_aliases(COURSES) == {}
+    assert catalog_aliases(COURSES)["TEST 101"] == "TEST 101"
     assert load_splits(splits_dir, COURSES)[0]["train"][1].relevance == {"TEST 101": 2, "TEST 303": 1}
+
+
+def test_unknown_label_in_legacy_catalog_is_rejected(tmp_path):
+    from conftest import COURSES
+    bad = {**SPLITS, "test": [("unknown-1", "text", "new-group", {"MISSING 999": 2})]}
+    with pytest.raises(ValueError, match="Unknown or ambiguous"):
+        load_splits(write_splits(tmp_path, bad), COURSES)
+
+
+@pytest.mark.parametrize("grade", [True, False, 1.5, "1", None, ""])
+def test_split_relevance_is_not_silently_coerced(tmp_path, grade):
+    row = {"query_id": "q-1", "student_query": "text", "course_id": "A",
+           "relevance": grade, "split_group_id": "g", "review_status": "provisional"}
+    path = tmp_path / "split.jsonl"
+    path.write_text(json.dumps(row))
+    with pytest.raises(ValueError, match="relevance"):
+        load_split(path)
+
+
+@pytest.mark.parametrize("status", ["unjudged", "unknown", None])
+def test_split_rejects_nonjudged_status_even_with_numeric_grade(tmp_path, status):
+    row = {"query_id": "q-1", "student_query": "text", "course_id": "A",
+           "relevance": 0, "split_group_id": "g", "review_status": status}
+    path = tmp_path / "split.jsonl"
+    path.write_text(json.dumps(row))
+    with pytest.raises(ValueError, match="judged rows only"):
+        load_split(path)
+
+
+def test_reviewed_zero_is_preserved_as_explicit_negative(tmp_path):
+    row = {"query_id": "q-1", "student_query": "text", "course_id": "A",
+           "relevance": 0, "split_group_id": "g", "review_status": "reviewed"}
+    path = tmp_path / "split.jsonl"
+    path.write_text(json.dumps(row))
+    query = load_split(path)[0]
+    assert query.relevance == {"A": 0}
+    assert query.relevant == set()
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"relevance": 2}, "duplicate"),
+    ({"course_id": "B", "split_group_id": "other"}, "inconsistent group"),
+])
+def test_duplicate_or_inconsistent_split_rows_fail(tmp_path, change, message):
+    row = {"query_id": "q-1", "student_query": "text", "course_id": "A",
+           "relevance": 1, "split_group_id": "g", "review_status": "reviewed"}
+    path = tmp_path / "split.jsonl"
+    path.write_text(json.dumps(row) + "\n" + json.dumps({**row, **change}))
+    with pytest.raises(ValueError, match=message):
+        load_split(path)
+
+
+def test_alias_collision_does_not_overwrite_grade(tmp_path):
+    catalog = write_catalog(tmp_path / "catalog.csv", [("ECON 101", "brown:ECON 101")])
+    query = LabeledQuery("q", "text", "g", {"ECON 101": 1, "brown:ECON 101": 2})
+    with pytest.raises(ValueError, match="Duplicate label aliases"):
+        translate([query], catalog_aliases(catalog))
+
+
+def test_empty_catalog_cannot_disable_reference_validation(tmp_path):
+    catalog = write_catalog(tmp_path / "catalog.csv", [])
+    with pytest.raises(ValueError, match="empty"):
+        catalog_aliases(catalog)
 
 
 def test_group_leak_across_splits_is_rejected(tmp_path):
@@ -75,6 +138,11 @@ def test_preference_pairs_downweight_unjudged():
     query = LabeledQuery("q", "text", "g", {"A": 2, "B": 1})
     pairs = preference_pairs(query, ["A", "B", "C"], unjudged_weight=0.25)
     assert sorted(pairs) == [(0, 1, 1.0), (0, 2, 0.25), (1, 2, 0.25)]
+
+
+def test_verified_negative_has_full_weight_but_unjudged_does_not():
+    query = LabeledQuery("q", "text", "g", {"A": 2, "B": 0})
+    assert preference_pairs(query, ["A", "B", "C"], 0.25) == [(0, 1, 1.0), (0, 2, 0.25)]
 
 
 def test_standardization_handles_constant_columns():
