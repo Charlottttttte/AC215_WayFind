@@ -1,0 +1,4 @@
+canonical_course_id,approval_status,approval_source,approval_date,approval_notes,record_type
+harvard:FIXTURE 101,approved,synthetic fixture only,2026-01-01,Not an actual approval,fixture
+harvard:FIXTURE 102,not_approved,synthetic fixture only,2026-01-01,Not an actual decision,fixture
+brown:FIXTURE 103,unknown,,,No approval information,fixture
