@@ -11,6 +11,7 @@ if all of those still match; otherwise it is rebuilt.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import shutil
@@ -20,7 +21,7 @@ from pathlib import Path
 
 import chromadb
 
-from .chunking import chunk_courses
+from .chunking import Chunk, chunk_courses
 from .config import Settings
 from .data import Course, load_dataset
 from .embeddings import Embedder, make_embedder
@@ -48,6 +49,18 @@ def read_manifest(index_dir: Path) -> dict | None:
         return None
 
 
+def chunks_sha256(chunks: list[Chunk]) -> str:
+    """Fingerprint of exactly what gets embedded.
+
+    The dataset hash alone misses code changes: editing chunking or description cleanup
+    changes the vectors without changing the CSV, and the old index would be reused.
+    """
+    digest = hashlib.sha256()
+    for chunk in chunks:
+        digest.update(json.dumps([chunk.chunk_id, chunk.course_id, chunk.embedding_text, chunk.body]).encode())
+    return digest.hexdigest()
+
+
 def expected_manifest(settings: Settings, embedder: Embedder) -> dict:
     dataset = load_dataset(settings.data_path, settings.dataset_version)
     return {
@@ -56,6 +69,7 @@ def expected_manifest(settings: Settings, embedder: Embedder) -> dict:
         "dataset_sha256": dataset.sha256,
         "embedding_model": embedder.name,
         "max_chunk_words": settings.max_chunk_words,
+        "chunks_sha256": chunks_sha256(chunk_courses(dataset.courses, settings.max_chunk_words)),
     }
 
 
@@ -104,6 +118,7 @@ def build_index(settings: Settings, embedder: Embedder) -> dict:
         "embedding_dimensions": len(vectors[0]),
         "distance": "cosine",
         "max_chunk_words": settings.max_chunk_words,
+        "chunks_sha256": chunks_sha256(chunks),
         "courses": len(dataset.courses),
         "chunks": len(chunks),
         "courses_without_description": sum(not c.summary for c in dataset.courses),
