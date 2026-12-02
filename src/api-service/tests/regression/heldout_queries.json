@@ -1,0 +1,218 @@
+{
+  "split_sha256": "2131c75519163bd7bda037c832b3abd094e4137d8146437d47eda9a1df4c9627",
+  "k": 5,
+  "queries": [
+    {
+      "id": "ai-planning-1",
+      "query": "I want to study planning and learning methods in artificial intelligence.",
+      "group": "ai-planning",
+      "relevant": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840"
+      ]
+    },
+    {
+      "id": "ai-planning-2",
+      "query": "Which class combines AI planning with learning?",
+      "group": "ai-planning",
+      "relevant": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840"
+      ]
+    },
+    {
+      "id": "ai-sequential-decisions-1",
+      "query": "I want algorithms for choosing actions in uncertain environments.",
+      "group": "reinforcement",
+      "relevant": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840"
+      ]
+    },
+    {
+      "id": "ai-sequential-decisions-2",
+      "query": "Where can I learn about sequential decision-making in AI?",
+      "group": "reinforcement",
+      "relevant": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840"
+      ]
+    },
+    {
+      "id": "data-systems-1",
+      "query": "I want to understand large-scale data storage and processing systems.",
+      "group": "data-systems",
+      "relevant": [
+        "brown:DATA 1050",
+        "harvard:APCOMP 215",
+        "harvard:COMPSCI 1650"
+      ]
+    },
+    {
+      "id": "data-systems-2",
+      "query": "Which class covers modern data systems for big data?",
+      "group": "data-systems",
+      "relevant": [
+        "brown:DATA 1050",
+        "harvard:APCOMP 215",
+        "harvard:COMPSCI 1650"
+      ]
+    },
+    {
+      "id": "distributed-data-1",
+      "query": "I want the systems foundations behind big-data applications.",
+      "group": "data-systems",
+      "relevant": [
+        "brown:DATA 1050",
+        "harvard:COMPSCI 1450",
+        "harvard:COMPSCI 1650"
+      ]
+    },
+    {
+      "id": "distributed-data-2",
+      "query": "Where can I learn the infrastructure of modern data systems?",
+      "group": "data-systems",
+      "relevant": [
+        "brown:DATA 1050",
+        "harvard:COMPSCI 1450",
+        "harvard:COMPSCI 1650"
+      ]
+    },
+    {
+      "id": "fairness-1",
+      "query": "I want to examine fairness and ethics in data science.",
+      "group": "fairness",
+      "relevant": [
+        "brown:CSCI 1420",
+        "brown:DATA 2050",
+        "harvard:APCOMP 221",
+        "harvard:COMPSCI 2822R"
+      ]
+    },
+    {
+      "id": "fairness-2",
+      "query": "Which class considers social impacts of data science?",
+      "group": "fairness",
+      "relevant": [
+        "brown:CSCI 1420",
+        "brown:DATA 2050",
+        "harvard:APCOMP 221",
+        "harvard:COMPSCI 2822R"
+      ]
+    },
+    {
+      "id": "language-applications-1",
+      "query": "I want to build applications that process human language.",
+      "group": "language-models",
+      "relevant": [
+        "harvard:COMPSCI 1810",
+        "harvard:COMPSCI 1870",
+        "mit:6.8610"
+      ]
+    },
+    {
+      "id": "language-applications-2",
+      "query": "Which course is relevant to text processing and NLP?",
+      "group": "language-models",
+      "relevant": [
+        "harvard:COMPSCI 1810",
+        "harvard:COMPSCI 1870",
+        "mit:6.8610"
+      ]
+    },
+    {
+      "id": "language-models-1",
+      "query": "I want to learn natural language processing and computational linguistics.",
+      "group": "language-models",
+      "relevant": [
+        "harvard:COMPSCI 1810",
+        "harvard:COMPSCI 1870",
+        "mit:6.8610"
+      ]
+    },
+    {
+      "id": "language-models-2",
+      "query": "Which course covers NLP and language technology?",
+      "group": "language-models",
+      "relevant": [
+        "harvard:COMPSCI 1810",
+        "harvard:COMPSCI 1870",
+        "mit:6.8610"
+      ]
+    },
+    {
+      "id": "ml-production-1",
+      "query": "I want to deploy and maintain machine learning systems.",
+      "group": "ml-production",
+      "relevant": [
+        "harvard:APCOMP 215",
+        "harvard:COMPSCI 1650"
+      ]
+    },
+    {
+      "id": "ml-production-2",
+      "query": "Which course covers AI systems in production?",
+      "group": "ml-production",
+      "relevant": [
+        "harvard:APCOMP 215",
+        "harvard:COMPSCI 1650"
+      ]
+    },
+    {
+      "id": "privacy-1",
+      "query": "I want to think critically about privacy in data-driven systems.",
+      "group": "fairness",
+      "relevant": [
+        "harvard:APCOMP 215",
+        "harvard:APCOMP 221"
+      ]
+    },
+    {
+      "id": "privacy-2",
+      "query": "Where can I study data science and privacy concerns?",
+      "group": "fairness",
+      "relevant": [
+        "harvard:APCOMP 215",
+        "harvard:APCOMP 221"
+      ]
+    },
+    {
+      "id": "real-world-ai-1",
+      "query": "I want practical experience building maintainable AI applications.",
+      "group": "ml-production",
+      "relevant": [
+        "harvard:APCOMP 209B",
+        "harvard:APCOMP 215"
+      ]
+    },
+    {
+      "id": "real-world-ai-2",
+      "query": "Which class discusses real-world AI development beyond model training?",
+      "group": "ml-production",
+      "relevant": [
+        "harvard:APCOMP 209B",
+        "harvard:APCOMP 215"
+      ]
+    },
+    {
+      "id": "reinforcement-1",
+      "query": "I want to learn reinforcement learning for sequential decisions.",
+      "group": "reinforcement",
+      "relevant": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840",
+        "mit:6.7940"
+      ]
+    },
+    {
+      "id": "reinforcement-2",
+      "query": "Which class studies agents learning from reward?",
+      "group": "reinforcement",
+      "relevant": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840",
+        "mit:6.7940"
+      ]
+    }
+  ]
+}

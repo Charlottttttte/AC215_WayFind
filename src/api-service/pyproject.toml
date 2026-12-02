@@ -24,6 +24,10 @@ dev = [
 pythonpath = ["."]
 testpaths = ["tests"]
 filterwarnings = ["ignore::DeprecationWarning"]
+# The real-model regression check downloads MiniLM and indexes 505 courses, so it runs
+# only when asked for: `uv run pytest -m regression`.
+addopts = ["-m", "not regression"]
+markers = ["regression: real model + real catalog check on the fixed held-out queries (slow)"]
 
 [tool.coverage.run]
 source = ["wayfind_retrieval"]

@@ -54,7 +54,10 @@ def evaluate(retriever: Retriever, queries: list[dict], k: int = 5) -> dict:
             "rr": reciprocal_rank(ranked, relevant),
             f"ndcg@{k}": round(ndcg_at_k(ranked, relevant, k), 4),
         })
-    mean = lambda key: round(sum(row[key] for row in rows) / len(rows), 4) if rows else 0.0
+
+    def mean(key: str) -> float:
+        return round(sum(row[key] for row in rows) / len(rows), 4) if rows else 0.0
+
     return {
         "dataset_version": retriever.dataset_version,
         "embedding_model": retriever.embedder.name,

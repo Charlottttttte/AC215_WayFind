@@ -35,6 +35,23 @@ class RankerPredictionError(ValueError):
     """The loaded scorer failed or returned an invalid prediction batch."""
 
 
+def check_ranking(candidates: Sequence[Hit], ranked: Sequence[tuple[Hit, float]], top_k: int) -> None:
+    """Shared output contract for every ranker: a reordering of the candidates, nothing else.
+
+    Raises ValueError, which the rankers turn into RankerPredictionError.
+    """
+    if len(ranked) != min(top_k, len(candidates)):
+        raise ValueError("Ranker returned the wrong number of courses")
+    allowed = {id(hit) for hit in candidates}
+    if len({id(hit) for hit, _ in ranked}) != len(ranked):
+        raise ValueError("Ranker returned the same candidate twice")
+    for hit, score in ranked:
+        if id(hit) not in allowed:
+            raise ValueError("Ranker returned a course that was not a candidate")
+        if isinstance(score, bool) or not isinstance(score, Real) or not math.isfinite(score):
+            raise ValueError("Ranker returned a non-finite score")
+
+
 @dataclass
 class LoadedRanker:
     model: ScoringModel
@@ -57,7 +74,9 @@ class LoadedRanker:
                    for value in scores):
                 raise ValueError("Expected finite numeric scores")
             # Stable sorting retains retrieval order for equal model scores.
-            return sorted(zip(candidates, map(float, scores)), key=lambda pair: pair[1], reverse=True)[:top_k]
+            ranked = sorted(zip(candidates, map(float, scores)), key=lambda pair: pair[1], reverse=True)[:top_k]
+            check_ranking(candidates, ranked, top_k)
+            return ranked
         except Exception as exc:
             # Do not expose arbitrary adapter exception text, which may contain
             # student text, artifact paths, or service credentials.

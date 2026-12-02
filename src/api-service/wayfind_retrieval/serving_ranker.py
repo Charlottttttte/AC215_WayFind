@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .ranker import Reranker
-from .reranking import RankerLoadError, RankerPredictionError
+from .reranking import RankerLoadError, RankerPredictionError, check_ranking
 from .search import Hit, Retriever
 
 
@@ -24,15 +24,9 @@ class ServingRanker:
     def rerank(self, query: str, candidates: list[Hit], top_k: int) -> list[tuple[Hit, float]]:
         try:
             with self._lock:
-                ranked = self.model.rerank(query, candidates, top_k)
-            if len(ranked) != min(top_k, len(candidates)):
-                raise ValueError("Ranker returned the wrong number of courses")
-            allowed = {id(hit) for hit in candidates}
-            if len({id(row.hit) for row in ranked}) != len(ranked):
-                raise ValueError("Ranker returned duplicate courses")
-            if any(id(row.hit) not in allowed or not math.isfinite(row.ranker_score) for row in ranked):
-                raise ValueError("Ranker returned an invalid course or score")
-            return [(row.hit, row.ranker_score) for row in ranked]
+                ranked = [(row.hit, row.ranker_score) for row in self.model.rerank(query, candidates, top_k)]
+            check_ranking(candidates, ranked, top_k)
+            return ranked
         except Exception as exc:
             raise RankerPredictionError("Ranker prediction failed") from exc
 

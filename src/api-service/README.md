@@ -1,5 +1,22 @@
 # WayFind retrieval and ranking API
 
+## MS4 changes
+
+- **One course, one result.** Cross-listed records (same school, title and description, e.g.
+  APCOMP 209B = COMPSCI 1090B) are merged after ranking. Each result has `also_listed_as` with the
+  other catalog numbers; the freed slot goes to the next course. Both modes now retrieve
+  `max(top_k, WAYFIND_RERANK_CANDIDATES)` candidates before cutting to `top_k`.
+- **One output check for both ranker paths** (`reranking.check_ranking`): no repeated, foreign or
+  non-finite results.
+- **The index records a fingerprint of the embedded chunk texts,** so a change to chunking code
+  rebuilds the index instead of reusing a stale one.
+- **Fixed-example regression check** on the 22 held-out test queries:
+  `uv run pytest -m regression`.
+
+Design, version compatibility and failure behaviour:
+[inference architecture](../../docs/ms4/inference-architecture.md). Test strategy and results:
+[model testing](../../docs/ms4/model-testing.md).
+
 ## MS3 serving integration
 
 Akshaya's serving integration loads Shravya's actual JSON artifact at startup via
@@ -134,16 +151,28 @@ The frontend displays optional `requirement_area` as a catalog category; this do
 | 200 with `results: []` | No course scores above the threshold |
 | 422 | Missing, blank, or oversized query, or `top_k` out of range |
 | 503 `{"error": "Search service unavailable"}` | Retrieval raised an error; details go to the server log only |
+| 503 `{"code": "RANKER_UNAVAILABLE"}` | A configured ranker failed its startup compatibility checks |
+| 503 `{"code": "RANKER_PREDICTION_FAILED"}` | The ranker raised, or returned a repeated, foreign or non-finite result |
+
+Since MS4 each result also has `also_listed_as`: the other catalog numbers of the same course
+(empty for most courses). The example above predates the MS3 fields; see `/api/docs` for the
+current schema.
 
 `GET /health` returns `status`, `component`, `dataset_version`, `embedding_model`, `courses`, and `chunks`. The container healthcheck uses it.
 
 ## Tests
 
 ```sh
-uv run pytest --cov --cov-report=term-missing
+uv run pytest --cov=wayfind_retrieval --cov=api --cov-report=term-missing   # 180 tests, offline, ~7 s
+uv run pytest -m regression     # real MiniLM + catalog + deployed ranker on 22 held-out queries
 ```
 
-46 tests, 95% line coverage. They cover CSV parsing and offering merges, chunk windows, index reuse/rebuild/failure, best-chunk-per-course ranking, the score threshold, the API contract and errors, log privacy, and metric math. Tests use the hashing embedder and the synthetic fixture, so they run offline in about 1 second. These backend tests remain available to run locally; automated GitHub CI has been removed from the Milestone 2 scope.
+The default suite uses the hashing embedder and synthetic fixtures, so it needs no model download.
+It covers parsing, chunking, indexing, retrieval, the ranker, the API contract, the degree validator,
+and the inference guards: empty results, duplicate candidates, incompatible artifacts and inference
+failures. The regression check is excluded by default because it downloads MiniLM and indexes 505
+courses. Line coverage is 96% (December 1, 2026). Details and the case-by-case table:
+[model testing](../../docs/ms4/model-testing.md).
 
 ## Known limitations
 
@@ -151,5 +180,5 @@ See [docs/ms2/retrieval-evidence.md](../../docs/ms2/retrieval-evidence.md) for e
 
 - **Profile-format queries compress scores.** The frontend sends labeled lines (`Interests:`, `Career goal:`, …). The labels add shared vocabulary, so all scores rise to about 0.45–0.55 and gaps between good and mediocre matches shrink. The proposal's LLM interpretation step (MS3) is the intended fix.
 - **Completed courses are not excluded.** This follows the contract; filtering belongs to the MS3 planner.
-- **Cross-listed duplicates.** APCOMP 209B and COMPSCI 1090B are the same course and both appear.
-- **Coverage gaps follow the data.** The dataset has no finance courses, so quant-finance queries return weak, loosely related matches.
+- **Cross-listed duplicates** (MS2) are merged since MS4; see [MS4 changes](#ms4-changes).
+- **Coverage gaps follow the data.** The MS2 36-course dataset had no finance courses; the MS3 serving catalog adds them. See the [MS3 training evidence](../../docs/ms3/training/README.md) for finance results.

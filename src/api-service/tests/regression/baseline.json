@@ -1,0 +1,185 @@
+{
+  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "course_dataset_version": "catalog-sha256-875a4d311718",
+  "label_dataset_version": "ms3-labels-v0.2",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "split_sha256": "2131c75519163bd7bda037c832b3abd094e4137d8146437d47eda9a1df4c9627",
+  "k": 5,
+  "candidate_k": 20,
+  "min_score": 0.25,
+  "queries": 22,
+  "training_report": {
+    "path": "docs/ms3/pipeline/runs/wayfind-20261114-015051-86602aa-8383/evaluation_report.json",
+    "baseline": {
+      "hit@5": 0.9091,
+      "mrr": 0.8333,
+      "ndcg@5": 0.6376
+    },
+    "ranker": {
+      "hit@5": 0.8182,
+      "mrr": 0.7727,
+      "ndcg@5": 0.6081
+    }
+  },
+  "served": {
+    "hit@5": 0.8182,
+    "mrr": 0.7727,
+    "ndcg@5": 0.6116
+  },
+  "served_per_query": {
+    "ai-planning-1": [
+      "harvard:COMPSCI 1820",
+      "harvard:COMPSCI 1810",
+      "harvard:COMPSCI 2822R",
+      "harvard:COMPSCI 1840",
+      "brown:BIOL 2595"
+    ],
+    "ai-planning-2": [
+      "harvard:COMPSCI 1820",
+      "harvard:COMPSCI 1840",
+      "harvard:COMPSCI 2822R",
+      "harvard:COMPSCI 2821R",
+      "mit:14.C896"
+    ],
+    "ai-sequential-decisions-1": [
+      "harvard:COMPSCI 1840",
+      "harvard:COMPSCI 1820",
+      "mit:14.163",
+      "mit:6.5340",
+      "mit:14.C395"
+    ],
+    "ai-sequential-decisions-2": [
+      "harvard:COMPSCI 1820",
+      "mit:14.C396",
+      "harvard:COMPSCI 1840",
+      "mit:14.C895",
+      "harvard:COMPSCI 2821R"
+    ],
+    "data-systems-1": [
+      "harvard:COMPSCI 1650",
+      "brown:DATA 1050",
+      "mit:6.5230",
+      "mit:15.458",
+      "harvard:COMPSCI 1450"
+    ],
+    "data-systems-2": [
+      "harvard:COMPSCI 1650",
+      "brown:DATA 1050",
+      "brown:ECON 0180A",
+      "brown:ECON 1000",
+      "mit:6.5230"
+    ],
+    "distributed-data-1": [
+      "harvard:COMPSCI 1650",
+      "brown:ECON 1000",
+      "brown:ECON 1660",
+      "brown:ECON 0180A",
+      "brown:DATA 1050"
+    ],
+    "distributed-data-2": [
+      "harvard:COMPSCI 1650",
+      "brown:DATA 1050",
+      "harvard:APCOMP 215",
+      "brown:DATA 2050",
+      "brown:DATA 1030"
+    ],
+    "fairness-1": [
+      "harvard:APCOMP 221",
+      "brown:DATA 2050",
+      "brown:CSCI 1491",
+      "brown:DATA 2980",
+      "harvard:APCOMP 209A"
+    ],
+    "fairness-2": [
+      "brown:DATA 2050",
+      "harvard:APCOMP 221",
+      "brown:ECON 0180A",
+      "brown:ECON 1000",
+      "mit:14.310"
+    ],
+    "language-applications-1": [
+      "harvard:COMPSCI 1870",
+      "mit:6.8610",
+      "harvard:COMPSCI 1520",
+      "harvard:COMPSCI 2821R",
+      "harvard:APCOMP 215"
+    ],
+    "language-applications-2": [
+      "brown:ECON 2460",
+      "harvard:COMPSCI 1870",
+      "mit:6.8610",
+      "brown:ECON 1680",
+      "harvard:APCOMP 299R"
+    ],
+    "language-models-1": [
+      "harvard:COMPSCI 1870",
+      "mit:6.8610",
+      "harvard:COMPSCI 1520",
+      "harvard:COMPSCI 2821R",
+      "brown:DATA 2010"
+    ],
+    "language-models-2": [
+      "harvard:COMPSCI 1870",
+      "brown:ECON 2460",
+      "harvard:COMPSCI 1520",
+      "mit:6.8610",
+      "harvard:COMPSCI 1820"
+    ],
+    "ml-production-1": [
+      "brown:CSCI 1420",
+      "harvard:COMPSCI 1810",
+      "mit:6.7900",
+      "brown:DATA 2060",
+      "harvard:COMPSCI 2822R"
+    ],
+    "ml-production-2": [
+      "harvard:COMPSCI 2821R",
+      "harvard:COMPSCI 1820",
+      "harvard:COMPSCI 2822R",
+      "brown:CSCI 1302",
+      "mit:14.C896"
+    ],
+    "privacy-1": [
+      "harvard:APCOMP 221",
+      "harvard:COMPSCI 1650",
+      "brown:ECON 0180D",
+      "brown:DATA 2050",
+      "brown:DATA 1050"
+    ],
+    "privacy-2": [
+      "brown:DATA 2050",
+      "harvard:APCOMP 221",
+      "brown:DATA 1030",
+      "brown:DATA 2980",
+      "harvard:APCOMP 209A"
+    ],
+    "real-world-ai-1": [
+      "mit:14.C896",
+      "brown:CSCI 1302",
+      "harvard:COMPSCI 1820",
+      "harvard:COMPSCI 2822R",
+      "harvard:COMPSCI 2821R"
+    ],
+    "real-world-ai-2": [
+      "harvard:COMPSCI 1820",
+      "mit:14.C396",
+      "harvard:COMPSCI 2822R",
+      "brown:CSCI 1302",
+      "harvard:COMPSCI 2823R"
+    ],
+    "reinforcement-1": [
+      "harvard:COMPSCI 1840",
+      "mit:6.7940",
+      "harvard:COMPSCI 1820",
+      "harvard:APMTH 226",
+      "harvard:COMPSCI 2822R"
+    ],
+    "reinforcement-2": [
+      "harvard:COMPSCI 1840",
+      "mit:14.13",
+      "harvard:COMPSCI 1820",
+      "brown:ECON 2530",
+      "brown:ECON 1805"
+    ]
+  }
+}

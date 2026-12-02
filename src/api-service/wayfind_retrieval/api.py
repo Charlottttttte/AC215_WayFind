@@ -23,7 +23,7 @@ from .degree import router as degree_router
 from .embeddings import make_embedder
 from .index import ensure_index
 from .reranking import LoadedRanker, RankerLoadError, RankerPredictionError, load_ranker
-from .search import Hit, Retriever
+from .search import Hit, Retriever, collapse_twins
 from .serving_ranker import load_serving_ranker
 
 log = logging.getLogger("wayfind.api")
@@ -61,6 +61,9 @@ class CourseResult(BaseModel):
     requirement_area: str
     harvard_course_id: str
     ranker_score: float | None = None
+    # Other catalog numbers of this same course (cross-listings, undergraduate/graduate
+    # numbers). They are merged into this result instead of taking their own slot.
+    also_listed_as: list[str] = []
 
 
 class SearchResponse(BaseModel):
@@ -74,7 +77,7 @@ class SearchResponse(BaseModel):
     results: list[CourseResult]
 
 
-def to_result(hit: Hit, ranker_score: float | None = None) -> CourseResult:
+def to_result(hit: Hit, ranker_score: float | None = None, also_listed_as: list[str] | None = None) -> CourseResult:
     course = hit.course
     return CourseResult(
         course_id=course.course_id,
@@ -96,6 +99,7 @@ def to_result(hit: Hit, ranker_score: float | None = None) -> CourseResult:
         requirement_area=course.requirement_area,
         harvard_course_id=course.harvard_course_id,
         ranker_score=ranker_score,
+        also_listed_as=also_listed_as or [],
     )
 
 
@@ -192,20 +196,21 @@ def create_app(settings: Settings | None = None, build_index: bool = True) -> Fa
             log.warning(json.dumps({**fields, "event": "search_failed", "code": "RANKER_UNAVAILABLE"}))
             return JSONResponse(status_code=503, content={"code": "RANKER_UNAVAILABLE", "error": "Configured ranker is unavailable"})
         try:
-            # Rerank a broader pool before selecting top_k. Baseline calls retain
-            # the previous retrieval size and ordering.
-            pool_size = max(body.top_k, settings.rerank_candidates) if ranker else body.top_k
-            hits = retriever.search(body.query, pool_size)
+            # Retrieve a broader pool than top_k in both modes: the ranker reorders it,
+            # and merging cross-listed twins can free slots that the next courses fill.
+            hits = retriever.search(body.query, max(body.top_k, settings.rerank_candidates))
         except Exception as exc:
             log.error(json.dumps({**fields, "event": "search_failed", "code": "RETRIEVAL_FAILED", "error_type": type(exc).__name__}))
             return JSONResponse(status_code=503, content={"error": "Search service unavailable"})
         try:
-            ranked = ranker.rerank(body.query, hits, body.top_k) if ranker else [(hit, None) for hit in hits[:body.top_k]]
+            # Order the whole pool, then merge twins, then cut to top_k.
+            ordered = ranker.rerank(body.query, hits, len(hits)) if ranker else [(hit, None) for hit in hits]
+            ranked = collapse_twins(ordered, retriever.twins, body.top_k)
         except RankerPredictionError:
             log.error(json.dumps({**fields, "event": "search_failed", "code": "RANKER_PREDICTION_FAILED"}))
             return JSONResponse(status_code=503, content={"code": "RANKER_PREDICTION_FAILED", "error": "Ranker prediction failed"})
         log.info(json.dumps({**fields, "ranking_mode": "reranked" if ranker else "embedding",
-                             "candidate_count": len(hits), "results": [h.course.course_id for h, _ in ranked],
+                             "candidate_count": len(hits), "results": [h.course.course_id for h, _, _ in ranked],
                              "latency_ms": round((time.perf_counter() - started) * 1000, 2)}))
         return SearchResponse(
             dataset_version=retriever.dataset_version,
@@ -215,7 +220,7 @@ def create_app(settings: Settings | None = None, build_index: bool = True) -> Fa
             ranker_version=ranker.version if ranker else None,
             ranker_training_data_version=ranker.training_data_version if ranker else None,
             ranker_artifact_sha256=ranker.artifact_sha256 if ranker else None,
-            results=[to_result(hit, score) for hit, score in ranked],
+            results=[to_result(hit, score, also) for hit, score, also in ranked],
         )
 
     return app
