@@ -31,8 +31,8 @@ verification and reproduction steps](docs/ms3/final-local-verification.md).
 The local app now retrieves 20 candidates with MiniLM/Chroma, invokes Shravya's
 trained JSON reranker loaded once at startup, and returns course cards with their
 original context/sources and `model_version`. Default Compose requires the pinned
-PR #28 artifact `linear-ms3-labels-v0.2-641ab3db15` paired with
-`data/serving-catalog/catalog.csv` (505 school-qualified courses). Model/data/threshold mismatches
+artifact `linear-ms3-labels-v0.2-ddf24139ee` (the PR #28 model retrained for MS4) paired with
+`data/ms4-course-dataset/catalog.csv` (John's MS4 catalog, 505 school-qualified courses). Model/data/threshold mismatches
 produce explicit 503 responses, with no silent baseline fallback. An explicit
 baseline override supports comparison.
 
@@ -95,11 +95,11 @@ and v0.2 labels, and records W&B experiments offline without a cloud account:
 uv sync --frozen --project src/model-training
 python3 src/data-processor/ms3-labels/preprocess.py \
   --labels data/ms3-labels-v0.2/labels.csv \
-  --courses data/serving-catalog/catalog.csv \
+  --courses data/ms4-course-dataset/catalog.csv \
   --out /tmp/wayfind-splits --dataset-version ms3-labels-v0.2
 WANDB_MODE=offline PYTHONPATH=src/api-service:src/model-training \
   uv run --frozen --project src/model-training python -m wayfind_training.train \
-  --splits /tmp/wayfind-splits --courses data/serving-catalog/catalog.csv \
+  --splits /tmp/wayfind-splits --courses data/ms4-course-dataset/catalog.csv \
   --out /tmp/wayfind-run
 ```
 
@@ -396,7 +396,7 @@ docker compose down              # stop/remove services; keeps the index volume
 docker compose up -d             # restart in the background
 ```
 
-The default ingestion source is `data/serving-catalog/catalog.csv`, staged as `/data/catalog.csv`. The old `scraped_sheet1.csv` is historical MS2 data. This Compose workflow
+The default ingestion source is `data/ms4-course-dataset/catalog.csv` (built by John's MS4 dataset builder from `data/serving-catalog/catalog.csv`), staged as `/data/catalog.csv`. The old `scraped_sheet1.csv` is historical MS2 data. This Compose workflow
 validates and stages the snapshot in a collector container, then indexes it; it **does not** scrape new data by default. See [collector instructions](src/data-collector/README.md) for the optional containerized live update. See [API service](src/api-service/README.md) for the
 retriever, [frontend](src/frontend-app/README.md) for the UI, and
 [`docs/ms2/integration-report.md`](docs/ms2/integration-report.md) for verified

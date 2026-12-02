@@ -1,6 +1,6 @@
 {
-  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
-  "course_dataset_version": "catalog-sha256-875a4d311718",
+  "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+  "course_dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
   "label_dataset_version": "ms3-labels-v0.2",
   "embedding_model": "all-MiniLM-L6-v2 (onnx)",
   "split_sha256": "2131c75519163bd7bda037c832b3abd094e4137d8146437d47eda9a1df4c9627",
@@ -9,7 +9,7 @@
   "min_score": 0.25,
   "queries": 22,
   "training_report": {
-    "path": "docs/ms3/pipeline/runs/wayfind-20261114-015051-86602aa-8383/evaluation_report.json",
+    "path": "docs/ms4/training/runs/20261202-64b9027/evaluation_report.json",
     "baseline": {
       "hit@5": 0.9091,
       "mrr": 0.8333,

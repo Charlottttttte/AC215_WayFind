@@ -12,7 +12,7 @@ and the training pipeline are described in their own sections.
 
 | Step | Module | What it does |
 | --- | --- | --- |
-| Catalog | [data.py](../../src/api-service/wayfind_retrieval/data.py) | Reads `data/serving-catalog/catalog.csv`, merges offerings of one course into one record keyed by its school-qualified ID (`harvard:STAT 110`). |
+| Catalog | [data.py](../../src/api-service/wayfind_retrieval/data.py) | Reads `data/ms4-course-dataset/catalog.csv` (John's MS4 catalog), merges offerings of one course into one record keyed by its school-qualified ID (`harvard:STAT 110`). |
 | Index | [index.py](../../src/api-service/wayfind_retrieval/index.py), [chunking.py](../../src/api-service/wayfind_retrieval/chunking.py) | Splits descriptions into windows of at most 120 words, embeds them, stores them in Chroma (cosine), and writes `manifest.json` with the catalog version and SHA-256, the embedding model, and a fingerprint of the exact chunk texts. |
 | Embeddings | [embeddings.py](../../src/api-service/wayfind_retrieval/embeddings.py) | `all-MiniLM-L6-v2` through ONNX Runtime (384 dimensions), baked into the image. No GPU, no API key. |
 | Retrieval | [search.py](../../src/api-service/wayfind_retrieval/search.py) | Embeds the query, fetches the nearest chunks, keeps each course's best chunk, and drops courses below a cosine of 0.25. |
@@ -50,17 +50,30 @@ The deployed combination, checked at startup:
 
 | Piece | Deployed value | Pinned in | Startup check |
 | --- | --- | --- | --- |
-| Ranker | `linear-ms3-labels-v0.2-641ab3db15` | [`src/model-deploy/artifacts/ranker.json`](../../src/model-deploy/artifacts/ranker.json), file SHA-256 `61b9561b…3cb8` | The version is a hash of the weights and must match them (an edited file is rejected). Artifact format `wayfind-linear-ranker/v1`, at most 1 MB, finite parameters, positive scales. |
-| Course catalog | `catalog-sha256-875a4d311718`: 505 courses, 541 chunks | [`data/serving-catalog/catalog.csv`](../../data/serving-catalog/catalog.csv), SHA-256 `828a7204…749e` | Ranker metadata `course_dataset_version` and `course_dataset_sha256` must equal the index manifest. |
+| Ranker | `linear-ms3-labels-v0.2-ddf24139ee` | [`src/model-deploy/artifacts/ranker.json`](../../src/model-deploy/artifacts/ranker.json), file SHA-256 `20a0a97f…ce30` | The version is a hash of the weights and must match them (an edited file is rejected). Artifact format `wayfind-linear-ranker/v1`, at most 1 MB, finite parameters, positive scales. |
+| Course catalog | `ms4-sha256-fb5ee6d6b8a8bf4f`: 505 courses (527 offering rows), 541 chunks | [`data/ms4-course-dataset/catalog.csv`](../../data/ms4-course-dataset/catalog.csv), SHA-256 `db7ee290…8565` | Ranker metadata `course_dataset_version` and `course_dataset_sha256` must equal the index manifest. |
 | Training labels | `ms3-labels-v0.2` (112 queries; held-out test split SHA-256 `2131c755…9627`) | [`data/ms3-labels-v0.2/labels.csv`](../../data/ms3-labels-v0.2/labels.csv) | Must be recorded in the artifact. Reported by `/api/status` as `ranker_training_data_version`. |
 | Embedding model | `all-MiniLM-L6-v2 (onnx)`, 384-d | `chromadb` 1.5.9 and `onnxruntime` 1.31.0 in [`uv.lock`](../../src/api-service/uv.lock) | The index and the ranker must both name the model the service runs. |
 | Features | `chunk_cos, title_cos, doc_cos, lex_title, lex_doc` | Artifact `feature_names` | Must equal what this code version's feature extractor produces. |
 | Candidate pool | 20 | `WAYFIND_RERANK_CANDIDATES` | Must equal the artifact's `candidate_k`. |
 | Score threshold | 0.25 | `WAYFIND_MIN_SCORE` | Must equal the artifact's `min_score`. |
 
-Provenance: trained from commit `b1af1ed` on Vertex AI and reproduced by the team pipeline run
-`wayfind-20261114-015051-86602aa-8383` with identical test metrics (see the
-[MS3 training evidence](../ms3/training/README.md)).
+Provenance: retrained locally (Apple M4, not Vertex AI) on John's MS4 catalog from commit `64b9027`
+(clean checkout), with the same labels, splits and settings as the MS3 model. The run, including its reports and the model file, is in
+[`docs/ms4/training/runs/20261202-64b9027/`](training/runs/20261202-64b9027/).
+
+**Switching catalogs did not change recommendations.** John's catalog keeps every course, title and
+description of the MS3 catalog and adds columns (verified aliases, syllabus and approval fields) that
+the ranker does not use. Compared with the MS3 model (`linear-ms3-labels-v0.2-641ab3db15`, trained on
+Vertex AI on `data/serving-catalog/catalog.csv`):
+
+- the held-out test split is byte-identical (SHA-256 `2131c755…9627`)
+- test metrics are identical (ranker nDCG@5 0.6081, baseline 0.6376)
+- 5-fold grouped cross-validation is identical (nDCG@5 0.628 → 0.681, CI +0.019 to +0.094)
+- weights differ by at most 1.5 × 10⁻⁷ (floating-point noise between machines)
+- every one of the 22 regression queries serves the same courses in the same order
+
+`data/serving-catalog/catalog.csv` stays in the repository as the input to John's dataset builder.
 
 Every search response and `/api/status` report `dataset_version`, `model_version`,
 `ranker_training_data_version` and `ranker_artifact_sha256`, so any result can be traced to the

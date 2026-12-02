@@ -115,11 +115,16 @@ Two numbers are computed:
 
 | | Hit@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- |
-| Embedding baseline, training report (Vertex) | 0.9091 | 0.8333 | 0.6376 |
+| Embedding baseline, training report | 0.9091 | 0.8333 | 0.6376 |
 | Embedding baseline, recomputed by serving code | 0.9091 | 0.8333 | 0.6376 |
-| Trained ranker, training report (Vertex) | 0.8182 | 0.7727 | 0.6081 |
+| Trained ranker, training report | 0.8182 | 0.7727 | 0.6081 |
 | Trained ranker, recomputed by serving code | 0.8182 | 0.7727 | 0.6081 |
 | **As served** (ranker + twin merge) | 0.8182 | 0.7727 | **0.6116** |
+
+The training report is the
+[MS4 retrain on John's catalog](training/runs/20261202-64b9027/evaluation_report.json). The MS3
+model's Vertex report has exactly the same numbers (see
+[the catalog switch](inference-architecture.md#versions-that-must-match)).
 
 Serving reproduces training exactly, so there is no train/serve skew. Twin merging changes two
 queries (`ai-sequential-decisions-2` 0.877 → 0.920, `reinforcement-2` 0.671 → 0.704), because a
@@ -196,6 +201,11 @@ uv run python -m wayfind_retrieval.regression freeze --split <splits>/test.jsonl
 uv run python -m wayfind_retrieval.regression record --training-report <run>/evaluation_report.json
 # 3. Review the diff of tests/regression/ in the pull request.
 ```
+
+This was done once, for the switch to John's MS4 catalog. The check first failed as designed
+("`model_version` changed", "`course_dataset_version` changed"). The test split did not change, so
+step 1 was not needed. After step 2 the baseline differed in only three lines: the model version,
+the catalog version and the training report path. Every query's served courses stayed the same.
 
 ## Running the tests
 
