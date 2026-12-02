@@ -132,14 +132,15 @@ retrieval median 17 ms (p95 25 ms), ranking and merging median 9 ms (p95 11 ms).
 
 Some catalog records are the same course: cross-listings (Harvard APCOMP 209B = COMPSCI 1090B, MIT
 14.416 = 15.470) and undergraduate/graduate numbers (MIT 14.13 = 14.131). Retrieval scores them
-almost identically, so before MS4 both often took a slot: in 27 of 117 labeled queries, a reranked
+almost identically, so before MS4 both often took a slot: in 20 of 112 labeled queries, a reranked
 top 5 contained the same course twice.
 
 The API now treats records with the **same school, title and description** as one course
 (32 groups in the current catalog). After ranking, it keeps the better-ranked record, lists the
 other numbers in `also_listed_as`, and gives the freed slot to the next distinct course. On the
-same queries this leaves no repeated course, every query still returns 5 results, and 30 queries
-show a merged number.
+same queries this leaves no repeated course, and every query still returns 5 results. 30 queries
+show a merged number: more than the 20 that had a duplicate, because a course lists its other
+number even when the twin was ranked below the top 5.
 
 - **Why the title is part of the rule.** Sequences such as Brown ECON 2510/2520 ("Economic
   Development I/II") share one description but are different courses. Requiring the same title

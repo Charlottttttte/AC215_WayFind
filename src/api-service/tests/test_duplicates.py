@@ -3,7 +3,7 @@
 Two sources of duplicates are covered:
 - the same course object or ID reaching the ranker twice (a retrieval bug), and
 - cross-listed "twins": one course with two catalog numbers (APCOMP 209B = COMPSCI 1090B),
-  which in the real catalog put a twin pair in the reranked top 5 for 27 of 117 labeled queries.
+  which in the real catalog put a twin pair in the reranked top 5 for 20 of 112 labeled queries.
 """
 import csv
 from dataclasses import replace
