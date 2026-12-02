@@ -88,7 +88,7 @@ def test_pre_identity_index_must_be_rebuilt(built, embedder):
 
 
 def test_committed_expanded_catalog_matches_native_model_and_has_economics():
-    path = ROOT / 'data/serving-catalog/catalog.csv'
+    path = ROOT / 'data/ms4-course-dataset/catalog.csv'
     dataset = load_dataset(path)
     artifact = json.loads((ROOT / 'src/model-deploy/artifacts/ranker.json').read_text())
     assert artifact['metadata']['course_dataset_sha256'] == file_sha256(path)

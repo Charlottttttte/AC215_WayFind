@@ -22,7 +22,7 @@ pipeline_sa="wayfind-pipeline@$project.iam.gserviceaccount.com"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$evidence"
-git archive "$commit" src/model-training src/api-service/wayfind_retrieval src/data-processor/ms3-labels src/ml-workflow data/ms3-labels-v0.2/labels.csv data/serving-catalog/catalog.csv | tar -x -C "$stage"
+git archive "$commit" src/model-training src/api-service/wayfind_retrieval src/data-processor/ms3-labels src/ml-workflow data/ms3-labels-v0.2/labels.csv data/ms4-course-dataset/catalog.csv | tar -x -C "$stage"
 workflow="$stage/src/ml-workflow"
 train="$stage/src/model-training"
 pre="$stage/src/data-processor/ms3-labels"
@@ -36,7 +36,7 @@ else
 fi
 mkdir "$stage/build"
 cp -R "$stage/src" "$stage/build/"
-gcloud storage cp "$stage/data/serving-catalog/catalog.csv" "$stage/data/ms3-labels-v0.2/labels.csv" "$prefix/inputs/"
+gcloud storage cp "$stage/data/ms4-course-dataset/catalog.csv" "$stage/data/ms3-labels-v0.2/labels.csv" "$prefix/inputs/"
 "${build[@]}" "$pre" --config="$workflow/preprocess-build.yaml" --substitutions="_IMAGE=$registry/preprocess:$job"
 "${build[@]}" "$stage/build" --config="$train/vertex/cloudbuild.yaml" --substitutions="_IMAGE=$registry/training:$job,_GIT_COMMIT=$commit,_GIT_DIRTY=0"
 digest() {

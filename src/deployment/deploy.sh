@@ -8,13 +8,13 @@ mkdir -p "$EVIDENCE"
 # Stage only required build inputs. Do not upload arbitrary local files or secrets.
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-mkdir -p "$STAGE/src/api-service" "$STAGE/src/data-collector/scripts" "$STAGE/src/deployment" "$STAGE/src/model-deploy/artifacts" "$STAGE/data/serving-catalog"
+mkdir -p "$STAGE/src/api-service" "$STAGE/src/data-collector/scripts" "$STAGE/src/deployment" "$STAGE/src/model-deploy/artifacts" "$STAGE/data/ms4-course-dataset"
 cp "$REPO_ROOT/src/api-service/pyproject.toml" "$REPO_ROOT/src/api-service/uv.lock" "$STAGE/src/api-service/"
 cp -R "$REPO_ROOT/src/api-service/wayfind_retrieval" "$STAGE/src/api-service/"
 find "$STAGE" -type d -name __pycache__ -prune -exec rm -rf {} +
 cp "$REPO_ROOT/src/data-collector/scripts/prepare_snapshot.py" "$STAGE/src/data-collector/scripts/"
 cp "$DEPLOY_DIR/Dockerfile" "$STAGE/src/deployment/"
-cp "$REPO_ROOT/data/serving-catalog/catalog.csv" "$STAGE/data/serving-catalog/"
+cp "$REPO_ROOT/data/ms4-course-dataset/catalog.csv" "$STAGE/data/ms4-course-dataset/"
 cp "$REPO_ROOT/src/model-deploy/artifacts/ranker.json" "$STAGE/src/model-deploy/artifacts/"
 MODEL_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model_version"])' "$STAGE/src/model-deploy/artifacts/ranker.json")"
 ARTIFACT_SHA256="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STAGE/src/model-deploy/artifacts/ranker.json")"

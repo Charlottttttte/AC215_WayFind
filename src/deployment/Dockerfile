@@ -9,7 +9,7 @@ RUN uv sync --frozen --no-dev
 COPY src/api-service/wayfind_retrieval ./wayfind_retrieval
 COPY src/model-deploy/artifacts/ranker.json /models/ranker.json
 COPY src/data-collector/scripts/prepare_snapshot.py /tmp/prepare_snapshot.py
-COPY data/serving-catalog/catalog.csv /tmp/catalog.csv
+COPY data/ms4-course-dataset/catalog.csv /tmp/catalog.csv
 ENV HOME=/home/app HOST=0.0.0.0 PORT=8080 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     WAYFIND_DATA_PATH=/data/catalog.csv WAYFIND_INDEX_DIR=/index WAYFIND_EMBEDDER=minilm \
     WAYFIND_RANKER_PATH=/models/ranker.json WAYFIND_RANKER_REQUIRED=true WAYFIND_RERANK_CANDIDATES=20 \
