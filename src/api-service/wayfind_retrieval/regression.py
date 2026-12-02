@@ -39,7 +39,7 @@ K = 5
 FIXTURES = BACKEND_DIR / "tests" / "regression"
 QUERIES = FIXTURES / "heldout_queries.json"
 BASELINE = FIXTURES / "baseline.json"
-CATALOG = REPO_DIR / "data" / "serving-catalog" / "catalog.csv"
+CATALOG = REPO_DIR / "data" / "ms4-course-dataset" / "catalog.csv"
 RANKER = REPO_DIR / "src" / "model-deploy" / "artifacts" / "ranker.json"
 INDEX_DIR = BACKEND_DIR / ".index-regression"
 
