@@ -1,8 +1,8 @@
-# MS4 frontend/API testing and CI handoff
+# MS4 frontend/API testing
 
 Owner: Akshaya. These checks exercise profile input, real local HTTP boundaries,
 course metadata and browser states. They complement Shravya's model tests and
-John's data tests. Tavish integrates the commands/report artifacts into CI.
+John's data tests. Tavish integrated these commands/report artifacts in [the MS4 workflow](../../.github/workflows/ms4.yml).
 
 ## Setup
 
@@ -121,15 +121,16 @@ The retained December 2 demo uses 8094 instead of 8080 to isolate it from old wo
 The check expects unknown approval for the current catalog; update that assertion
 intentionally when authoritative decisions are supplied.
 
-## CI ownership and evidence limits
+## CI integration and evidence limits
 
-A suggested job order is locked dependency installation, lint, API coverage/unit
-checks, frontend unit/proxy checks, then fixture browser journeys. A container job
-can bring up the complete app and run the separate live suite. Preserve the
-backend coverage gate and upload coverage/JUnit/browser failure evidence.
+The merged [workflow](../../.github/workflows/ms4.yml) runs API, data, training,
+regression, frontend and Compose jobs on pushes, pull requests and manual dispatch.
+The frontend job executes lint, unit/proxy and fixture browser checks; Compose
+builds the actual containers and executes the separate real-model browser test.
+Reports are retained as `ms4-api`, `ms4-data`, `ms4-training`, `ms4-regression`,
+`ms4-frontend` and `ms4-compose` artifacts, including on failed jobs.
+See [CI](ci.md) for the successful baseline run and exact-commit qualification.
 
-This branch supplies test commands/configuration, not a new GitHub workflow.
-Tavish owns integrating them on pushes/PRs. Passing these local checks does not
-establish that CI ran, that the application scales, or that recommendations are
-academically appropriate. Ming's acceptance scenarios and the team's consolidated
-submission remain separate deliverables.
+Local/CI success does not establish scalability or academic recommendation quality.
+Ming's [acceptance scenarios](acceptance.md) map product requirements to the tests;
+the [submission guide](submission.md) records final publication steps.
