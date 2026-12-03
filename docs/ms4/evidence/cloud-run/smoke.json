@@ -1,0 +1,206 @@
+{
+  "recorded_at_utc": "2026-12-03T04:28:48.525757+00:00",
+  "url": "https://wayfind-api-ploiejf4oq-uc.a.run.app",
+  "verification": "ranked_api",
+  "expected_ranker_version": "linear-ms3-labels-v0.2-ddf24139ee",
+  "success": true,
+  "health_status": 200,
+  "health": {
+    "status": "ok",
+    "component": "backend",
+    "dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "courses": 505,
+    "chunks": 541,
+    "ranker_status": "ready",
+    "ranking_mode": "reranked",
+    "ranker_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "ranker_training_data_version": "ms3-labels-v0.2",
+    "ranker_artifact_sha256": "20a0a97fbdaf87dd35b84061b2515303bd6b6531f7baee1eb872d7e6d75bce30"
+  },
+  "request_id": "ms3-smoke-4620e5df400a413198e869d93d4c1328",
+  "response_request_id": "ms3-smoke-4620e5df400a413198e869d93d4c1328",
+  "search_status": 200,
+  "request": {
+    "query": "I want courses on corporate finance and valuation",
+    "top_k": 3
+  },
+  "response": {
+    "dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "ranking_mode": "reranked",
+    "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "ranker_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "ranker_training_data_version": "ms3-labels-v0.2",
+    "ranker_artifact_sha256": "20a0a97fbdaf87dd35b84061b2515303bd6b6531f7baee1eb872d7e6d75bce30",
+    "results": [
+      {
+        "course_id": "mit:15.425",
+        "canonical_course_id": "mit:15.425",
+        "subject_catalog": "15.425",
+        "school": "Massachusetts Institute of Technology",
+        "source_course_id": "15.425",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "mit:15.425|"
+        ],
+        "title": "Corporate Finance",
+        "term": "",
+        "description": "Foundational, applied course providing instruction in the tools and techniques of corporate financial management from the perspective of the CFO. Case studies present the financial tools needed to make value-enhancing business decisions: how to decide which projects to invest in, how to finance those investments, and how to manage the cash flows of the firm. Topics include capital budgeting, investment decisions and valuation; working capital management, security issues; dividend policy; optimal capital structure; and real options analysis. Restricted to students in the Master of Finance Program.",
+        "context": "Foundational, applied course providing instruction in the tools and techniques of corporate financial management from the perspective of the CFO. Case studies present the financial tools needed to make value-enhancing business decisions: how to decide which projects to invest in, how to finance those investments, and how to manage the cash flows of the firm. Topics include capital budgeting, investment decisions and valuation; working capital management, security issues; dividend policy; optimal capital structure; and real options analysis. Restricted to students in the Master of Finance Program.",
+        "source_urls": [
+          "https://catalog.mit.edu/subjects/15/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "term",
+          "instructors",
+          "meeting_days",
+          "meeting_time",
+          "requirement_area",
+          "course_id_not_numeric_harvard_id"
+        ],
+        "score": 0.6681,
+        "chunk_id": "mit:15.425#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 11.4127,
+        "also_listed_as": [],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "mit:15.425|",
+            "term": "",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": []
+      },
+      {
+        "course_id": "brown:ECON 1780",
+        "canonical_course_id": "brown:ECON 1780",
+        "subject_catalog": "ECON 1780",
+        "school": "Brown University",
+        "source_course_id": "ECON 1780",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "brown:ECON 1780|"
+        ],
+        "title": "Advanced Topics in Corporate Finance",
+        "term": "",
+        "description": "This advanced, case-based seminar is focused on delving deeply into several key pillars of corporate finance: valuation, financing, cash management, and, importantly, business ethics. We will build upon concepts presented in earlier finance courses, in particular, ECON 1710 and ECON 1720, and will use MBA-level cases to explore in much greater detail several concepts introduced in these classes. This course is rigorous - we will be analyzing at least one case each week and qualitative and quantitative case write-ups will be required throughout the semester, as well as a comprehensive final project. We will have guest speakers throughout the semester.",
+        "context": "This advanced, case-based seminar is focused on delving deeply into several key pillars of corporate finance: valuation, financing, cash management, and, importantly, business ethics. We will build upon concepts presented in earlier finance courses, in particular, ECON 1710 and ECON 1720, and will use MBA-level cases to explore in much greater detail several concepts introduced in these classes. This course is rigorous - we will be analyzing at least one case each week and qualitative and quantitative case write-ups will be required throughout the semester, as well as a comprehensive final project. We will have guest speakers throughout the semester.",
+        "source_urls": [
+          "https://bulletin.brown.edu/economics/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "credits",
+          "requirement_area",
+          "course_id_not_numeric_harvard_id",
+          "term",
+          "instructors",
+          "meeting_days",
+          "meeting_time",
+          "term_specific_offering_unverified"
+        ],
+        "score": 0.6442,
+        "chunk_id": "brown:ECON 1780#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 11.3657,
+        "also_listed_as": [],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "brown:ECON 1780|",
+            "term": "",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": []
+      },
+      {
+        "course_id": "mit:15.434",
+        "canonical_course_id": "mit:15.434",
+        "subject_catalog": "15.434",
+        "school": "Massachusetts Institute of Technology",
+        "source_course_id": "15.434",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "mit:15.434|"
+        ],
+        "title": "Advanced Corporate Finance",
+        "term": "",
+        "description": "Exposes students to advanced application of tools and techniques of corporate financial management. Covers complex valuations, modelling of capital structure decisions, financial restructuring, analysis and modelling of merger transactions, and real options. Additional topics include security design, choice of financial instruments, pricing of convertible bonds and convertible preferred stocks. Also covers project finance and other hybrid financing facilities.",
+        "context": "Exposes students to advanced application of tools and techniques of corporate financial management. Covers complex valuations, modelling of capital structure decisions, financial restructuring, analysis and modelling of merger transactions, and real options. Additional topics include security design, choice of financial instruments, pricing of convertible bonds and convertible preferred stocks. Also covers project finance and other hybrid financing facilities.",
+        "source_urls": [
+          "https://fireroad.mit.edu/courses/lookup/15.434",
+          "https://catalog.mit.edu/subjects/15/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "term",
+          "instructors",
+          "meeting_days",
+          "meeting_time",
+          "requirement_area",
+          "term_specific_offering_unverified",
+          "course_id_is_catalog_code"
+        ],
+        "score": 0.6117,
+        "chunk_id": "mit:15.434#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 10.6437,
+        "also_listed_as": [
+          "mit:15.4341"
+        ],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "mit:15.434|",
+            "term": "",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": []
+      }
+    ]
+  },
+  "invalid_input_status": 422
+}
