@@ -1,0 +1,3 @@
+
+> wayfind-frontend@0.1.0 lint
+> eslint src tests/*.test.mjs tests/e2e/*.mjs playwright.config.mjs eslint.config.mjs

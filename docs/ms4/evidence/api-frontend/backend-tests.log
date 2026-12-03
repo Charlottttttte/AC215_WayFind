@@ -1,0 +1,31 @@
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+...........................................................              [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.12.5-final-0 _______________
+
+Name                                  Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------
+api/__init__.py                           0      0   100%
+api/service.py                            8      8     0%   2-15
+wayfind_retrieval/__init__.py             0      0   100%
+wayfind_retrieval/api.py                162      5    97%   265-270, 274
+wayfind_retrieval/chunking.py            41      0   100%
+wayfind_retrieval/cloud.py               17      4    76%   19-22, 26
+wayfind_retrieval/config.py              28      1    96%   35
+wayfind_retrieval/data.py                94      0   100%
+wayfind_retrieval/degree.py              99      0   100%
+wayfind_retrieval/embeddings.py          35      4    89%   28-30, 33, 56
+wayfind_retrieval/evaluate.py            46      1    98%   91
+wayfind_retrieval/index.py               82      8    90%   150-156, 160
+wayfind_retrieval/metadata.py            59      2    97%   51, 54
+wayfind_retrieval/ranker.py             125      0   100%
+wayfind_retrieval/regression.py         118      7    94%   58, 93-98, 214
+wayfind_retrieval/reranking.py           94      3    97%   118, 121, 123
+wayfind_retrieval/search.py              80      3    96%   94, 116, 135
+wayfind_retrieval/serving_ranker.py      50      0   100%
+-------------------------------------------------------------------
+TOTAL                                  1138     46    96%
+Coverage XML written to file ../../artifacts/ms4/coverage.xml
+Required test coverage of 50% reached. Total coverage: 95.96%
+203 passed, 1 deselected in 6.22s

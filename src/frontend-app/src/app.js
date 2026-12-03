@@ -1,4 +1,5 @@
-import {buildRequest, normalizeResponse, searchCourses, rankingLabel, courseNotices} from './api.mjs';
+import {buildRequest, normalizeResponse, searchCourses, rankingLabel, courseNotices, safeSourceUrl} from './api.mjs';
+import {approvalNotice} from './metadata.mjs';
 import {mockSearch} from './mock.mjs';
 import {courseKey, toggleCourse, courseLabel} from './shortlist.mjs';
 
@@ -25,6 +26,61 @@ function sourceLinks(course, synthetic) {
   });
   if (!course.source_urls.length) links.append(element('p', 'Source link not provided.'));
   return links;
+}
+
+function evidenceLink(container, label, reference) {
+  const url = safeSourceUrl(reference);
+  if (!url) return;
+  const link = element('a', label);
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  container.append(link);
+}
+
+function courseMetadata(course, synthetic) {
+  const panel = element('section', '', 'course-evidence');
+  panel.setAttribute('aria-label', 'Approval and syllabus evidence');
+  const notice = approvalNotice(course, synthetic);
+  panel.append(element('p', notice.label, `approval-badge ${notice.status}`),
+    element('p', notice.detail, 'approval-detail'));
+  const details = element('details', '', 'metadata-details');
+  details.append(element('summary', 'Inspect approval, aliases and syllabus evidence'));
+  const approval = course.approval || {};
+  if (approval.source) {
+    details.append(element('p', `Approval source: ${approval.source}`, 'hint'));
+    evidenceLink(details, 'Open approval source ↗', approval.source);
+  }
+  if (approval.date) details.append(element('p', `Decision date: ${approval.date}`, 'hint'));
+  if (approval.notes) details.append(element('p', approval.notes, 'hint'));
+  if (course.verified_aliases?.length) {
+    details.append(element('p', `Verified aliases: ${course.verified_aliases.join(', ')}`, 'hint'));
+    for (const alias of course.alias_provenance) evidenceLink(details, `Alias source: ${alias.alias} ↗`, alias.source_url);
+  }
+  if (course.also_listed_as?.length) details.append(element('p',
+    `Other catalog identities returned with this result: ${course.also_listed_as.join(', ')}`, 'hint'));
+  const syllabi = course.syllabi || [];
+  if (!syllabi.length || syllabi.every(x => x.status === 'unknown')) {
+    details.append(element('p', 'Syllabus availability unknown. Check the course source.', 'hint'));
+  }
+  for (const syllabus of syllabi.filter(x => x.status !== 'unknown')) {
+    const term = syllabus.term || 'term not verified';
+    details.append(element('p', syllabus.status === 'available'
+      ? `Syllabus available for ${term}. Other offerings need verification.`
+      : `Local draft syllabus for ${term}. This does not verify an official syllabus.`, 'hint'));
+    if (syllabus.status === 'available') evidenceLink(details, `View syllabus (${term}) ↗`, syllabus.reference);
+    evidenceLink(details, `Syllabus evidence source (${term}) ↗`, syllabus.source);
+    if (syllabus.notes) details.append(element('p', syllabus.notes, 'hint'));
+  }
+  if (syllabi.some(x => x.status === 'available') && syllabi.some(x => x.status === 'unknown')) {
+    details.append(element('p', 'Some other recorded offerings have unknown syllabus availability.', 'hint'));
+  }
+  for (const historical of course.historical_syllabi || []) {
+    details.append(element('p', `Historical syllabus: ${historical.term || 'past term'}. This does not establish current availability.`, 'hint'));
+    evidenceLink(details, `Historical syllabus (${historical.term || 'past term'}) ↗`, historical.reference);
+  }
+  panel.append(details);
+  return panel;
 }
 
 function updateSaveButtons() {
@@ -58,6 +114,9 @@ function renderShortlist() {
     });
     heading.append(title, remove);
     row.append(heading, element('p', `${course.term || 'Term not provided'} · Dataset: ${datasetVersion || 'Version not provided'}`, 'hint'), sourceLinks(course, synthetic));
+    row.append(courseMetadata(course, synthetic));
+    const notices = courseNotices(course);
+    if (notices.length) row.append(element('p', notices.join(' '), 'uncertainty'));
     if (!synthetic) row.append(element('p', rankingLabel({ranking_mode: rankingMode, ranker_version: rankerVersion}), 'hint'));
     container.append(row);
   }
@@ -69,6 +128,7 @@ function renderCard(course, synthetic, datasetVersion, ranking = {}) {
   meta.append(element('span', courseLabel(course)), element('span', course.term || 'Term not provided'));
   card.append(meta, element('h3', course.title));
   if (synthetic) card.append(element('p', 'Synthetic sample · not a real course', 'sample-label'));
+  card.append(courseMetadata(course, synthetic));
   if (course.requirement_area) card.append(element('p', `Catalog category: ${course.requirement_area}`, 'hint'));
   if (course.description) card.append(element('p', course.description));
   const context = element('details', '', 'course-context');
@@ -137,7 +197,7 @@ async function runSearch(search) {
   } catch (error) {
     $('results').replaceChildren();
     $('status').textContent = 'Search could not be completed. Your shortlist is still here.';
-    $('error').textContent = error.message;
+    $('error').textContent = `${error.message}${error.requestId ? ` Request ID: ${error.requestId}` : ''}`;
     $('error').hidden = false;
     $('retry-search').hidden = false;
   } finally {
@@ -155,6 +215,10 @@ form.addEventListener('submit', event => {
     const payload = buildRequest(profile);
     runSearch({payload, interests: profile.interests.trim(), includeProfile: profile.include_profile === 'on', synthetic: $('mock-mode').checked, scenario: $('scenario').value});
   } catch (error) {
+    $('results').replaceChildren();
+    $('provenance').textContent = '';
+    $('search-summary').hidden = true;
+    $('retry-search').hidden = true;
     $('error').textContent = error.message;
     $('error').hidden = false;
     $('status').textContent = 'Update your interests to continue.';

@@ -1,0 +1,295 @@
+{
+  "recorded_at_utc": "2026-12-03T00:19:09.986Z",
+  "frontend_url": "http://127.0.0.1:8094",
+  "request": {
+    "query": "financial econometrics and time series",
+    "top_k": 5
+  },
+  "request_id": "22da9a5d958e482b8fbd6cfb93312247",
+  "response": {
+    "dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "ranking_mode": "reranked",
+    "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "ranker_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "ranker_training_data_version": "ms3-labels-v0.2",
+    "ranker_artifact_sha256": "20a0a97fbdaf87dd35b84061b2515303bd6b6531f7baee1eb872d7e6d75bce30",
+    "results": [
+      {
+        "course_id": "brown:ECON 1650",
+        "canonical_course_id": "brown:ECON 1650",
+        "subject_catalog": "ECON 1650",
+        "school": "Brown University",
+        "source_course_id": "ECON 1650",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "brown:ECON 1650|"
+        ],
+        "title": "Financial Econometrics",
+        "term": "",
+        "description": "Financial time series, for example, asset returns, options and interest rates, possess a number of stylized features that are analyzed using a specific set of econometric models. This course deals with an introduction to such models. It discusses time series models for analyzing asset returns and interest rates, (GARCH) models to explain volatility, models to explain extreme events which are used for the Value at Risk and models for options prices.",
+        "context": "Financial time series, for example, asset returns, options and interest rates, possess a number of stylized features that are analyzed using a specific set of econometric models. This course deals with an introduction to such models. It discusses time series models for analyzing asset returns and interest rates, (GARCH) models to explain volatility, models to explain extreme events which are used for the Value at Risk and models for options prices.",
+        "source_urls": [
+          "https://bulletin.brown.edu/economics/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "credits",
+          "requirement_area",
+          "course_id_not_numeric_harvard_id",
+          "term",
+          "instructors",
+          "meeting_days",
+          "meeting_time",
+          "term_specific_offering_unverified"
+        ],
+        "score": 0.6848,
+        "chunk_id": "brown:ECON 1650#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 12.3304,
+        "also_listed_as": [],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "brown:ECON 1650|",
+            "term": "",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": []
+      },
+      {
+        "course_id": "mit:14.384",
+        "canonical_course_id": "mit:14.384",
+        "subject_catalog": "14.384",
+        "school": "Massachusetts Institute of Technology",
+        "source_course_id": "14.384",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "mit:14.384|"
+        ],
+        "title": "Time Series Analysis",
+        "term": "",
+        "description": "Studies theory and application of time series methods in econometrics, including spectral analysis, estimation with stationary and non-stationary processes, VARs, factor models, unit roots, cointegration, and Bayesian methods. Enrollment limited.",
+        "context": "Studies theory and application of time series methods in econometrics, including spectral analysis, estimation with stationary and non-stationary processes, VARs, factor models, unit roots, cointegration, and Bayesian methods. Enrollment limited.",
+        "source_urls": [
+          "https://fireroad.mit.edu/courses/lookup/14.384",
+          "https://catalog.mit.edu/subjects/14/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "term",
+          "instructors",
+          "meeting_days",
+          "meeting_time",
+          "requirement_area",
+          "term_specific_offering_unverified",
+          "course_id_is_catalog_code"
+        ],
+        "score": 0.6802,
+        "chunk_id": "mit:14.384#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 10.3496,
+        "also_listed_as": [],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "mit:14.384|",
+            "term": "",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": [
+          {
+            "reference": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/syllabus/",
+            "term": "2013 Fall"
+          }
+        ]
+      },
+      {
+        "course_id": "brown:ECON 2610",
+        "canonical_course_id": "brown:ECON 2610",
+        "subject_catalog": "ECON 2610",
+        "school": "Brown University",
+        "source_course_id": "ECON 2610",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "brown:ECON 2610|"
+        ],
+        "title": "Applied Econometrics",
+        "term": "",
+        "description": "Topics in applied econometrics. Both cross-sectional and time series issues will be discussed. Special emphasis will be placed on the link between econometric theory and empirical work.",
+        "context": "Topics in applied econometrics. Both cross-sectional and time series issues will be discussed. Special emphasis will be placed on the link between econometric theory and empirical work.",
+        "source_urls": [
+          "https://bulletin.brown.edu/economics/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "credits",
+          "requirement_area",
+          "course_id_not_numeric_harvard_id",
+          "term",
+          "instructors",
+          "meeting_days",
+          "meeting_time",
+          "term_specific_offering_unverified"
+        ],
+        "score": 0.7072,
+        "chunk_id": "brown:ECON 2610#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 10.2496,
+        "also_listed_as": [],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "brown:ECON 2610|",
+            "term": "",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": []
+      },
+      {
+        "course_id": "brown:ECON 2040",
+        "canonical_course_id": "brown:ECON 2040",
+        "subject_catalog": "ECON 2040",
+        "school": "Brown University",
+        "source_course_id": "ECON 2040",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "brown:ECON 2040|2027 Spring"
+        ],
+        "title": "Econometric Methods",
+        "term": "2027 Spring",
+        "description": "Applications of mathematical statistics in economics. The nature of economic observations, cross-section and time series analysis, the analysis of variance and regression analysis, problems of estimation.",
+        "context": "Applications of mathematical statistics in economics. The nature of economic observations, cross-section and time series analysis, the analysis of variance and regression analysis, problems of estimation.",
+        "source_urls": [
+          "https://bulletin.brown.edu/economics/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "credits",
+          "requirement_area",
+          "course_id_not_numeric_harvard_id"
+        ],
+        "score": 0.6217,
+        "chunk_id": "brown:ECON 2040#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 9.6467,
+        "also_listed_as": [],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "brown:ECON 2040|2027 Spring",
+            "term": "2027 Spring",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": []
+      },
+      {
+        "course_id": "mit:14.32",
+        "canonical_course_id": "mit:14.32",
+        "subject_catalog": "14.32",
+        "school": "Massachusetts Institute of Technology",
+        "source_course_id": "14.32",
+        "course_id_type": "institution_catalog_code",
+        "offering_ids": [
+          "mit:14.32|"
+        ],
+        "title": "Econometric Data Science",
+        "term": "",
+        "description": "Introduces regression and other tools for causal inference and descriptive analysis in empirical economics. Topics include analysis of randomized experiments, instrumental variables methods and regression discontinuity designs, differences-in-differences estimation, and regression with time series data. Develops the skills needed to conduct — and critique — empirical studies in economics and related fields. Empirical applications are drawn from published examples and frontier research. Familiarity with statistical programming languages is helpful. Students taking graduate version complete an empirical project leading to a short paper. No listeners. Limited to 70 total for versions meeting together.",
+        "context": "Introduces regression and other tools for causal inference and descriptive analysis in empirical economics. Topics include analysis of randomized experiments, instrumental variables methods and regression discontinuity designs, differences-in-differences estimation, and regression with time series data. Develops the skills needed to conduct — and critique — empirical studies in economics and related fields. Empirical applications are drawn from published examples and frontier research. Familiarity with statistical programming languages is helpful. Students taking graduate version complete an empirical project leading to a short paper. No listeners. Limited to 70 total for versions meeting together.",
+        "source_urls": [
+          "https://fireroad.mit.edu/courses/lookup/14.32",
+          "https://catalog.mit.edu/subjects/14/"
+        ],
+        "retrieved_at": "2026-11-12",
+        "missing_or_uncertain_fields": [
+          "term",
+          "instructors",
+          "meeting_days",
+          "meeting_time",
+          "requirement_area",
+          "term_specific_offering_unverified",
+          "course_id_is_catalog_code"
+        ],
+        "score": 0.5482,
+        "chunk_id": "mit:14.32#0",
+        "requirement_area": "",
+        "harvard_course_id": "",
+        "ranker_score": 8.7963,
+        "also_listed_as": [],
+        "approval": {
+          "status": "unknown",
+          "source": "",
+          "date": "",
+          "notes": "",
+          "record_type": "unknown"
+        },
+        "verified_aliases": [],
+        "alias_provenance": [],
+        "syllabi": [
+          {
+            "offering_id": "mit:14.32|",
+            "term": "",
+            "status": "unknown",
+            "reference": "",
+            "source": "",
+            "notes": ""
+          }
+        ],
+        "historical_syllabi": []
+      }
+    ]
+  }
+}

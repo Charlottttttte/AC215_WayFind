@@ -1,0 +1,15 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="7.648099">
+<testsuite name="live.spec.mjs" timestamp="2026-12-03T00:19:02.597Z" hostname="live-chromium" tests="1" failures="0" skipped="0" time="7.078" errors="0">
+<testcase name="real local frontend calls MiniLM/Chroma and the pinned MS4 ranker" classname="live.spec.mjs" time="7.078">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|live-real-local-frontend-c-93017-a-and-the-pinned-MS4-ranker-live-chromium/attachments/live-api-response-ba3474c05e7fbefcea057d5ac9b78e617aeec1c9.json]]
+
+[[ATTACHMENT|live-real-local-frontend-c-93017-a-and-the-pinned-MS4-ranker-live-chromium/video.webm]]
+
+[[ATTACHMENT|live-real-local-frontend-c-93017-a-and-the-pinned-MS4-ranker-live-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

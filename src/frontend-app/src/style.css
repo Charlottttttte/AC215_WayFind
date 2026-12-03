@@ -74,3 +74,14 @@ html { scroll-behavior: smooth; }
 .loading-card span:last-child { width: 90%; margin-bottom: 0; }
 @media(max-width:700px) { .journey { gap: 9px; font-size: 11px; }.shortlist { padding: 20px; }.shortlist h2 { font-size: 21px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+
+.approval-scope { padding: 16px 18px; border: 1px solid #c4cebf; border-radius: 8px; background: #edf0e7; margin-bottom: 18px; font-size: 14px; line-height: 1.6; }
+.approval-scope p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.course-evidence { padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; margin: 14px 0; }
+.course-evidence .approval-badge { display: inline-block; font-size: 12px; font-weight: bold; margin: 0 0 6px; padding: 4px 8px; border-radius: 4px; color: #543f13; background: #f5eee1; }
+.course-evidence .approval-badge.approved { color: #214d35; background: #e3edde; }
+.course-evidence .approval-badge.not-approved { color: #7c2e29; background: #f5e6e2; }
+.course-evidence .approval-detail { margin: 0; font-size: 13px; line-height: 1.6; }
+.metadata-details summary { margin-top: 10px; cursor: pointer; font-size: 13px; color: var(--dark); }
+.metadata-details > a { display: block; margin: 8px 0; font-size: 13px; color: var(--dark); overflow-wrap: anywhere; }
+.metadata-details .hint { overflow-wrap: anywhere; line-height: 1.6; }

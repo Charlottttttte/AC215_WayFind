@@ -1,5 +1,22 @@
 # WayFind — AC215
 
+## MS4 local API/frontend integration
+
+The latest integration preserves John's approval, verified-alias and syllabus
+metadata through loading, indexing, API results, cards and saved courses. Missing
+approval remains unknown; a recommendation is not formal degree approval.
+The frontend includes visible loading/empty/error states, request-correlated
+failures and automated browser user-flow tests.
+
+Start the local app with `docker compose -f src/docker-compose.yml up -d --build`.
+UI: <http://127.0.0.1:8080>; API: <http://127.0.0.1:8000/api/status>.
+See [the MS4 integration record](docs/ms4/api-frontend-integration.md),
+[tests and CI handoff](docs/ms4/frontend-api-testing.md) and
+[current API contract](src/frontend-app/API_CONTRACT.md).
+CI integration is Tavish's responsibility; consolidated requirements/design and
+submission materials are Ming's. Older milestone evidence below remains historical.
+
+
 ## Partial degree-plan validation (deployed on Cloud Run)
 
 `GET /api/plan/rules` and `POST /api/plan/validate` expose a deterministic,

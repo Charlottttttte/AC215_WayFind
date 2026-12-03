@@ -1,7 +1,11 @@
+import {normalizeMetadata, safeSourceUrl} from './metadata.mjs';
+export {safeSourceUrl};
+
 export function buildRequest(profile) {
   const interests = String(profile.interests || '').trim();
   if (!interests) throw new Error('Tell us what you would like to explore.');
   // Keep the topic intact by default. Degree/career text can dilute its embedding.
+  if (interests.length > 4000) throw new Error('Keep your search within 4,000 characters.');
   if (profile.include_profile !== true && profile.include_profile !== 'on') return {query: interests, top_k: 5};
   const labels = {
     economics_econometrics: 'Economics & Econometrics',
@@ -19,12 +23,9 @@ export function buildRequest(profile) {
     : Object.hasOwn(labels, profile.goal) ? labels[profile.goal] : '';
   const background = String(profile.background || '').trim();
   const completed = String(profile.completed || '').split(',').map(x => x.trim()).filter(Boolean);
-  return {query: [`Interests: ${interests}`, goal && `Direction: ${goal}`, background && `Background: ${background}`, completed.length && `Completed courses: ${completed.join(', ')}`].filter(Boolean).join('\n'), top_k: 5};
-}
-
-export function safeSourceUrl(value) {
-  try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null; }
-  catch { return null; }
+  const query = [`Interests: ${interests}`, goal && `Direction: ${goal}`, background && `Background: ${background}`, completed.length && `Completed courses: ${completed.join(', ')}`].filter(Boolean).join('\n');
+  if (query.length > 4000) throw new Error('Keep your combined interests and profile within 4,000 characters.');
+  return {query, top_k: 5};
 }
 
 export function normalizeResponse(data) {
@@ -32,7 +33,7 @@ export function normalizeResponse(data) {
   const text = value => typeof value === 'string' ? value : '';
   const results = data.results.map(row => {
     if (!row || typeof row.course_id !== 'string' || !row.course_id.trim() || typeof row.title !== 'string' || !row.title.trim()) throw new Error('A course result is missing its ID or title. Please try again.');
-    return {course_id: row.course_id, canonical_course_id: text(row.canonical_course_id),
+    return {...normalizeMetadata(row), course_id: row.course_id, canonical_course_id: text(row.canonical_course_id),
       subject_catalog: text(row.subject_catalog) || row.course_id, school: text(row.school),
       source_course_id: text(row.source_course_id), course_id_type: text(row.course_id_type),
       offering_ids: (Array.isArray(row.offering_ids) ? row.offering_ids : []).filter(x => typeof x === 'string'),
@@ -85,20 +86,26 @@ export function courseNotices(course) {
 export async function searchCourses(payload, {fetchImpl = globalThis.fetch, timeoutMs = 15000} = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  let requestId = '';
   try {
     const response = await fetchImpl('/api/search', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), signal:controller.signal});
+    const suppliedId = response.headers?.get('X-Request-ID') || '';
+    requestId = /^[A-Za-z0-9_-]{1,64}$/.test(suppliedId) ? suppliedId : '';
     if (!response.ok) {
       const problem = await response.json().catch(() => ({}));
       if (problem.code === 'SEARCH_NOT_CONFIGURED') throw new Error('Live course search is not connected yet. Use “Try a sample search” to explore the interface.');
       if (problem.code === 'RANKER_UNAVAILABLE') throw new Error('The configured course ranker could not load. Please try again after the service is restored.');
       if (problem.code === 'RANKER_PREDICTION_FAILED') throw new Error('The course ranker could not score this search. Please try again.');
+      if (response.status === 422) throw new Error('The search request is invalid. Check your interests and try again.');
       throw new Error(`Search is unavailable (HTTP ${response.status}). Please try again shortly.`);
     }
-    return normalizeResponse(await response.json());
+    return {...normalizeResponse(await response.json()), request_id: requestId};
   } catch (error) {
-    if (error.name === 'AbortError') throw new Error('Search took too long. Please try again.');
-    if (error instanceof TypeError) throw new Error('Could not reach the search service. Check your connection and try again.');
-    if (error instanceof SyntaxError) throw new Error('The search service returned unreadable data. Please try again.');
-    throw error;
+    let failure = error;
+    if (error.name === 'AbortError') failure = new Error('Search took too long. Please try again.');
+    if (error instanceof TypeError) failure = new Error('Could not reach the search service. Check your connection and try again.');
+    if (error instanceof SyntaxError) failure = new Error('The search service returned unreadable data. Please try again.');
+    if (requestId) failure.requestId = requestId;
+    throw failure;
   } finally {clearTimeout(timeout);}
 }

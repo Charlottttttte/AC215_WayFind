@@ -3,7 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "node --test tests/shortlist.test.mjs",
-    "check": "node --check src/app.js && node --check src/api.mjs && node --check src/shortlist.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/app.js && node --check src/api.mjs && node --check src/shortlist.mjs && node --check src/metadata.mjs",
+    "test:e2e": "playwright test --project=fixture-chromium",
+    "test:e2e:live": "playwright test --project=live-chromium",
+    "test:proxy": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "lint": "eslint src tests/*.test.mjs tests/e2e/*.mjs playwright.config.mjs eslint.config.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0"
   }
 }

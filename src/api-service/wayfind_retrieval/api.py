@@ -15,8 +15,9 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .config import Settings
 from .degree import router as degree_router
@@ -30,6 +31,7 @@ log = logging.getLogger("wayfind.api")
 
 
 class SearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     query: str = Field(max_length=4000, strict=True)
     top_k: int = Field(default=5, ge=1, le=20, strict=True)
 
@@ -39,6 +41,23 @@ class SearchRequest(BaseModel):
         if not value.strip():
             raise ValueError("query must not be blank")
         return value.strip()
+
+
+class ApprovalMetadata(BaseModel):
+    status: Literal["approved", "not_approved", "unknown"] = "unknown"
+    source: str = ""
+    date: str = ""
+    notes: str = ""
+    record_type: Literal["verified", "fixture", "unknown"] = "unknown"
+
+
+class SyllabusEvidence(BaseModel):
+    offering_id: str = ""
+    term: str = ""
+    status: Literal["available", "local_draft", "unknown"] = "unknown"
+    reference: str = ""
+    source: str = ""
+    notes: str = ""
 
 
 class CourseResult(BaseModel):
@@ -63,7 +82,12 @@ class CourseResult(BaseModel):
     ranker_score: float | None = None
     # Other catalog numbers of this same course (cross-listings, undergraduate/graduate
     # numbers). They are merged into this result instead of taking their own slot.
-    also_listed_as: list[str] = []
+    also_listed_as: list[str] = Field(default_factory=list)
+    approval: ApprovalMetadata = Field(default_factory=ApprovalMetadata)
+    verified_aliases: list[str] = Field(default_factory=list)
+    alias_provenance: list[dict[str, str]] = Field(default_factory=list)
+    syllabi: list[SyllabusEvidence] = Field(default_factory=list)
+    historical_syllabi: list[dict[str, str]] = Field(default_factory=list)
 
 
 class SearchResponse(BaseModel):
@@ -100,6 +124,11 @@ def to_result(hit: Hit, ranker_score: float | None = None, also_listed_as: list[
         harvard_course_id=course.harvard_course_id,
         ranker_score=ranker_score,
         also_listed_as=also_listed_as or [],
+        approval=course.approval,
+        verified_aliases=course.verified_aliases,
+        alias_provenance=course.alias_provenance,
+        syllabi=course.syllabi,
+        historical_syllabi=course.historical_syllabi,
     )
 
 
@@ -142,6 +171,12 @@ def create_app(settings: Settings | None = None, build_index: bool = True) -> Fa
     app = FastAPI(title="WayFind course search API", version="0.2.0", lifespan=lifespan,
                   docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
     app.include_router(degree_router)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, exc: RequestValidationError):
+        # Pydantic's default response echoes input, which may contain a profile.
+        detail = [{key: error[key] for key in ("type", "loc", "msg")} for error in exc.errors()]
+        return JSONResponse(status_code=422, content={"code": "INVALID_REQUEST", "detail": detail})
 
     @app.middleware("http")
     async def correlate_request(request: Request, call_next):

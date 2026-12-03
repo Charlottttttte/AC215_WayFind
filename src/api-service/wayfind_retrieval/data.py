@@ -12,6 +12,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .metadata import merge_metadata, unknown_approval
+
 REQUIRED_COLUMNS = {"subject_catalog", "title", "description"}
 COURSE_SITE = re.compile(r"\s*Course site:\s*(\S+)\s*$")
 NOTES = re.compile(r"\s*Notes:\s*")
@@ -38,6 +40,11 @@ class Course:
     source_course_id: str = ""
     course_id_type: str = ""
     offering_ids: list[str] = field(default_factory=list)
+    approval: dict[str, str] = field(default_factory=unknown_approval)
+    verified_aliases: list[str] = field(default_factory=list)
+    alias_provenance: list[dict[str, str]] = field(default_factory=list)
+    syllabi: list[dict[str, str]] = field(default_factory=list)
+    historical_syllabi: list[dict[str, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -103,6 +110,7 @@ def load_dataset(path: Path, version: str | None = None) -> Dataset:
             continue
         summary, notes, site = split_description(row["description"])
         course = courses.get(course_id)
+        first = course is None
         if course is not None and (course.school != school or course.subject_catalog != code):
             raise ValueError(f"Ambiguous course identity {course_id!r}; provide distinct canonical_course_id values")
         if course is None:
@@ -123,6 +131,7 @@ def load_dataset(path: Path, version: str | None = None) -> Dataset:
                 source_course_id=row.get("course_id", "").strip(),
                 course_id_type=row.get("course_id_type", "").strip(),
             )
+        merge_metadata(course, row, first=first)
         merge_unique(course.offering_ids, split_list(row.get("canonical_offering_id")))
         merge_unique(course.terms, split_list(row.get("term")))
         merge_unique(course.instructors, split_list(row.get("instructors")))

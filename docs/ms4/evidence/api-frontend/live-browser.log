@@ -1,0 +1,12 @@
+
+> wayfind-frontend@0.1.0 test:e2e:live
+> playwright test --project=live-chromium
+
+
+Running 1 test using 1 worker
+
+(node:50638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [live-chromium] › tests/e2e/live.spec.mjs:7:1 › real local frontend calls MiniLM/Chroma and the pinned MS4 ranker (7.1s)
+
+  1 passed (7.6s)

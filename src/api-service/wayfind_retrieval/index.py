@@ -31,7 +31,7 @@ MANIFEST = "manifest.json"
 COURSES = "courses.json"
 CHROMA_DIR = "chroma"
 ACTIVE = "active"
-COURSE_SCHEMA_VERSION = 2  # canonical identities and institution metadata in courses.json
+COURSE_SCHEMA_VERSION = 3  # approval, aliases and offering-scoped syllabus evidence
 STAGING = "staging"
 log = logging.getLogger("wayfind.index")
 
