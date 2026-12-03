@@ -1,0 +1,157 @@
+name: WayFind MS4
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p reports
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - name: Run api checks
+        run: |
+          cd src/api-service
+          uv run --frozen pytest --cov=wayfind_retrieval --cov=api --cov-report=term-missing --cov-report=xml:../../reports/coverage.xml --cov-fail-under=50 --junitxml=../../reports/api.xml 2>&1 | tee ../../reports/pytest.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ms4-api
+          path: |
+            reports/
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p reports
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - name: Run data checks
+        run: |
+          uv sync --project src/data-collector --frozen
+          src/data-collector/.venv/bin/python -m unittest discover -s src/data-collector/tests -v 2>&1 | tee reports/collector.log
+          python -m unittest discover -s src/data-processor/ms4_data_quality -v 2>&1 | tee reports/quality.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ms4-data
+          path: |
+            reports/
+  training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p reports
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - name: Run training checks
+        run: |
+          cd src/model-training
+          uv run --frozen pytest --junitxml=../../reports/training.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ms4-training
+          path: |
+            reports/
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p reports
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - name: Run regression checks
+        run: |
+          cd src/api-service
+          uv run --frozen pytest -m regression --junitxml=../../reports/regression.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ms4-regression
+          path: |
+            reports/
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p reports
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          cd src/frontend-app
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run frontend checks
+        run: |
+          uvx ruff==0.12.12 check --isolated --select E4,E7,E9,F src/api-service/wayfind_retrieval src/api-service/tests/test_course_metadata.py src/api-service/tests/test_search_contract.py src/frontend-app/server.py src/frontend-app/tests/test_proxy.py src/frontend-app/tests/e2e/serve_api.py
+          uv sync --project src/api-service --frozen
+          cd src/frontend-app
+          npm run lint
+          npm run check
+          npm test 2>&1 | tee ../../reports/node.log
+          npm run test:proxy 2>&1 | tee ../../reports/proxy.log
+          npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ms4-frontend
+          path: |
+            reports/
+            src/frontend-app/test-results/
+            src/frontend-app/playwright-report/
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p reports
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          cd src/frontend-app
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run compose checks
+        run: |
+          docker compose -f src/docker-compose.yml up -d --build
+          curl --retry 60 --retry-delay 5 --retry-all-errors -fsS http://127.0.0.1:8000/api/status -o reports/status.json
+          curl --retry 20 --retry-delay 3 --retry-all-errors -fsS http://127.0.0.1:8080/health
+          cd src/frontend-app
+          E2E_APP_URL=http://127.0.0.1:8080 npm run test:e2e:live
+      - if: always()
+        run: |
+          docker compose -f src/docker-compose.yml ps -a > reports/containers.txt
+          docker compose -f src/docker-compose.yml logs --no-color > reports/compose.log
+          docker compose -f src/docker-compose.yml down
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ms4-compose
+          path: |
+            reports/
+            src/frontend-app/test-results/
+            src/frontend-app/playwright-report/
