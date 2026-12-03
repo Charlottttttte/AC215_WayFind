@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "request_id": "22da9a5d958e482b8fbd6cfb93312247",
+  "matching_event": {
+    "event": "search",
+    "request_id": "22da9a5d958e482b8fbd6cfb93312247",
+    "dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+    "ranker_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "ranker_artifact_sha256": "20a0a97fbdaf87dd35b84061b2515303bd6b6531f7baee1eb872d7e6d75bce30",
+    "query_chars": 38,
+    "top_k": 5,
+    "ranking_mode": "reranked",
+    "candidate_count": 20,
+    "results": [
+      "brown:ECON 1650",
+      "mit:14.384",
+      "brown:ECON 2610",
+      "brown:ECON 2040",
+      "mit:14.32"
+    ],
+    "latency_ms": 114.53
+  }
+}

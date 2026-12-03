@@ -1,0 +1,30 @@
+<testsuites id="" name="" tests="13" failures="0" skipped="0" errors="0" time="36.800352999999994">
+<testsuite name="journey.spec.mjs" timestamp="2026-12-03T00:13:58.013Z" hostname="fixture-chromium" tests="13" failures="0" skipped="0" time="12.964" errors="0">
+<testcase name="profile submits through the real proxy/API and supporting sources open" classname="journey.spec.mjs" time="4.557">
+</testcase>
+<testcase name="interests-only is the default despite optional profile fields" classname="journey.spec.mjs" time="0.532">
+</testcase>
+<testcase name="loading is visible and prevents duplicate submissions" classname="journey.spec.mjs" time="1.337">
+</testcase>
+<testcase name="empty result clears old cards, keeps the shortlist and offers an edit action" classname="journey.spec.mjs" time="0.684">
+</testcase>
+<testcase name="an upstream failure is visible and retry preserves the exact request and shortlist" classname="journey.spec.mjs" time="0.684">
+</testcase>
+<testcase name="course identity and original evidence survive another search; refresh clears the session" classname="journey.spec.mjs" time="1.563">
+</testcase>
+<testcase name="unverified approval, missing schedule and historical syllabus remain explicit" classname="journey.spec.mjs" time="0.58">
+</testcase>
+<testcase name="synthetic approvals are labeled and syllabus/alias evidence is inspectable" classname="journey.spec.mjs" time="0.587">
+</testcase>
+<testcase name="verified-format decisions display their source without implying degree approval (mock response)" classname="journey.spec.mjs" time="0.62">
+</testcase>
+<testcase name="blank interests do not send a request or retain stale results" classname="journey.spec.mjs" time="0.57">
+</testcase>
+<testcase name="model failure and malformed data never become preview results (mock responses)" classname="journey.spec.mjs" time="0.627">
+</testcase>
+<testcase name="proxy validates unsupported fields and preserves request IDs" classname="journey.spec.mjs" time="0.096">
+</testcase>
+<testcase name="a narrow viewport remains usable" classname="journey.spec.mjs" time="0.527">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,15 @@
+{
+  "course_schema_version": 3,
+  "dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+  "dataset_sha256": "db7ee290bdcb3150c28082a91e25ac6dc729535bb831e6b2c440194f92428565",
+  "dataset_path": "/data/catalog.csv",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "embedding_dimensions": 384,
+  "distance": "cosine",
+  "max_chunk_words": 120,
+  "chunks_sha256": "940a1d95b5299f3fd4a3935973674ae3c38e47e99ce2f2637c0e2edea80abea9",
+  "courses": 505,
+  "chunks": 541,
+  "courses_without_description": 17,
+  "built_at": "2026-12-03T00:00:31+00:00"
+}

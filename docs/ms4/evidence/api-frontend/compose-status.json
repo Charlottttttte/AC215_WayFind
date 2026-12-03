@@ -1,0 +1,30 @@
+[
+  {
+    "Service": "api-service",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "127.0.0.1:8014->8000/tcp"
+  },
+  {
+    "Service": "data-collector",
+    "State": "exited",
+    "Health": "",
+    "ExitCode": 0,
+    "Ports": ""
+  },
+  {
+    "Service": "data-processor",
+    "State": "exited",
+    "Health": "",
+    "ExitCode": 0,
+    "Ports": ""
+  },
+  {
+    "Service": "frontend-app",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "127.0.0.1:8094->8080/tcp"
+  }
+]

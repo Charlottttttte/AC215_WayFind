@@ -1,0 +1,59 @@
+{
+  "verified_at_utc": "2026-12-03T00:22:30.514567+00:00",
+  "source_baseline_commit": "f482feb586b29404b3547b62505232069f4b1ee2",
+  "working_branch": "akshaya/ms4-api-frontend-integration",
+  "checks": {
+    "backend": {
+      "passed": 203,
+      "separate_regression_deselected": 1,
+      "line_coverage_percent": 95.96,
+      "coverage_gate_percent": 50
+    },
+    "frontend_unit": {
+      "passed": 28,
+      "syntax": "passed",
+      "eslint": "passed"
+    },
+    "proxy_http": {
+      "passed": 8
+    },
+    "browser_fixture": {
+      "passed": 13,
+      "uses": "Real HTTP proxy/FastAPI/Chroma with hashing; two explicit mock-response cases"
+    },
+    "browser_real_model": {
+      "passed": 1,
+      "frontend_url": "http://127.0.0.1:8094",
+      "request_id": "22da9a5d958e482b8fbd6cfb93312247"
+    },
+    "python_lint": "Ruff E4/E7/E9/F passed"
+  },
+  "runtime_inputs_match_staged_source": true,
+  "index_schema_version": 3,
+  "model": {
+    "status": "ok",
+    "component": "backend",
+    "dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+    "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+    "courses": 505,
+    "chunks": 541,
+    "ranker_status": "ready",
+    "ranking_mode": "reranked",
+    "ranker_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+    "ranker_training_data_version": "ms3-labels-v0.2",
+    "ranker_artifact_sha256": "20a0a97fbdaf87dd35b84061b2515303bd6b6531f7baee1eb872d7e6d75bce30"
+  },
+  "evidence": [
+    "live-search.json",
+    "request-log-verification.json",
+    "source-sha256.json",
+    "compose-status.json"
+  ],
+  "limits": [
+    "All current course approvals remain unknown; fixtures simulate decisions only.",
+    "Fixture correctness and one real-model query do not establish broad recommendation quality.",
+    "CI integration, consolidated materials and milestone4 publication remain team handoffs."
+  ],
+  "verification_source_state": "Uncommitted working tree when tests were captured; source-sha256.json identifies the tested files."
+}

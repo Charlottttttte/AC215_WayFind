@@ -1,143 +1,125 @@
-## Expanded MS3 course identity
+# MS4 local API and frontend contract
 
-For `data/serving-catalog/catalog.csv`, `course_id` and `canonical_course_id` are
-school-qualified IDs such as `brown:ECON 1650`. `subject_catalog` is the display
-code (`ECON 1650`), and `school` is the institution (`Brown University`). Cards,
-saved courses and their accessible button labels show both code and institution.
-The shortlist keys on canonical identity and keeps live/preview records separate.
-Multiple offerings of one canonical course share a shortlist item; identical codes
-at two schools are distinct courses.
+Owner: Akshaya. This contract describes the current local application. Earlier
+MS2/MS3 screenshots and reports are historical. The [MS4 integration record](../../docs/ms4/api-frontend-integration.md)
+contains the runtime diagram, current verification and demo.
 
-`source_course_id` and `course_id_type` preserve the original identifier;
-`offering_ids` lists canonical offering IDs merged into this course.
-`harvard_course_id` is populated only for numeric Harvard identifiers, never MIT
-or Brown catalog codes. Legacy single-school datasets without canonical IDs keep
-their original catalog-code `course_id`; missing institution metadata is displayed
-as unknown. Ambiguous legacy identities fail loading rather than merge schools.
+## Routes
 
-Current model: `linear-ms3-labels-v0.2-641ab3db15`; catalog:
-`catalog-sha256-875a4d311718`. API model/data compatibility checks still apply.
-The index manifest now includes `course_schema_version: 2`: Compose rebuilds old
-indexes automatically, and Cloud Run requires a newly built image.
+| Route | Owner/process | Purpose |
+| --- | --- | --- |
+| `GET /` | Frontend/proxy, default localhost:8080 | Course search interface |
+| `GET /health` | Frontend/proxy | Confirms the frontend process serves requests; does not prove API readiness |
+| `POST /api/search` | Browser to frontend, then configured `SEARCH_API_URL` | Same-origin course search |
+| `POST /api/search` | FastAPI, default localhost:8000 | Validated retrieval and ranking |
+| `GET /api/status` | FastAPI | Index, model and dataset readiness/version metadata |
+| `GET /healthz` | FastAPI | Process liveness |
+| `GET /api/docs`, `GET /api/openapi.json` | FastAPI | Interactive docs and generated schema |
+| `GET /api/plan/rules`, `POST /api/plan/validate` | Existing backend component | Partial degree-rule checks; not used by this course-search UI |
 
-> Current MS3 model contract: `model_version` is the actual trained ranker ID;
-> `ranker_version` remains an alias. The UI prefers `model_version`, displays it,
-> and retains it on saved courses. The native `ranker_artifact_sha256` is the
-> SHA-256 of the exact `ranker.json` bytes. Default requests use the trained model;
-> explicit comparison mode reports `ranking_mode: embedding` and null model IDs.
+Backend `/search` and `/health`, and proxy `/search`, remain compatibility aliases.
+The frontend does not forward arbitrary API paths, browser credentials or URLs.
+The browser never needs a Docker service hostname or cloud credential.
 
-> MS3 routes: the browser now submits to `/api/search`; the API exposes
-> `/api/status`, `/api/docs`, and `/api/openapi.json`. `/search` and `/health`
-> remain compatibility routes. The request is unchanged; the current identity fields above supersede the historical response below.
+## Search request
 
-# Search contract: MS2 compatibility and MS3 reranking
+```json
+{"query":"financial econometrics and time series","top_k":5}
+```
 
-## MS3 additions
+`query` must be a nonblank string, at most 4,000 characters before trimming.
+`top_k` defaults to 5 and accepts integers 1–20. Booleans, numeric strings and
+extra properties are rejected. Both the proxy and API enforce these rules.
+The proxy also limits the request body to 16 KiB and requires JSON content type.
 
-The request and existing course fields remain compatible. The startup-loaded trained JSON
-ranker reranks 20 candidates before returning at most `top_k` courses.
-The response adds:
+Interests alone form the default query. With the profile-context checkbox enabled,
+the UI builds labeled interests/background/direction/completed-course text.
+These are query terms, not eligibility filters or instructions to remove completed
+courses. Combined profile text must also fit the 4,000-character limit.
+
+## Search response
+
+The API returns dataset/embedding/ranker versions, artifact SHA-256, ranking mode,
+and an ordered `results` array. Empty arrays are successful no-match responses.
+The UI retains the order. `model_version` identifies the actual ranker and
+`ranker_version` is its compatibility alias. `score` is cosine similarity;
+`ranker_score` is a relative model score, not a probability.
+
+Course fields include `course_id`, `canonical_course_id`, `subject_catalog`,
+`school`, `offering_ids`, `title`, `term`, `description`, supporting `context`,
+`source_urls`, `retrieved_at` and `missing_or_uncertain_fields`.
+School-qualified IDs distinguish the same display code at different institutions.
+
+MS4 adds this evidence shape (illustrative values, not an approval decision):
 
 ```json
 {
-  "ranking_mode": "reranked",
-  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
-  "ranker_version": "linear-ms3-labels-v0.2-641ab3db15",
-  "ranker_training_data_version": "<actual training label version>",
-  "ranker_artifact_sha256": "<SHA-256 of exact ranker.json bytes>"
+  "approval": {
+    "status":"unknown", "source":"", "date":"", "notes":"", "record_type":"unknown"
+  },
+  "verified_aliases": [],
+  "alias_provenance": [],
+  "syllabi": [
+    {"offering_id":"harvard:EXAMPLE 101|2026 Fall", "term":"2026 Fall",
+     "status":"unknown", "reference":"", "source":"", "notes":""}
+  ],
+  "historical_syllabi": []
 }
 ```
 
-Each course additionally includes `ranker_score`. The existing `score` remains
-embedding cosine similarity; model scores are separate and are not probabilities.
-Without a configured model, `ranking_mode` is `embedding` and all ranker fields
-are null. A configured but unusable model returns 503, never baseline results.
+- `approval.status`: `approved`, `not_approved`, or `unknown`. Known decisions need
+  an explicit source and ISO decision date. Invalid/missing decisions or conflicts
+  across offerings become unknown. A `fixture` record type is always labeled as
+  a simulated approval in the UI. The production catalog currently has **505
+  courses with unknown approval** because an authoritative approval list is absent.
+- The UI labels evidenced decisions “Listed as approved” or “Listed as not approved”
+  and always asks for advisor confirmation. An approval record does not approve
+  the student's complete plan or establish applicability to every program.
+- `verified_aliases` contains only aliases accompanied by matching canonical ID
+  and source provenance. `also_listed_as` is the ranker's separate returned
+  catalog-identity grouping; it does not confer approval or verified alias status.
+- `syllabi` preserves each offering/term and `available`, `local_draft` or `unknown`
+  status. A draft does not verify an official syllabus. Availability for one
+  recorded offering is not extended to other or future terms.
+- `historical_syllabi` contains reference/term pairs and remains separate from
+  current availability. Historical evidence does not change approval status.
 
-Public error codes are `RANKER_UNAVAILABLE` (loading/configuration failure) and
-`RANKER_PREDICTION_FAILED` (scoring failure or invalid scores). The proxy preserves
-these codes with generic text. The frontend explicitly displays the failure.
-`X-Request-ID` links a response to application logs and is forwarded by the proxy.
+Missing metadata defaults conservatively. Both results and saved courses display
+approval uncertainty and use the same evidence formatter. The shortlist stores
+original source/model/data metadata in browser memory for this session; refresh
+clears it. It is not a validated degree plan.
 
-The frontend displays the ranker version and retains each saved course's original
-model provenance across later searches. Legacy APIs without model metadata show
-“Ranker version not reported.” Missing metadata does not imply a trained model.
+Index schema **3** adds the evidence fields to `courses.json`. Old indexes rebuild
+automatically through normal local initialization. Catalog bytes, embedding text,
+trained features and the pinned model are unchanged by this integration.
 
-See the [MS3 API handoff and smoke instructions](../../docs/ms3/api-integration.md).
+## Failure contract
 
-## Historical MS2 contract and verification
+| Condition | Status/behavior |
+| --- | --- |
+| Invalid fields, blank/oversized query, unsupported extras | 422 before retrieval |
+| Malformed JSON | Backend 422; proxy 400 |
+| Wrong content type or oversized wire body at proxy | 415 or 413 |
+| No matching candidates | 200 with `results: []`; visible edit-interests action |
+| Configured ranker unavailable or prediction failure | 503, `RANKER_UNAVAILABLE` or `RANKER_PREDICTION_FAILED`; no baseline/preview fallback |
+| Unreachable/slow upstream | Proxy 503; browser displays failure and retry |
+| Invalid/oversized upstream response | Proxy 502, or visible client response-validation error |
 
-**Status: implemented and verified locally through the frontend on 2026-10-18; independent peer verification remains outstanding.** [API service](../api-service/README.md#api) serves this shape at `POST /search`. `course_id` is the catalog code (e.g. `APCOMP 209A`); the numeric Harvard ID is the extra field `harvard_course_id`. `dataset_version` is the ingestion snapshot ID when the CSV provides one, otherwise `sha256-<12 hex>` of the input file. Blank or oversized queries and out-of-range `top_k` return 422; retrieval failures return 503 `{"error": "Search service unavailable"}`. The optional `requirement_area` string is displayed as a catalog category, without implying degree eligibility. Other extra fields (`embedding_model`, `score`, `chunk_id`, `harvard_course_id`) are ignored by the UI.
+`X-Request-ID` correlates responses/logs and appears in UI errors when available.
+Valid IDs use 1–64 letters/digits/underscores/hyphens; invalid ones are replaced.
+Validation errors omit raw inputs so private profiles are not echoed. The proxy
+never forwards raw upstream errors, browser authorization, or arbitrary fields.
+The browser aborts after 15 seconds; proxy upstream timeout is 12 seconds.
 
-## Request
+Loading disables repeat submissions and sets `aria-busy`. Failures clear stale
+results, preserve the profile/shortlist and offer an exact-request retry. Preview
+is explicit and labeled; a live failure never enables it. Text uses `textContent`.
+Evidence links accept HTTP(S) without embedded credentials. This checks URL
+format, not the truth of an approval or a source.
 
-Browser → frontend server: `POST /api/search`, `Content-Type: application/json`.
-Frontend server → configured `SEARCH_API_URL`: same method and JSON fields.
+## Pinned handoff
 
-```json
-{
-  "query": "interpretable ML",
-  "top_k": 5
-}
-```
-
-The frontend requires nonblank interests and searches that text by default.
-Only when **Include my background, direction and completed courses in the search**
-is selected does it send a labeled profile query, for example
-`Interests: interpretable ML\nDirection: Responsible & Human-Centered AI\nBackground: Statistics and Python\nCompleted courses: APCOMP 209A`.
-Direction choices reflect the indexed course subjects rather than validated
-career paths. “Still exploring” adds no direction text. “Other” uses the optional
-custom description; changing back to a listed area excludes any stale custom
-text. Direction and custom text do not enter interests-only requests.
-Profile values are query text, not filters, a course-level assessment or an
-instruction to exclude completed courses. The proxy requires a nonblank query
-and integer `top_k` from 1 to 20; it limits request size to 16 KiB. No
-browser-provided URL, authorization header, or extra field is forwarded.
-
-## Response
-
-```json
-{
-  "dataset_version": "<actual snapshot identifier>",
-  "results": [
-    {
-      "course_id": "<stable ID from the dataset>",
-      "title": "<course title>",
-      "term": "<term recorded in the dataset>",
-      "description": "<course description>",
-      "context": "<passage returned by retrieval>",
-      "source_urls": ["https://example.com/replace-with-actual-source"],
-      "retrieved_at": "<source retrieval date>",
-      "missing_or_uncertain_fields": ["<unresolved field or condition>"]
-    }
-  ]
-}
-```
-
-`results` is required; `[]` means no matches. Each result requires nonempty string `course_id` and `title`. Other fields are optional: missing values display as unknown. Context must be retrieved evidence, not a frontend-written relevance explanation. Keep original retrieval order. If the data pipeline stores semicolon-delimited strings, the backend adapter must convert sources and uncertainty fields to arrays. Reconcile numeric course IDs versus catalog codes with John and Shravya before live verification.
-
-The frontend permits only absolute HTTP(S) source URLs without embedded credentials. It displays all text via `textContent`. This is format validation, not verification of source truth or course eligibility.
-
-## Failures and limits
-
-The browser aborts after 15 seconds. The proxy uses a 12-second upstream timeout and a 2 MB response limit. Invalid request JSON returns 400; unsupported content type 415; invalid request size 413. Upstream HTTP errors/invalid responses return 502, and unavailable services/timeouts/rate limits return 503. The UI shows a retry message and preserves form input without exposing raw backend errors or returning mock data.
-
-## Integration gate
-
-- [x] Shravya agrees on endpoint, method, fields, IDs, timeout expectations, and error semantics. Typical latency is 40–200 ms, well under the 12-second proxy timeout.
-- [ ] Tavish confirms shared-network backend service name and port.
-- [ ] John supplies the snapshot ID and source metadata that the API returns.
-- [x] Run Ming's five acceptance queries against the real pipeline and save input/output plus failures ([results](../../docs/ms2/retrieval-evidence.md#acceptance-queries)).
-- [ ] Another team member reproduces the UI-to-retrieval flow from a clean checkout.
-
-## Student-facing verification notices
-
-The API's `missing_or_uncertain_fields` remains unchanged. A shared frontend
-`courseNotices` formatter presents plain-language notices on result cards. Term/offering flags are grouped as
-“Semester and scheduling details haven’t been verified. Check the course source.”
-Scheduling-only gaps do not imply that the recorded semester is missing.
-Missing instructor, credit, degree-requirement, description and source-link
-information and section-dependent schedules retain separate useful notices.
-`course_id_is_catalog_code` and `course_id_not_numeric_harvard_id` describe valid
-source identifiers and do not produce student warnings. Unrecognized flags
-produce a generic verification notice; their raw values remain available in the
-API record. No absence of warnings establishes course availability or eligibility.
+Current model: `linear-ms3-labels-v0.2-ddf24139ee`; dataset: `ms4-sha256-fb5ee6d6b8a8bf4f`.
+The model artifact's compatibility block and `/api/status` are the authority for
+runtime identity. The [module testing guide](../../docs/ms4/frontend-api-testing.md)
+provides validation and browser commands for CI.

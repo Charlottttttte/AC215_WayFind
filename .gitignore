@@ -23,3 +23,7 @@ wandb/
 !src/model-deploy/artifacts/
 src/model-deploy/artifacts/*
 !src/model-deploy/artifacts/ranker.json
+
+# Browser reports and local test caches
+playwright-report/
+.ruff_cache/

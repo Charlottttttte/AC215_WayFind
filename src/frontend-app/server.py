@@ -13,6 +13,7 @@ PUBLIC = Path(__file__).parent
 ASSETS = {'/': 'index.html', '/index.html': 'index.html', '/style.css': 'src/style.css',
           '/app.js': 'src/app.js', '/api.mjs': 'src/api.mjs', '/mock.mjs': 'src/mock.mjs',
           '/shortlist.mjs': 'src/shortlist.mjs'}
+ASSETS['/metadata.mjs'] = 'src/metadata.mjs'
 MAX_REQUEST = 16_384
 MAX_RESPONSE = 2_000_000
 
@@ -61,11 +62,13 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
         except (ValueError, UnicodeDecodeError):
             return self.error(400, 'Invalid JSON')
-        if not isinstance(data, dict) or not isinstance(data.get('query'), str) or not data['query'].strip():
-            return self.error(400, 'A nonempty query is required')
+        if (not isinstance(data, dict) or set(data) - {'query', 'top_k'}
+                or not isinstance(data.get('query'), str) or not data['query'].strip()
+                or len(data['query']) > 4000):
+            return self.error(422, 'Only query (1–4000 characters) and optional top_k are accepted')
         top_k = data.get('top_k', 5)
         if type(top_k) is not int or not 1 <= top_k <= 20:
-            return self.error(400, 'top_k must be an integer from 1 to 20')
+            return self.error(422, 'top_k must be an integer from 1 to 20')
         # Only configuration chooses the upstream; browser input cannot choose a URL.
         url = getattr(self.server, 'search_api_url', os.getenv('SEARCH_API_URL', ''))
         if not url:
@@ -95,6 +98,8 @@ class Handler(BaseHTTPRequestHandler):
             messages = {'RANKER_UNAVAILABLE': 'Configured ranker is unavailable',
                         'RANKER_PREDICTION_FAILED': 'Ranker prediction failed'}
             code = problem.get('code') if isinstance(problem, dict) else None
+            if exc.code == 422:
+                return self.error(422, 'Search request was rejected; check query and top_k')
             if code in messages:
                 return self.reply(503, json.dumps({'code': code, 'error': messages[code]}).encode())
             self.error(503 if exc.code in (429, 503) else 502, 'Search service rejected the request')

@@ -1,0 +1,36 @@
+
+> wayfind-frontend@0.1.0 test:proxy
+> python3 -m unittest discover -s tests -p "test_*.py"
+
+127.0.0.1 - - [02/Dec/2026 19:00:48] "POST /api/search HTTP/1.1" 502 -
+127.0.0.1 - - [02/Dec/2026 19:00:48] "POST /api/search HTTP/1.1" 502 -
+127.0.0.1 - - [02/Dec/2026 19:00:48] "POST /api/search HTTP/1.1" 502 -
+127.0.0.1 - - [02/Dec/2026 19:00:48] "POST /api/search HTTP/1.1" 502 -
+.127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [02/Dec/2026 19:00:49] "POST /api/search HTTP/1.1" 422 -
+.127.0.0.1 - - [02/Dec/2026 19:00:50] "POST /api/search HTTP/1.1" 503 -
+127.0.0.1 - - [02/Dec/2026 19:00:50] "POST /api/search HTTP/1.1" 503 -
+127.0.0.1 - - [02/Dec/2026 19:00:50] "POST /api/search HTTP/1.1" 502 -
+.127.0.0.1 - - [02/Dec/2026 19:00:51] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 19:00:51] "GET /metadata.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 19:00:51] "GET /server.py HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 19:00:51] "GET /.env HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 19:00:51] "GET /tests/test_proxy.py HTTP/1.1" 404 -
+.127.0.0.1 - - [02/Dec/2026 19:00:52] "POST /api/search HTTP/1.1" 200 -
+.127.0.0.1 - - [02/Dec/2026 19:00:53] "POST /api/search HTTP/1.1" 503 -
+.127.0.0.1 - - [02/Dec/2026 19:00:54] "POST /api/search HTTP/1.1" 422 -
+.127.0.0.1 - - [02/Dec/2026 19:00:54] "POST /api/search HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 19:00:54] "POST /api/search HTTP/1.1" 413 -
+127.0.0.1 - - [02/Dec/2026 19:00:54] "POST /api/search HTTP/1.1" 415 -
+.
+----------------------------------------------------------------------
+Ran 8 tests in 7.566s
+
+OK
