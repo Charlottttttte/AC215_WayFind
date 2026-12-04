@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1610" viewBox="0 0 2200 1610"><rect width="100%" height="100%" fill="white"/>
+<text x="55" y="70.48" fill="#233347" font-family="Arial,sans-serif" font-size="44" font-weight="700">Technical Architecture  |  Group 29 — WayFind</text>
+<text x="55" y="113.16" fill="#536579" font-family="Arial,sans-serif" font-size="23" font-weight="400">MS4 review draft • separates the verified local application, recorded cloud services and offline model preparation</text>
+<rect x="45" y="160" width="960" height="155" rx="15" fill="#f6dede" stroke="#8493a3" stroke-width="2"/>
+<text x="70" y="200.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">DEVELOPERS / DATA SCIENTISTS</text>
+<rect x="70" y="225" width="440" height="65" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="146.0" y="262.16" fill="#233347" font-family="Arial,sans-serif" font-size="23" font-weight="700">IDE / CLI • Git • Python / uv</text>
+<rect x="535" y="225" width="445" height="65" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="584.5" y="262.16" fill="#233347" font-family="Arial,sans-serif" font-size="23" font-weight="700">Docker / Compose • Node / npm</text>
+<rect x="1120" y="160" width="1035" height="155" rx="15" fill="#f6dede" stroke="#8493a3" stroke-width="2"/>
+<text x="1145" y="200.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">USERS</text>
+<rect x="1150" y="225" width="465" height="65" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1240.0" y="262.16" fill="#233347" font-family="Arial,sans-serif" font-size="23" font-weight="700">Student: desktop browser</text>
+<rect x="1640" y="225" width="485" height="65" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1685.5078125" y="262.16" fill="#233347" font-family="Arial,sans-serif" font-size="23" font-weight="700">Authorized reviewer: CLI / API client</text>
+<rect x="45" y="365" width="960" height="115" rx="15" fill="#f1f3f5" stroke="#8493a3" stroke-width="2"/>
+<text x="320.5078125" y="403.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">GitHub repository + GitHub Actions</text>
+<text x="184.0078125" y="441.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Push / PR → API, data, training, regression, frontend, Compose checks</text>
+<polyline points="300,315 300,365" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="300,365 293.47551698833155,351.49329346470984 306.52448301166845,351.49329346470984" fill="#8493a3"/>
+<rect x="1120" y="425" width="1035" height="850" rx="15" fill="#e4edfb" stroke="#8493a3" stroke-width="2"/>
+<text x="1145" y="467.84" fill="#233347" font-family="Arial,sans-serif" font-size="27" font-weight="700">LOCAL MACHINE  /  DOCKER COMPOSE</text>
+<text x="1145" y="507.16" fill="#536579" font-family="Arial,sans-serif" font-size="23" font-weight="400">Default student path • HTTP on loopback • no cloud credentials</text>
+<rect x="1150" y="545" width="975" height="105" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1448.0" y="585.84" fill="#233347" font-family="Arial,sans-serif" font-size="27" font-weight="700">frontend-app container :8080</text>
+<text x="1258.5078125" y="627.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="400">HTML / CSS / JavaScript + Python HTTP server and fixed search proxy</text>
+<polyline points="1380,315 1100,315 1100,520 1380,520 1380,545" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1380,545 1373.4755169883315,531.4932934647098 1386.5244830116685,531.4932934647098" fill="#8493a3"/>
+<text x="1400" y="368.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">HTTP 127.0.0.1:8080</text>
+<rect x="1150" y="740" width="975" height="230" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1461.5" y="780.84" fill="#233347" font-family="Arial,sans-serif" font-size="27" font-weight="700">api-service container :8000</text>
+<text x="1416.5" y="822.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="400">FastAPI / Pydantic • startup-loaded model</text>
+<text x="1322.0" y="855.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="400">ONNX MiniLM → embedded Chroma → native linear ranker</text>
+<text x="1372.0" y="888.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="400">Output validation → twin merge → sourced results</text>
+<text x="1385.5078125" y="921.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="400">Partial degree validator: separate API endpoints</text>
+<polyline points="1635,650 1635,740" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1635,740 1628.4755169883315,726.4932934647098 1641.5244830116685,726.4932934647098" fill="#8493a3"/>
+<text x="1160" y="703.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">HTTP api-service:8000/api/search  •  JSON</text>
+<text x="1175" y="998.24" fill="#536579" font-family="Arial,sans-serif" font-size="22" font-weight="400">Direct API / docs: http://127.0.0.1:8000</text>
+<rect x="1150" y="1035" width="440" height="105" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1229.0" y="1073.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">data-collector (one-shot)</text>
+<text x="1195.5078125" y="1111.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Validate / stage committed snapshot</text>
+<rect x="1685" y="1035" width="440" height="105" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1756.5" y="1073.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">data-processor (one-shot)</text>
+<text x="1730.0" y="1111.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Chunk / embed / build Chroma index</text>
+<polyline points="1590,1085 1685,1085" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1685,1085 1671.49329346471,1091.5244830116685 1671.49329346471,1078.4755169883315" fill="#8493a3"/>
+<polyline points="1905,1035 1905,970" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1905,970 1911.5244830116685,983.5067065352902 1898.4755169883315,983.5067065352902" fill="#8493a3"/>
+<text x="1930" y="1013.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">index ready</text>
+<rect x="1150" y="1180" width="975" height="65" rx="15" fill="#e5f0e4" stroke="#8493a3" stroke-width="2"/>
+<text x="1235.0078125" y="1217.16" fill="#233347" font-family="Arial,sans-serif" font-size="23" font-weight="700">State: course_data + course_index volumes; read-only ranker.json mount</text>
+<polyline points="1370,1140 1370,1180" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1370,1180 1363.4755169883315,1166.49329346471 1376.5244830116685,1166.49329346471" fill="#8493a3"/>
+<polyline points="1905,1140 1905,1180" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1905,1180 1898.4755169883315,1166.49329346471 1911.5244830116685,1166.49329346471" fill="#8493a3"/>
+<rect x="45" y="540" width="960" height="735" rx="15" fill="#f1f3f5" stroke="#8493a3" stroke-width="2"/>
+<text x="70" y="581.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">GOOGLE CLOUD  /  RECORDED DEPLOYMENT &amp; ML RUNS</text>
+<rect x="75" y="620" width="420" height="110" rx="15" fill="#ece5f4" stroke="#8493a3" stroke-width="2"/>
+<text x="105.0078125" y="658.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">Cloud Build → Artifact Registry</text>
+<text x="124.5078125" y="696.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Versioned / digest-pinned images</text>
+<text x="172.5" y="726.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Manual CLI submission</text>
+<rect x="535" y="620" width="440" height="110" rx="15" fill="#e5f0e4" stroke="#8493a3" stroke-width="2"/>
+<text x="635.0" y="658.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">Cloud Storage (GCS)</text>
+<text x="573.0" y="696.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Pipeline inputs, splits, models, reports</text>
+<text x="637.5" y="726.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">and build source staging</text>
+<rect x="75" y="800" width="900" height="150" rx="15" fill="#ece5f4" stroke="#8493a3" stroke-width="2"/>
+<text x="347.515625" y="839.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Vertex AI Pipelines • KFP 2.18</text>
+<text x="223.5" y="878.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Preprocess → train → evaluate (MS3 recorded successful run)</text>
+<text x="211.0" y="909.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Explicit CLI submission; no automatic serving-model replacement</text>
+<text x="328.0" y="940.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">W&amp;B: recorded MS3 experiment tracking</text>
+<polyline points="285,730 285,800" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="285,800 278.47551698833155,786.4932934647098 291.52448301166845,786.4932934647098" fill="#8493a3"/>
+<text x="305" y="768.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">step images</text>
+<polyline points="755,730 755,800" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="755,800 748.4755169883315,786.4932934647098 761.5244830116685,786.4932934647098" fill="#8493a3"/>
+<text x="775" y="768.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">inputs / outputs</text>
+<rect x="75" y="1030" width="900" height="150" rx="15" fill="#e4edfb" stroke="#8493a3" stroke-width="2"/>
+<text x="306.0" y="1069.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Cloud Run • private FastAPI backend</text>
+<text x="300.0" y="1108.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">HTTPS 443 + identity token → container :8080</text>
+<text x="201.0" y="1139.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Catalog, MiniLM cache, Chroma index and ranker baked into image</text>
+<text x="319.5" y="1170.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Recorded revision: wayfind-api-00007-xmk</text>
+<polyline points="75,680 60,680 60,1000 285,1000 285,1030" fill="none" stroke="#8493a3" stroke-width="3" stroke-dasharray="9 7"/><polygon points="285,1030 278.47551698833155,1016.4932934647098 291.52448301166845,1016.4932934647098" fill="#8493a3"/>
+<text x="315" y="1008.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">explicit build + deploy.sh</text>
+<text x="85" y="1230.24" fill="#536579" font-family="Arial,sans-serif" font-size="22" font-weight="400">Cloud Logging: request ID, model/data identity, course IDs and latency</text>
+<polyline points="1880,315 2180,315 2180,1300 1025,1300 1025,1100 975,1100" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="975,1100 988.5067065352902,1093.4755169883315 988.5067065352902,1106.5244830116685" fill="#8493a3"/>
+<text x="1060" y="1339.16" fill="#536579" font-family="Arial,sans-serif" font-size="23" font-weight="400">Authenticated HTTPS to Cloud Run; separate from the default local browser flow</text>
+<rect x="45" y="1380" width="2110" height="135" rx="15" fill="#fff2d0" stroke="#8493a3" stroke-width="2"/>
+<text x="70" y="1419.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">CURRENT MODEL &amp; DESIGN PATTERNS</text>
+<text x="70" y="1456.16" fill="#233347" font-family="Arial,sans-serif" font-size="23" font-weight="400">MS4 ranker: local retrain → committed JSON → explicit image packaging. Same labels/features as MS3; W&amp;B disabled for this retrain.</text>
+<text x="70" y="1491.16" fill="#233347" font-family="Arial,sans-serif" font-size="23" font-weight="400">Separation of concerns • same-origin proxy • shared training/serving features • startup compatibility checks • fail-closed inference</text>
+<text x="55" y="1566.16" fill="#536579" font-family="Arial,sans-serif" font-size="23" font-weight="400">Not used in this architecture: NGINX, Gemini, Colab, standalone vector-DB service, Kubernetes, NFS or automatic deploy-on-merge.</text>
+</svg>

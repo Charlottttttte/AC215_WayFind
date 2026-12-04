@@ -40,7 +40,17 @@ The [MS2 design](../ms2/application-mockup.md) is the historical starting point.
 These are the retained December 2 integration screenshots, not new screenshots
 captured while writing this document. See the [recorded demo](screenshots/local-api-demo.webm).
 
-## Solution and data flow
+## Solution architecture
+
+![Solution Architecture — Group 29, WayFind](architecture/wayfind-solution-architecture.png)
+
+[Vector version (SVG)](architecture/wayfind-solution-architecture.svg).
+The three layers distinguish people and their activities, executable components,
+and persisted or session state. The complete student-facing flow runs locally;
+the authenticated Cloud Run backend is a separate deployment. Model selection
+and packaging are explicit handoffs, not automatic deployment after training.
+
+## Data flow
 
 ```mermaid
 flowchart LR
@@ -66,6 +76,17 @@ the API followed by the frontend. It does not scrape or retrain on every startup
 The current catalog has 527 offering rows, 505 canonical courses and 541 chunks.
 
 ## Technical architecture and boundaries
+
+![Technical Architecture — Group 29, WayFind](architecture/wayfind-technical-architecture.png)
+
+[Vector version (SVG)](architecture/wayfind-technical-architecture.svg).
+The diagram separates local Docker Compose from recorded Google Cloud services.
+Local frontend HTTP uses port 8080 and forwards search to the API on port 8000.
+Chroma runs inside the backend process. Cloud Run accepts authenticated HTTPS
+and serves a separately packaged image on container port 8080. MS3 Vertex AI
+pipeline evidence and the current MS4 local retrain are labeled separately.
+These diagrams reflect code and retained run evidence; they do not claim a new
+live cloud verification.
 
 | Layer | Implementation and responsibility |
 | --- | --- |
