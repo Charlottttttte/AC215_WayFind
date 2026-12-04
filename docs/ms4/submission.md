@@ -20,7 +20,6 @@ this guide does not establish timely submission or an extension.
 | Build/lint/test CI | [Workflow](../../.github/workflows/ms4.yml), [baseline run](https://github.com/Charlottttttte/AC215_WayFind/actions/runs/47037790344) | All six jobs succeeded at baseline SHA; verify the eventual submission SHA separately |
 | Unit/integration/system tests and coverage | [Testing instructions](frontend-api-testing.md), [model tests](model-testing.md), [record](evidence/api-frontend/validation.json) | Recorded 95.96% API/backend coverage; CI enforces 50% |
 | Product acceptance | [Acceptance scenarios](acceptance.md) | Traceable to tests; no new user-study claim |
-| Presentation preparation | [Demo and Q&A](presentation-notes.md) | Team narrative and timed walkthrough; final slide deck remains a team deliverable |
 | Additional cloud evidence | [MS4 Cloud Run](evidence/cloud-run/README.md) | Authenticated backend revision 00007; not public full-app deployment |
 
 ## Start and inspect
@@ -62,7 +61,7 @@ records remain historical. See [training comparison](training/runs/20261202-64b9
 - [ ] Publish/update `milestone4` to the agreed final commit and verify its full
   40-character SHA with `git rev-parse origin/milestone4` after fetching.
 - [ ] Submit that exact SHA on Canvas and retain submission confirmation.
-- [ ] Finalize the team's slides and rehearse the 15-minute presentation with all members.
+- [ ] Prepare the team's presentation separately from this repository's submission documents.
 
 No `milestone4` remote branch or Canvas receipt was confirmed during this review.
 Do not submit the baseline SHA merely because it appears in this document: the

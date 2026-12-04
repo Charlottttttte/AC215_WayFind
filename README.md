@@ -3,9 +3,8 @@
 ## MS4 delivery
 
 Start with the [MS4 submission guide](docs/ms4/submission.md),
-[application design](docs/ms4/application-design.md),
-[acceptance scenarios](docs/ms4/acceptance.md), and
-[demo/Q&A notes](docs/ms4/presentation-notes.md).
+[application design](docs/ms4/application-design.md), and
+[acceptance scenarios](docs/ms4/acceptance.md).
 The consolidated guide distinguishes recorded evidence from final publication steps.
 
 ## MS4 local API/frontend integration
