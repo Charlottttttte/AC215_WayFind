@@ -9,8 +9,8 @@ This is the consolidated handoff, not a claim that Canvas submission occurred.
 The [official MS4 requirements](https://harvard-iacs.github.io/2026-AC215/milestone4/)
 ask for application design, an integrated local containerized application, CI,
 automated tests and at least 50% API/backend coverage. Cloud scaling and continuous
-deployment belong to MS5. The published deadline is December 1 at 10 PM Eastern;
-this guide does not establish timely submission or an extension.
+deployment belong to MS5. The team has requested late submission. The agreed deadline is handled with
+course staff; this guide does not claim an approved extension or Canvas receipt.
 
 | Deliverable | Repository evidence | Status / qualification |
 | --- | --- | --- |
@@ -57,15 +57,17 @@ records remain historical. See [training comparison](training/runs/20261202-64b9
 - [x] Consolidate design, acceptance and evidence navigation in this change.
 - [x] Verify baseline main `2238fa7` has successful API, data, training, regression,
   frontend and Compose CI jobs; retained run URL above.
-- [ ] Review/merge these documentation changes and verify CI on the selected final commit.
+- [x] Merge the design and acceptance documents with Group 29 architecture diagrams (PR #44).
+- [ ] Verify all six CI jobs on the selected final submission commit.
 - [ ] Publish/update `milestone4` to the agreed final commit and verify its full
   40-character SHA with `git rev-parse origin/milestone4` after fetching.
 - [ ] Submit that exact SHA on Canvas and retain submission confirmation.
 - [ ] Prepare the team's presentation separately from this repository's submission documents.
 
-No `milestone4` remote branch or Canvas receipt was confirmed during this review.
-Do not submit the baseline SHA merely because it appears in this document: the
-submission SHA must include the actual deliverables and match the published branch.
+The submission branch is `milestone4`; Canvas confirmation remains external to
+this repository. Do not submit the baseline SHA merely because it appears in this
+document: fetch the published branch and use its exact final SHA. The checklist
+is a submission-time procedure, not a receipt for actions completed on Canvas.
 
 ## Ownership and outstanding boundaries
 
