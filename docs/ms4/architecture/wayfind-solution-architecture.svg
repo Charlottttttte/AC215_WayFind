@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1390" viewBox="0 0 2200 1390"><rect width="100%" height="100%" fill="white"/>
+<text x="55" y="70.48" fill="#233347" font-family="Arial,sans-serif" font-size="44" font-weight="700">Solution Architecture  |  Group 29 — WayFind</text>
+<text x="55" y="113.16" fill="#536579" font-family="Arial,sans-serif" font-size="23" font-weight="400">MS4 review draft • implemented course discovery • code and recorded deployment evidence, not a fresh cloud probe</text>
+<text x="55" y="173.0" fill="#b45c63" font-family="Arial,sans-serif" font-size="25" font-weight="700">PROCESS  /  PEOPLE</text>
+<rect x="40" y="195" width="2120" height="150" rx="15" fill="#f6dede" stroke="#8493a3" stroke-width="2"/>
+<rect x="75" y="220" width="610" height="98" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="178.0" y="259.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Develop and verify the application</text>
+<text x="146.0234375" y="298.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Team: data quality, integration, tests and release</text>
+<rect x="785" y="220" width="610" height="98" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="871.0" y="259.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Prepare and evaluate course ranking</text>
+<text x="831.515625" y="298.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Team: labels, training, evaluation and model selection</text>
+<rect x="1495" y="220" width="625" height="98" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1573.5" y="259.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Discover courses and inspect evidence</text>
+<text x="1565.5" y="298.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Student: interests → recommendations → shortlist</text>
+<text x="55" y="411.0" fill="#4278b6" font-family="Arial,sans-serif" font-size="25" font-weight="700">EXECUTION  /  CODE</text>
+<rect x="40" y="435" width="645" height="455" rx="15" fill="#e4edfb" stroke="#8493a3" stroke-width="2"/>
+<text x="65" y="477.84" fill="#233347" font-family="Arial,sans-serif" font-size="27" font-weight="700">Application preparation &amp; quality</text>
+<rect x="70" y="505" width="585" height="105" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="218.5" y="544.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Course data preparation</text>
+<text x="104.0" y="583.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Snapshot checks; approval / alias / syllabus metadata</text>
+<rect x="70" y="650" width="585" height="105" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="258.0" y="689.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Index preparation</text>
+<text x="95.0" y="728.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Chunk descriptions → embeddings → searchable index</text>
+<rect x="70" y="790" width="585" height="75" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="226.5" y="829.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Continuous integration</text>
+<text x="155.0" y="854.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Build • lint • unit / integration / browser tests</text>
+<rect x="735" y="435" width="660" height="455" rx="15" fill="#ece5f4" stroke="#8493a3" stroke-width="2"/>
+<text x="760" y="477.84" fill="#233347" font-family="Arial,sans-serif" font-size="27" font-weight="700">Offline ML workflow</text>
+<rect x="765" y="505" width="600" height="105" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="880.5" y="544.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Preprocess → train → evaluate</text>
+<text x="815.0" y="583.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Grouped labels + course catalog → ranker + reports</text>
+<rect x="765" y="650" width="600" height="105" rx="15" fill="#fff2d0" stroke="#8493a3" stroke-width="2"/>
+<text x="853.5" y="689.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Current MS4 model: local retraining</text>
+<text x="809.5" y="728.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Same labels and features; catalog-compatible artifact</text>
+<rect x="765" y="790" width="600" height="75" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="869.515625" y="829.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">MS3: recorded Vertex AI pipeline</text>
+<text x="829.5" y="854.32" fill="#233347" font-family="Arial,sans-serif" font-size="21" font-weight="400">Cloud training history; not the current MS4 retrain</text>
+<rect x="1445" y="435" width="715" height="455" rx="15" fill="#e4edfb" stroke="#8493a3" stroke-width="2"/>
+<text x="1470" y="477.84" fill="#233347" font-family="Arial,sans-serif" font-size="27" font-weight="700">Interactive application</text>
+<rect x="1475" y="505" width="655" height="105" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1626.5" y="544.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Frontend + same-origin proxy</text>
+<text x="1560.0" y="583.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Profile form • course cards • source links • shortlist</text>
+<rect x="1475" y="680" width="655" height="165" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1640.0" y="719.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Backend: course discovery</text>
+<text x="1528.5" y="758.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Retrieve candidates → rerank → merge duplicate listings</text>
+<text x="1538.0" y="789.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Return source evidence, uncertainty and model identity</text>
+<text x="1546.5078125" y="820.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Separate partial degree validator API; no shortlist link</text>
+<polyline points="380,345 380,435" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="380,435 373.47551698833155,421.49329346470984 386.52448301166845,421.49329346470984" fill="#8493a3"/>
+<polyline points="1090,345 1090,435" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1090,435 1083.4755169883315,421.49329346470984 1096.5244830116685,421.49329346470984" fill="#8493a3"/>
+<polyline points="1800,345 1800,435" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1800,435 1793.4755169883315,421.49329346470984 1806.5244830116685,421.49329346470984" fill="#8493a3"/>
+<polyline points="362,610 362,650" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="362,650 355.47551698833155,636.4932934647098 368.52448301166845,636.4932934647098" fill="#8493a3"/>
+<polyline points="1800,610 1800,680" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1800,680 1793.4755169883315,666.4932934647098 1806.5244830116685,666.4932934647098" fill="#8493a3"/>
+<text x="1820" y="648.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">HTTP request / JSON response</text>
+<polyline points="1395,740 1420,740 1420,930 1800,930 1800,890" fill="none" stroke="#8493a3" stroke-width="3" stroke-dasharray="9 7"/><polygon points="1800,890 1806.5244830116685,903.5067065352902 1793.4755169883315,903.5067065352902" fill="#8493a3"/>
+<text x="1460" y="918.4" fill="#536579" font-family="Arial,sans-serif" font-size="20" font-weight="400">Selected artifact: explicit release / packaging</text>
+<text x="55" y="993.0" fill="#64895c" font-family="Arial,sans-serif" font-size="25" font-weight="700">STATE  /  SOURCE, DATA, MODELS</text>
+<rect x="40" y="1015" width="2120" height="225" rx="15" fill="#e5f0e4" stroke="#8493a3" stroke-width="2"/>
+<rect x="70" y="1050" width="470" height="150" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="135.5" y="1089.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Source and course evidence</text>
+<text x="220.5" y="1128.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">GitHub repository</text>
+<text x="96.5078125" y="1159.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Versioned catalog, labels and source URLs</text>
+<rect x="575" y="1050" width="470" height="150" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="626.5" y="1089.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Model and experiment artifacts</text>
+<text x="611.5" y="1128.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Pinned ranker JSON + evaluation reports</text>
+<text x="637.5" y="1159.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">GCS / W&amp;B for recorded cloud runs</text>
+<rect x="1080" y="1050" width="470" height="150" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1133.5" y="1089.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">Search index and runtime data</text>
+<text x="1108.5" y="1128.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Staged catalog + embedded Chroma index</text>
+<text x="1107.0078125" y="1159.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Local volumes; baked into cloud API image</text>
+<rect x="1585" y="1050" width="545" height="150" rx="15" fill="white" stroke="#8493a3" stroke-width="2"/>
+<text x="1701.0" y="1089.0" fill="#233347" font-family="Arial,sans-serif" font-size="25" font-weight="700">User and operational state</text>
+<text x="1708.5" y="1128.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Shortlist: browser memory only</text>
+<text x="1670.0" y="1159.24" fill="#233347" font-family="Arial,sans-serif" font-size="22" font-weight="400">Request IDs / versions / timings in logs</text>
+<polyline points="640,1015 640,890" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="640,890 646.5244830116685,903.5067065352902 633.4755169883315,903.5067065352902" fill="#8493a3"/>
+<polyline points="1065,890 1065,985 810,985 810,1015" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="810,1015 803.4755169883315,1001.4932934647098 816.5244830116685,1001.4932934647098" fill="#8493a3"/>
+<polyline points="1315,1015 1315,970 1880,970 1880,890" fill="none" stroke="#8493a3" stroke-width="3"/><polygon points="1880,890 1886.5244830116685,903.5067065352902 1873.4755169883315,903.5067065352902" fill="#8493a3"/>
+<text x="55" y="1292.08" fill="#233347" font-family="Arial,sans-serif" font-size="24" font-weight="700">Runtime boundary: the complete UI → API flow runs locally. The separately deployed Cloud Run backend requires authentication.</text>
+<text x="55" y="1331.16" fill="#536579" font-family="Arial,sans-serif" font-size="23" font-weight="400">Solid arrows: interaction / data dependency. Dashed arrow: explicit model handoff. No automatic planning, faculty matching or degree certification.</text>
+</svg>

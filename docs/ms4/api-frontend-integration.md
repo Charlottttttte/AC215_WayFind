@@ -4,7 +4,9 @@ Owner: Akshaya. This work builds on merged main `f482feb586b29404b3547b625052320
 (PRs #38–40): Shravya's ranking stability and catalog/model handoff, and John's
 versioned metadata. The working branch is `akshaya/ms4-api-frontend-integration`.
 The verification record identifies the tested source baseline and file hashes.
-CI integration and the shared submission remain separate team handoffs.
+CI integration is now merged; see [CI](ci.md). The consolidated
+[design](application-design.md), [acceptance](acceptance.md) and
+[submission guide](submission.md) document the shared handoff.
 
 ## Implemented user flow
 
@@ -161,7 +163,7 @@ Verification on December 2, 2026 (ET):
 
 [Validation summary and exact source hashes](evidence/api-frontend/validation.json)
 · [Live request/response](evidence/api-frontend/live-search.json)
-· [Test instructions and CI handoff](frontend-api-testing.md)
+· [Test instructions and CI](frontend-api-testing.md)
 
 ![Local profile form](screenshots/local-profile.png)
 
@@ -182,20 +184,18 @@ Verification on December 2, 2026 (ET):
 | Runtime design and contract | Sequence diagram above; current API contract |
 | Screenshots and demonstration | Three screenshots and the linked local demo |
 | Automated module tests and coverage | Passing suites; 95.96% backend coverage |
-| CI and shared submission | Commands supplied; integration/consolidation remain team handoffs |
+| CI and shared submission | Merged CI and consolidated design/acceptance; final publication checklist in [submission](submission.md) |
 
-Tavish owns clean-start/container refinements and wiring the supplied lint, unit,
-proxy and browser commands into GitHub Actions, including the backend coverage
-threshold and uploaded reports. Ming owns acceptance requirements and the
-consolidated design/testing/submission documents; the diagram, contract,
-screenshots and demo above are ready to incorporate. John owns future approval
+Tavish integrated clean-start, lint, unit, proxy and browser checks into GitHub
+Actions with coverage gating and uploaded reports. Ming consolidated the
+[application design](application-design.md), [acceptance](acceptance.md) and
+[submission guide](submission.md), incorporating the existing diagram and evidence. John owns future approval
 imports and metadata corrections. Shravya owns model compatibility, regression
 quality and ranking changes.
 
 The browser fixture suite uses deterministic hashing for correctness, not real
 recommendation quality. Two browser cases mock rare response states explicitly.
 The separate live check uses real MiniLM and the pinned artifact but tests one
-profile and does not establish general relevance or eligibility. This work does
-not claim a passing GitHub Actions run, deploy-on-merge, full cloud deployment,
-load testing or formal approval. MS4's shared submission still needs CI integration
-and consolidation on `milestone4` by the team.
+profile and does not establish general relevance or eligibility. The later [baseline CI run](ci.md) passed, but it does not establish deploy-on-merge,
+full cloud deployment, load testing or formal approval. Publication on `milestone4`
+and Canvas confirmation remain tracked in the [submission checklist](submission.md).

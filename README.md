@@ -1,5 +1,12 @@
 # WayFind — AC215
 
+## MS4 delivery
+
+Start with the [MS4 submission guide](docs/ms4/submission.md),
+[application design](docs/ms4/application-design.md), and
+[acceptance scenarios](docs/ms4/acceptance.md).
+The consolidated guide distinguishes recorded evidence from final publication steps.
+
 ## MS4 local API/frontend integration
 
 The latest integration preserves John's approval, verified-alias and syllabus
@@ -11,13 +18,15 @@ failures and automated browser user-flow tests.
 Start the local app with `docker compose -f src/docker-compose.yml up -d --build`.
 UI: <http://127.0.0.1:8080>; API: <http://127.0.0.1:8000/api/status>.
 See [the MS4 integration record](docs/ms4/api-frontend-integration.md),
-[tests and CI handoff](docs/ms4/frontend-api-testing.md) and
+[tests and CI](docs/ms4/frontend-api-testing.md) and
 [current API contract](src/frontend-app/API_CONTRACT.md).
-CI integration is Tavish's responsibility; consolidated requirements/design and
-submission materials are Ming's. Older milestone evidence below remains historical.
+The [MS4 CI workflow](.github/workflows/ms4.yml) now builds and tests the integrated
+application. All six jobs passed on main `2238fa7`; see the
+[CI evidence](docs/ms4/ci.md). Ming's consolidated design and acceptance materials
+are linked above. Older milestone evidence below remains historical.
 
 
-## Partial degree-plan validation (deployed on Cloud Run)
+## Partial degree-plan validation (MS3 deployment evidence)
 
 `GET /api/plan/rules` and `POST /api/plan/validate` expose a deterministic,
 versioned Harvard Data Science SM non-thesis combination checker. It reports
@@ -43,7 +52,7 @@ dependencies and still needs cloud submission verification. See
 [workflow instructions](src/ml-workflow/README.md). See the [final local container
 verification and reproduction steps](docs/ms3/final-local-verification.md).
 
-## MS3: trained-model API integration
+## MS3 foundation with MS4 serving inputs
 
 The local app now retrieves 20 candidates with MiniLM/Chroma, invokes Shravya's
 trained JSON reranker loaded once at startup, and returns course cards with their
@@ -72,16 +81,16 @@ See [API integration and current evidence](docs/ms3/api-integration.md),
 [the demo runbook](docs/ms3/api-demo.md),
 [training and W&B/Vertex evidence](docs/ms3/training/README.md), and
 [Cloud Run redeployment](src/deployment/README.md).
-The institution-aware API is deployed privately on Cloud Run revision
+Historical MS3 evidence records the institution-aware API privately on Cloud Run revision
 `wayfind-api-00006-cqb`, recorded ready with 100% of traffic, the 505-course
-catalog and pinned v0.2 model. [The current deployment record](docs/ms3/runs/20261115-013605-5e590f/)
+catalog and pinned v0.2 model. [The MS3 deployment record](docs/ms3/runs/20261115-013605-5e590f/)
 retains the build, source hashes, authenticated finance search, matching request
 log and degree-validator responses. The earlier canonical-identity and TF
 service-invocation IAM records remain historical evidence; see the submission guide.
 
 Cards show the institution and catalog code; retrieval and the shortlist use
-`canonical_course_id` to distinguish schools. The v0.2 embedding text, catalog
-bytes and model artifact are unchanged. See [expanded-catalog integration and
+`canonical_course_id` to distinguish schools. MS4 preserves the course embedding text and label set, but adds metadata columns
+and a retrained artifact; see the [MS4 training comparison](docs/ms4/training/runs/20261202-64b9027/README.md). See [expanded-catalog integration and
 verification](docs/ms3/expanded-catalog-integration.md).
 
 **Quality limitation:** the recorded v0.2 held-out test NDCG@5 is 0.608 for the
