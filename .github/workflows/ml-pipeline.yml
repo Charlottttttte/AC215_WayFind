@@ -160,3 +160,39 @@ jobs:
           path: |
             ${{ env.OUT }}/
             !${{ env.OUT }}/run/index/
+
+  publish-evidence:
+    name: Push CI evidence to a branch
+    # Runs after the long jobs, whatever their result, and pushes their reports to a new branch
+    # ci/ms5-evidence-<run id> (based on the tested branch), so results are kept in the repository.
+    needs: [retrain, broken-data-is-blocked]
+    if: always() && needs.retrain.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: ci-artifacts
+      - name: Collect reports
+        run: |
+          python3 src/ml-workflow/collect_ci_evidence.py --artifacts ci-artifacts \
+            --out "docs/ms5/ci-evidence/run-${{ github.run_id }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --commit "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --result "retrain=${{ needs.retrain.result }}" \
+            --result "broken-data-is-blocked=${{ needs.broken-data-is-blocked.result }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Push to a new branch
+        run: |
+          branch="ci/ms5-evidence-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "docs/ms5/ci-evidence/run-${{ github.run_id }}"
+          git commit -m "Record ML pipeline CI evidence from run ${{ github.run_id }}"
+          git push origin "$branch"
+          echo "Pushed $branch" >> "$GITHUB_STEP_SUMMARY"
