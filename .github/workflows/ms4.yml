@@ -171,3 +171,39 @@ jobs:
         run: uv run --project src/ml-workflow --frozen python -m pytest -q src/deployment/tests
       - name: Check public and internal service routing
         run: python ms5/test_render.py
+
+  deploy-ms5:
+    name: Deploy WayFind to GKE
+    needs: [api, data, training, regression, frontend, compose, ms5-extra-tests]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    concurrency:
+      group: wayfind-ms5-live
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      REGISTRY: us-central1-docker.pkg.dev
+      BASE: us-central1-docker.pkg.dev/ac215-508223/wayfind
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build both images from the tested commit
+        run: |
+          docker build -f src/deployment/Dockerfile -t "$BASE/ms5-api:$GITHUB_SHA" .
+          docker build -t "$BASE/ms5-web:$GITHUB_SHA" src/frontend-app
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ac215-508223
+          workload_identity_provider: projects/761715295725/locations/global/workloadIdentityPools/wayfind-ms5-actions/providers/github
+          service_account: wayfind-ms5-cd@ac215-508223.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          install_components: gke-gcloud-auth-plugin,kubectl
+      - name: Publish, update existing deployments and test live search
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ms5/release.sh
