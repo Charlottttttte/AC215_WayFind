@@ -1,0 +1,90 @@
+2026-12-02 15:03:32,178 INFO wayfind.index: Embedding 541 chunks from 505 courses with all-MiniLM-L6-v2 (onnx)
+2026-12-02 15:03:43,796 INFO wayfind.index: Index written to /tmp/wayfind-splits/run/index (dataset ms4-sha256-fb5ee6d6b8a8bf4f)
+2026-12-02 15:03:43,889 INFO wayfind.training: Computing features for 74 train and 16 validation queries
+2026-12-02 15:04:33,265 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.001, 'unjudged_weight': 0.25, 'train_loss': 0.05758, 'train_pair_accuracy': 0.9789, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7454}
+2026-12-02 15:04:55,102 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.001, 'unjudged_weight': 1.0, 'train_loss': 0.05519, 'train_pair_accuracy': 0.98, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7439}
+2026-12-02 15:05:16,943 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.01, 'unjudged_weight': 0.25, 'train_loss': 0.07389, 'train_pair_accuracy': 0.9787, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.748}
+2026-12-02 15:05:38,605 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.01, 'unjudged_weight': 1.0, 'train_loss': 0.07176, 'train_pair_accuracy': 0.9798, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.748}
+2026-12-02 15:06:00,664 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.1, 'unjudged_weight': 0.25, 'train_loss': 0.13678, 'train_pair_accuracy': 0.9776, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7388}
+2026-12-02 15:06:22,503 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 0.1, 'unjudged_weight': 1.0, 'train_loss': 0.13496, 'train_pair_accuracy': 0.9787, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7388}
+2026-12-02 15:06:44,461 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 1.0, 'unjudged_weight': 0.25, 'train_loss': 0.30158, 'train_pair_accuracy': 0.9758, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7386}
+2026-12-02 15:07:06,093 INFO wayfind.training: grid {'feature_set': 'base', 'l2': 1.0, 'unjudged_weight': 1.0, 'train_loss': 0.30013, 'train_pair_accuracy': 0.9768, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.7386}
+2026-12-02 15:07:32,823 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.001, 'unjudged_weight': 0.25, 'train_loss': 0.01575, 'train_pair_accuracy': 0.9969, 'val_hit@5': 1.0, 'val_mrr': 0.9062, 'val_ndcg@5': 0.6965}
+2026-12-02 15:08:00,437 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.001, 'unjudged_weight': 1.0, 'train_loss': 0.01425, 'train_pair_accuracy': 0.9972, 'val_hit@5': 1.0, 'val_mrr': 0.9062, 'val_ndcg@5': 0.6965}
+2026-12-02 15:08:26,948 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.01, 'unjudged_weight': 0.25, 'train_loss': 0.03379, 'train_pair_accuracy': 0.9939, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7131}
+2026-12-02 15:08:54,138 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.01, 'unjudged_weight': 1.0, 'train_loss': 0.03195, 'train_pair_accuracy': 0.9946, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7226}
+2026-12-02 15:09:20,252 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.1, 'unjudged_weight': 0.25, 'train_loss': 0.07986, 'train_pair_accuracy': 0.9897, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7339}
+2026-12-02 15:09:46,986 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 0.1, 'unjudged_weight': 1.0, 'train_loss': 0.07787, 'train_pair_accuracy': 0.9908, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7324}
+2026-12-02 15:10:12,517 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 1.0, 'unjudged_weight': 0.25, 'train_loss': 0.20359, 'train_pair_accuracy': 0.986, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7228}
+2026-12-02 15:10:37,609 INFO wayfind.training: grid {'feature_set': 'interaction', 'l2': 1.0, 'unjudged_weight': 1.0, 'train_loss': 0.20175, 'train_pair_accuracy': 0.9872, 'val_hit@5': 1.0, 'val_mrr': 0.9375, 'val_ndcg@5': 0.7228}
+2026-12-02 15:10:37,609 INFO wayfind.training: Selected {'feature_set': 'base', 'l2': 0.01, 'unjudged_weight': 0.25, 'train_loss': 0.07389, 'train_pair_accuracy': 0.9787, 'val_hit@5': 1.0, 'val_mrr': 0.9688, 'val_ndcg@5': 0.748}
+{
+  "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+  "selected": {
+    "feature_set": "base",
+    "l2": 0.01,
+    "unjudged_weight": 0.25,
+    "train_loss": 0.07389,
+    "train_pair_accuracy": 0.9787,
+    "val_hit@5": 1.0,
+    "val_mrr": 0.9688,
+    "val_ndcg@5": 0.748
+  },
+  "validation": {
+    "baseline": {
+      "hit@5": 1.0,
+      "mrr": 0.9062,
+      "ndcg@5": 0.6721
+    },
+    "ranker_selected_fit_on_train": {
+      "hit@5": 1.0,
+      "mrr": 0.9688,
+      "ndcg@5": 0.748
+    }
+  },
+  "test": {
+    "queries": 22,
+    "baseline": {
+      "hit@5": 0.9091,
+      "mrr": 0.8333,
+      "ndcg@5": 0.6376
+    },
+    "ranker": {
+      "hit@5": 0.8182,
+      "mrr": 0.7727,
+      "ndcg@5": 0.6081
+    },
+    "delta": {
+      "hit@5": -0.0909,
+      "mrr": -0.0606,
+      "ndcg@5": -0.0295
+    },
+    "delta_bootstrap": {
+      "mrr": {
+        "ci95": [
+          -0.1364,
+          0.0
+        ],
+        "groups": 6,
+        "fraction_of_resamples_ranker_better": 0.0
+      },
+      "ndcg@5": {
+        "ci95": [
+          -0.0941,
+          0.0132
+        ],
+        "groups": 6,
+        "fraction_of_resamples_ranker_better": 0.224
+      }
+    },
+    "label_coverage": {
+      "judged_relevant": 58,
+      "judged_relevant_in_candidates": 43,
+      "fraction": 0.7414,
+      "queries_without_relevant_candidate": []
+    }
+  },
+  "tracking": {
+    "mode": "disabled"
+  }
+}

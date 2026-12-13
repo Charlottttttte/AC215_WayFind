@@ -1,20 +1,35 @@
 # Pinned serving model
 
-The default Compose stack and the next Cloud Run build use the trained JSON from
-`docs/ms4/training/runs/20261202-64b9027/model/ranker.json` with John's MS4 catalog,
-`data/ms4-course-dataset/catalog.csv`.
-The API rebuilds the index during Cloud Run image construction and checks catalog
-and model compatibility before serving. The deployment smoke test searches for
-corporate finance and valuation and checks the response against Cloud Logging.
+The default Compose stack and every deploy image use `artifacts/ranker.json` with John's MS4
+catalog, `data/ms4-course-dataset/catalog.csv`. The API rebuilds the index during image
+construction and checks catalog and model compatibility before serving.
 
-- Model version: `linear-ms3-labels-v0.2-ddf24139ee`
-- Catalog version: `ms4-sha256-fb5ee6d6b8a8bf4f`
-- Model file SHA-256: `20a0a97fbdaf87dd35b84061b2515303bd6b6531f7baee1eb872d7e6d75bce30`
+## Only validated models are deployed (MS5)
 
-This is the MS3 model (`linear-ms3-labels-v0.2-641ab3db15`, catalog `catalog-sha256-875a4d311718`)
-retrained on the MS4 catalog, with identical test metrics and identical served results. The Cloud
-Run service deployed in MS3 keeps running the MS3 model until it is redeployed.
+`artifacts/validation.json` is the model's validation record: every check of the
+[validation gate](../../docs/ms5/ml-workflow.md#the-validation-gate-metrics-and-thresholds), its
+measured value and threshold, the SHA-256 of `ranker.json` and of the thresholds file, and a link
+to the run evidence under `docs/ms5/training/runs/`. Neither file is edited by hand: both are written
+by `wayfind_training.promote`, which refuses a model that failed the gate.
 
-See the [MS4 catalog switch](../../docs/ms4/inference-architecture.md#versions-that-must-match),
+Before deploying, run the deploy gate (standard library only, no setup):
+
+```sh
+python3 src/model-training/wayfind_training/deploy_gate.py
+```
+
+It fails if the record is missing or failed, belongs to a different `ranker.json`, was made under
+different thresholds, or if the model was trained on a different catalog than the one in the repo.
+The `Model deploy gate` workflow runs it on every pull request and push.
+
+## Current model
+
+The model version, metrics and evidence path are in `artifacts/validation.json`.
+At the time of writing it is `linear-ms3-labels-v0.2-ddf24139ee` (catalog `ms4-sha256-fb5ee6d6b8a8bf4f`):
+the MS3 model (`linear-ms3-labels-v0.2-641ab3db15`, catalog `catalog-sha256-875a4d311718`) retrained
+on the MS4 catalog, with identical test metrics and identical served results.
+
+See the [MS5 ML workflow](../../docs/ms5/ml-workflow.md), the
+[MS4 catalog switch](../../docs/ms4/inference-architecture.md#versions-that-must-match),
 the [MS3 evaluation](../../docs/ms3/training/README.md) and the
 [deployment instructions](../deployment/README.md).

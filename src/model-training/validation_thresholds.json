@@ -1,0 +1,30 @@
+{
+  "version": "ms5-gate-v1",
+  "k": 5,
+  "data": {
+    "min_test_queries": 20,
+    "min_test_groups": 5,
+    "min_label_coverage": 0.6
+  },
+  "test_floor": {
+    "ndcg@5": 0.55,
+    "hit@5": 0.75,
+    "mrr": 0.65
+  },
+  "test_max_drop_vs_baseline": {
+    "ndcg@5": 0.05
+  },
+  "crossval_min_gain_vs_baseline": {
+    "ndcg@5": 0.01
+  },
+  "max_drop_vs_deployed": {
+    "ndcg@5": 0.01
+  },
+  "notes": {
+    "data": "A test split this small cannot support a decision: at least 20 held-out queries from 5 scenario groups, and the retriever must surface at least 60% of the judged-relevant courses in its top 20 (otherwise labels and catalog IDs no longer line up).",
+    "test_floor": "Absolute quality on the held-out test split. Set below the MS3/MS4 model (0.608 / 0.818 / 0.773) so that only a clearly broken model fails, not normal noise on 22 queries.",
+    "test_max_drop_vs_baseline": "Non-inferiority: the ranker may trail the plain embedding ranking on test by at most 0.05 nDCG@5. The 22-query test split has a 95% interval of about [-0.09, +0.01], so it cannot show a gain; the cross-validation rule does that.",
+    "crossval_min_gain_vs_baseline": "The ranker must beat the embedding ranking by at least 0.01 nDCG@5 in grouped cross-validation (about 90 queries, 31 groups). A model that adds nothing over retrieval is not worth deploying.",
+    "max_drop_vs_deployed": "Champion check: on the candidate's test split the candidate may not trail the currently deployed model by more than 0.01 nDCG@5."
+  }
+}
