@@ -1,0 +1,12 @@
+Sun Dec 13 11:05:16 PM UTC 2026
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    3/3     3            3           12m
+web    1/1     1            1           12m
+NAME                   READY   STATUS    RESTARTS   AGE
+api-66ddb57f67-jkvqm   1/1     Running   0          2m36s
+api-66ddb57f67-n62vs   1/1     Running   0          12m
+api-66ddb57f67-xrp8h   1/1     Running   0          2m36s
+web-678cdf6bd4-hkgqv   1/1     Running   0          12m
+NAME   TYPE           CLUSTER-IP       EXTERNAL-IP    PORT(S)        AGE
+api    ClusterIP      34.118.225.216   <none>         8080/TCP       12m
+web    LoadBalancer   34.118.239.253   34.66.36.194   80:32570/TCP   12m

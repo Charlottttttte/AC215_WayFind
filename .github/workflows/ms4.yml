@@ -19,7 +19,7 @@ jobs:
       - name: Run api checks
         run: |
           cd src/api-service
-          uv run --frozen pytest --cov=wayfind_retrieval --cov=api --cov-report=term-missing --cov-report=xml:../../reports/coverage.xml --cov-fail-under=50 --junitxml=../../reports/api.xml 2>&1 | tee ../../reports/pytest.log
+          uv run --frozen pytest --cov=wayfind_retrieval --cov=api --cov-report=term-missing --cov-report=xml:../../reports/coverage.xml --cov-fail-under=70 --junitxml=../../reports/api.xml 2>&1 | tee ../../reports/pytest.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -155,3 +155,19 @@ jobs:
             reports/
             src/frontend-app/test-results/
             src/frontend-app/playwright-report/
+  ms5-extra-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - name: Test ML workflow compilation offline
+        working-directory: src/ml-workflow
+        run: uv run --frozen pytest
+      - name: Test deployment checks without cloud credentials
+        run: uv run --project src/ml-workflow --frozen python -m pytest -q src/deployment/tests
+      - name: Check public and internal service routing
+        run: python ms5/test_render.py

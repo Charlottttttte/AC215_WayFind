@@ -1,0 +1,1 @@
+kubectl -n wayfind scale deployment/api --replicas=3
