@@ -1,0 +1,207 @@
+{
+  "thresholds_version": "ms5-gate-v1",
+  "thresholds_sha256": "81ae846f2f423b89a6bf3e5e12619f0de6bdeac7b5a0c06d2ec26dcf806081cc",
+  "model_sha256": "7d8371da841f04b19128f839b9b234c5610978357a26ac5f162946e8787a7158",
+  "validated_at": "2026-12-13T20:20:43+00:00",
+  "passed": true,
+  "model_version": "linear-ms3-labels-v0.2-641ab3db15",
+  "label_dataset_version": "ms3-labels-v0.2",
+  "course_dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+  "course_dataset_sha256": "db7ee290bdcb3150c28082a91e25ac6dc729535bb831e6b2c440194f92428565",
+  "test_split_sha256": "2131c75519163bd7bda037c832b3abd094e4137d8146437d47eda9a1df4c9627",
+  "code": {
+    "commit": "937e92af25fd00a75482dac728da022b7e69eefa",
+    "dirty": false
+  },
+  "selected": {
+    "feature_set": "base",
+    "l2": 0.01,
+    "unjudged_weight": 0.25
+  },
+  "metrics": {
+    "test": {
+      "baseline": {
+        "hit@5": 0.9091,
+        "mrr": 0.8333,
+        "ndcg@5": 0.6376
+      },
+      "ranker": {
+        "hit@5": 0.8182,
+        "mrr": 0.7727,
+        "ndcg@5": 0.6081
+      },
+      "delta": {
+        "hit@5": -0.0909,
+        "mrr": -0.0606,
+        "ndcg@5": -0.0295
+      }
+    },
+    "crossval": {
+      "queries": 90,
+      "groups": 31,
+      "baseline": {
+        "hit@5": 0.9778,
+        "mrr": 0.9022,
+        "ndcg@5": 0.6279
+      },
+      "ranker": {
+        "hit@5": 0.9889,
+        "mrr": 0.9435,
+        "ndcg@5": 0.6807
+      },
+      "delta": {
+        "hit@5": 0.0111,
+        "mrr": 0.0413,
+        "ndcg@5": 0.0528
+      }
+    },
+    "deployed": {
+      "model_version": "linear-ms3-labels-v0.2-ddf24139ee",
+      "ranker": {
+        "hit@5": 0.8182,
+        "mrr": 0.7727,
+        "ndcg@5": 0.6081
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "model_loads",
+      "kind": "integrity",
+      "value": "linear-ms3-labels-v0.2-641ab3db15",
+      "threshold": "loadable artifact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reports_describe_this_model",
+      "kind": "integrity",
+      "value": [
+        "linear-ms3-labels-v0.2-641ab3db15"
+      ],
+      "threshold": "one model_version",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "trained_on_served_catalog",
+      "kind": "integrity",
+      "value": "db7ee290bdcb",
+      "threshold": "db7ee290bdcb",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "test_split_is_models_holdout",
+      "kind": "integrity",
+      "value": "2131c7551916",
+      "threshold": "2131c7551916",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "crossval_uses_selected_settings",
+      "kind": "integrity",
+      "value": {
+        "feature_set": "base",
+        "l2": 0.01,
+        "unjudged_weight": 0.25
+      },
+      "threshold": {
+        "feature_set": "base",
+        "l2": 0.01,
+        "unjudged_weight": 0.25
+      },
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_use_gate_k",
+      "kind": "integrity",
+      "value": 5,
+      "threshold": 5,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "code_committed",
+      "kind": "integrity",
+      "value": "937e92af25fd",
+      "threshold": "clean commit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "enough_test_queries",
+      "kind": "data",
+      "value": 22,
+      "threshold": 20,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "enough_test_groups",
+      "kind": "data",
+      "value": 6,
+      "threshold": 5,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "label_coverage",
+      "kind": "data",
+      "value": 0.7414,
+      "threshold": 0.6,
+      "passed": true,
+      "detail": "share of judged-relevant courses the retriever returns in its top candidates"
+    },
+    {
+      "name": "test_ndcg@5_floor",
+      "kind": "quality",
+      "value": 0.6081,
+      "threshold": 0.55,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "test_hit@5_floor",
+      "kind": "quality",
+      "value": 0.8182,
+      "threshold": 0.75,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "test_mrr_floor",
+      "kind": "quality",
+      "value": 0.7727,
+      "threshold": 0.65,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "test_ndcg@5_vs_embedding_baseline",
+      "kind": "quality",
+      "value": -0.0295,
+      "threshold": -0.05,
+      "passed": true,
+      "detail": "ranker 0.6081 vs baseline 0.6376"
+    },
+    {
+      "name": "crossval_ndcg@5_gain",
+      "kind": "quality",
+      "value": 0.0528,
+      "threshold": 0.01,
+      "passed": true,
+      "detail": "90 held-out queries in 31 groups"
+    },
+    {
+      "name": "test_ndcg@5_vs_deployed",
+      "kind": "quality",
+      "value": 0.0,
+      "threshold": -0.01,
+      "passed": true,
+      "detail": "candidate 0.6081 vs deployed linear-ms3-labels-v0.2-ddf24139ee 0.6081"
+    }
+  ]
+}

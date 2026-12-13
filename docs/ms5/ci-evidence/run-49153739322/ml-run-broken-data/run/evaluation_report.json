@@ -1,0 +1,827 @@
+{
+  "model_version": "linear-broken-demo-d31d52bdc3",
+  "split": "test",
+  "label_dataset_version": "broken-demo",
+  "split_manifest_sha256": "f556a0e0865659a0d2d3576596427959a52c29b1ffec62684130c3765e38b400",
+  "split_files_sha256": {
+    "test": "69a0be524a083d107b20ca5b2fe5eadc9d6e765cc1339a9f901d76d688ebd296",
+    "train": "298ddbe4a716d3ea95e16ff41b5c10d372f03ab937c2333d432cd9347acd826d",
+    "validation": "7fd60775025f3c1f29a167a2db0e10f5d60ac11f65a607934187f83e6c07d2ac"
+  },
+  "course_dataset_version": "ms4-sha256-fb5ee6d6b8a8bf4f",
+  "course_dataset_sha256": "db7ee290bdcb3150c28082a91e25ac6dc729535bb831e6b2c440194f92428565",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "code": {
+    "commit": "937e92af25fd00a75482dac728da022b7e69eefa",
+    "dirty": false
+  },
+  "seed": 215,
+  "k": 5,
+  "candidate_k": 20,
+  "min_score": 0.25,
+  "queries": 22,
+  "baseline": {
+    "hit@5": 0.0,
+    "mrr": 0.0,
+    "ndcg@5": 0.0
+  },
+  "ranker": {
+    "hit@5": 0.0,
+    "mrr": 0.0,
+    "ndcg@5": 0.0
+  },
+  "delta": {
+    "hit@5": 0.0,
+    "mrr": 0.0,
+    "ndcg@5": 0.0
+  },
+  "delta_bootstrap": {
+    "mrr": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "groups": 6,
+      "fraction_of_resamples_ranker_better": 0.0
+    },
+    "ndcg@5": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "groups": 6,
+      "fraction_of_resamples_ranker_better": 0.0
+    }
+  },
+  "label_coverage": {
+    "judged_relevant": 58,
+    "judged_relevant_in_candidates": 0,
+    "fraction": 0.0,
+    "queries_without_relevant_candidate": [
+      "ai-planning-1",
+      "ai-planning-2",
+      "ai-sequential-decisions-1",
+      "ai-sequential-decisions-2",
+      "data-systems-1",
+      "data-systems-2",
+      "distributed-data-1",
+      "distributed-data-2",
+      "fairness-1",
+      "fairness-2",
+      "language-applications-1",
+      "language-applications-2",
+      "language-models-1",
+      "language-models-2",
+      "ml-production-1",
+      "ml-production-2",
+      "privacy-1",
+      "privacy-2",
+      "real-world-ai-1",
+      "real-world-ai-2",
+      "reinforcement-1",
+      "reinforcement-2"
+    ]
+  },
+  "per_query": [
+    {
+      "query_id": "ai-planning-1",
+      "group": "ai-planning",
+      "relevant": [
+        "brown:ECON 2630",
+        "brown:ECON 2960"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 2822R",
+        "brown:DATA 2010",
+        "harvard:COMPSCI 1840",
+        "harvard:COMPSCI 1810"
+      ],
+      "ranker": [
+        "harvard:COMPSCI 2823R",
+        "brown:CSCI 1302",
+        "mit:14.C395",
+        "mit:14.C895",
+        "mit:6.8300"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "ai-planning-2",
+      "group": "ai-planning",
+      "relevant": [
+        "brown:ECON 1512",
+        "brown:ECON 2590"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840",
+        "harvard:COMPSCI 2822R",
+        "mit:14.C896",
+        "mit:14.C396"
+      ],
+      "ranker": [
+        "mit:14.C395",
+        "mit:14.C895",
+        "harvard:COMPSCI 2823R",
+        "harvard:COMPSCI 2822R",
+        "brown:CSCI 1420"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "ai-sequential-decisions-1",
+      "group": "reinforcement",
+      "relevant": [
+        "brown:CSCI 1302",
+        "mit:14.33"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840",
+        "mit:6.7940",
+        "mit:6.5340",
+        "mit:15.C57"
+      ],
+      "ranker": [
+        "harvard:COMPSCI 2822R",
+        "mit:14.163",
+        "brown:ECON 2160",
+        "mit:14.C895",
+        "mit:14.C395"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "ai-sequential-decisions-2",
+      "group": "reinforcement",
+      "relevant": [
+        "brown:ECON 2370",
+        "mit:15.426"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840",
+        "harvard:COMPSCI 2822R",
+        "brown:ECON 2090",
+        "mit:14.C895"
+      ],
+      "ranker": [
+        "mit:14.C395",
+        "mit:14.C895",
+        "mit:14.163",
+        "brown:DATA 2010",
+        "mit:6.7900"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "data-systems-1",
+      "group": "data-systems",
+      "relevant": [
+        "brown:ECON 1545",
+        "brown:ECON 1590",
+        "mit:15.457"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1650",
+        "brown:DATA 1050",
+        "mit:6.5230",
+        "mit:15.458",
+        "mit:6.5080"
+      ],
+      "ranker": [
+        "harvard:COMPSCI 1710",
+        "brown:DATA 1500",
+        "brown:DATA 2010",
+        "brown:DATA 2050",
+        "mit:15.458"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "data-systems-2",
+      "group": "data-systems",
+      "relevant": [
+        "brown:ECON 2320",
+        "brown:ECON 2970",
+        "mit:14.271"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1650",
+        "brown:DATA 1050",
+        "mit:6.5230",
+        "mit:15.458",
+        "brown:DATA 2050"
+      ],
+      "ranker": [
+        "brown:DATA 2060",
+        "brown:DATA 2980",
+        "mit:15.458",
+        "brown:DATA 2010",
+        "brown:DATA 2050"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "distributed-data-1",
+      "group": "data-systems",
+      "relevant": [
+        "harvard:COMPSCI 1870",
+        "harvard:COMPSCI 2821R",
+        "mit:14.472"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "brown:DATA 1050",
+        "harvard:COMPSCI 1650",
+        "brown:ECON 1660",
+        "brown:ECON 1000",
+        "brown:ECON 0180A"
+      ],
+      "ranker": [
+        "brown:CSCI 1420",
+        "brown:DATA 2050",
+        "mit:15.458",
+        "harvard:APCOMP 221",
+        "brown:CSCI 1302"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "distributed-data-2",
+      "group": "data-systems",
+      "relevant": [
+        "brown:ECON 0510",
+        "brown:ECON 1555",
+        "brown:ECON 2970"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1650",
+        "brown:DATA 1050",
+        "harvard:APCOMP 209A",
+        "brown:DATA 2050",
+        "brown:DATA 2060"
+      ],
+      "ranker": [
+        "mit:15.458",
+        "brown:CSCI 1420",
+        "brown:CSCI 1302",
+        "brown:DATA 2010",
+        "brown:DATA 2060"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "fairness-1",
+      "group": "fairness",
+      "relevant": [
+        "brown:ECON 1200",
+        "brown:ECON 1225",
+        "brown:ECON 2060",
+        "brown:ECON 2070"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:APCOMP 221",
+        "brown:CSCI 1491",
+        "brown:DATA 2050",
+        "brown:DATA 1250",
+        "brown:STAT 2550"
+      ],
+      "ranker": [
+        "brown:STAT 2590",
+        "brown:STAT 2517",
+        "brown:DATA 2980",
+        "brown:DATA 1050",
+        "mit:6.3732"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "fairness-2",
+      "group": "fairness",
+      "relevant": [
+        "brown:ECON 1090",
+        "brown:ECON 2370",
+        "mit:14.773",
+        "mit:15.724"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "brown:DATA 2050",
+        "harvard:APCOMP 221",
+        "brown:ECON 0180A",
+        "brown:ECON 1000",
+        "harvard:COMPSCI 1650"
+      ],
+      "ranker": [
+        "mit:15.499",
+        "mit:6.3732",
+        "brown:ECON 1629",
+        "brown:DATA 2980",
+        "mit:14.131"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "language-applications-1",
+      "group": "language-models",
+      "relevant": [
+        "brown:ECON 1690",
+        "brown:STAT 1560",
+        "mit:14.390"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1870",
+        "mit:6.8610",
+        "harvard:APCOMP 215",
+        "harvard:COMPSCI 2821R",
+        "harvard:COMPSCI 2822R"
+      ],
+      "ranker": [
+        "harvard:APCOMP 215",
+        "mit:14.THU",
+        "harvard:COMPSCI 2821R",
+        "harvard:COMPSCI 2822R",
+        "harvard:APMTH 215"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "language-applications-2",
+      "group": "language-models",
+      "relevant": [
+        "brown:ECON 1430",
+        "mit:14.199",
+        "mit:14.33"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1870",
+        "brown:ECON 2460",
+        "mit:6.8610",
+        "brown:DATA 2060",
+        "harvard:APCOMP 299R"
+      ],
+      "ranker": [
+        "brown:DATA 2010",
+        "mit:15.004",
+        "brown:ECON 1680",
+        "mit:6.8610",
+        "harvard:COMPSCI 2822R"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "language-models-1",
+      "group": "language-models",
+      "relevant": [
+        "brown:ECON 1511",
+        "brown:ECON 2360",
+        "mit:15.458"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1870",
+        "mit:6.8610",
+        "brown:DATA 2010",
+        "brown:DATA 2060",
+        "brown:DATA 1030"
+      ],
+      "ranker": [
+        "harvard:COMPSCI 1810",
+        "harvard:COMPSCI 1520",
+        "brown:DATA 2010",
+        "mit:15.004",
+        "brown:DATA 1030"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "language-models-2",
+      "group": "language-models",
+      "relevant": [
+        "brown:ECON 1210",
+        "brown:ECON 2380",
+        "harvard:APMTH 205"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1870",
+        "brown:ECON 2460",
+        "brown:DATA 2060",
+        "harvard:APCOMP 297R",
+        "harvard:APCOMP 299R"
+      ],
+      "ranker": [
+        "harvard:COMPSCI 1520",
+        "harvard:APCOMP 215",
+        "brown:DATA 2050",
+        "mit:6.8610",
+        "brown:DATA 2010"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "ml-production-1",
+      "group": "ml-production",
+      "relevant": [
+        "brown:ECON 1620",
+        "mit:15.465"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "brown:DATA 2060",
+        "harvard:COMPSCI 1810",
+        "harvard:APCOMP 215",
+        "brown:CSCI 1420",
+        "mit:6.7900"
+      ],
+      "ranker": [
+        "brown:DATA 2010",
+        "mit:15.C51",
+        "mit:15.C01",
+        "brown:DATA 1030",
+        "mit:14.C895"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "ml-production-2",
+      "group": "ml-production",
+      "relevant": [
+        "brown:ECON 2180",
+        "mit:14.44"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 2822R",
+        "mit:14.C896",
+        "mit:14.C396",
+        "harvard:COMPSCI 2823R"
+      ],
+      "ranker": [
+        "brown:CSCI 1302",
+        "brown:ECON 2020",
+        "brown:CSCI 1420",
+        "mit:6.7900",
+        "harvard:COMPSCI 1840"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "privacy-1",
+      "group": "fairness",
+      "relevant": [
+        "mit:14.13",
+        "mit:14.27"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:APCOMP 221",
+        "harvard:COMPSCI 1650",
+        "brown:ECON 0180D",
+        "brown:CSCI 1420",
+        "brown:DATA 2050"
+      ],
+      "ranker": [
+        "brown:STAT 2590",
+        "mit:6.5620",
+        "mit:6.3732",
+        "mit:15.458",
+        "brown:CSCI 1491"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "privacy-2",
+      "group": "fairness",
+      "relevant": [
+        "brown:ECON 0300",
+        "mit:6.THM"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "brown:DATA 2050",
+        "harvard:APCOMP 221",
+        "harvard:APCOMP 209A",
+        "mit:6.3732",
+        "brown:DATA 1030"
+      ],
+      "ranker": [
+        "brown:DATA 2980",
+        "mit:15.458",
+        "harvard:ECON 2110",
+        "brown:CSCI 1491",
+        "brown:DATA 2050"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "real-world-ai-1",
+      "group": "ml-production",
+      "relevant": [
+        "mit:14.150",
+        "mit:6.9830"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 2822R",
+        "harvard:APCOMP 215",
+        "harvard:COMPSCI 1820",
+        "mit:14.C896",
+        "mit:14.C396"
+      ],
+      "ranker": [
+        "brown:CSCI 1302",
+        "harvard:COMPSCI 1820",
+        "harvard:COMPSCI 1840",
+        "mit:14.388",
+        "brown:CSCI 1420"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "real-world-ai-2",
+      "group": "ml-production",
+      "relevant": [
+        "brown:ECON 2060",
+        "brown:ECON 2180"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1820",
+        "mit:14.C396",
+        "harvard:COMPSCI 2822R",
+        "mit:14.C896",
+        "harvard:COMPSCI 2823R"
+      ],
+      "ranker": [
+        "brown:CSCI 1302",
+        "mit:14.C395",
+        "mit:14.C895",
+        "harvard:COMPSCI 1840",
+        "harvard:COMPSCI 1820"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "reinforcement-1",
+      "group": "reinforcement",
+      "relevant": [
+        "harvard:APMTH 120",
+        "mit:14.03",
+        "mit:15.426"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1840",
+        "harvard:COMPSCI 1820",
+        "mit:6.7940",
+        "harvard:COMPSCI 2822R",
+        "mit:6.7900"
+      ],
+      "ranker": [
+        "mit:14.C395",
+        "mit:14.C895",
+        "brown:DATA 2010",
+        "mit:14.388",
+        "harvard:COMPSCI 2822R"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "reinforcement-2",
+      "group": "reinforcement",
+      "relevant": [
+        "mit:14.124",
+        "mit:14.147",
+        "mit:15.473"
+      ],
+      "relevant_in_candidates": 0,
+      "baseline": [
+        "harvard:COMPSCI 1840",
+        "mit:14.164",
+        "brown:ECON 2190E",
+        "brown:ECON 2530",
+        "mit:14.13"
+      ],
+      "ranker": [
+        "harvard:COMPSCI 2822R",
+        "brown:ECON 2190E",
+        "mit:14.131",
+        "mit:14.13",
+        "mit:14.160"
+      ],
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    }
+  ]
+}
