@@ -142,6 +142,7 @@ jobs:
           curl --retry 20 --retry-delay 3 --retry-all-errors -fsS http://127.0.0.1:8080/health
           cd src/frontend-app
           E2E_APP_URL=http://127.0.0.1:8080 npm run test:e2e:live
+          E2E_APP_URL=http://127.0.0.1:8080 E2E_JUNIT_FILE=test-results/hosted-results.xml npm run test:e2e:hosted -- --output test-results/hosted
       - if: always()
         run: |
           docker compose -f src/docker-compose.yml ps -a > reports/containers.txt
@@ -178,6 +179,11 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    outputs:
+      app_url: ${{ steps.release.outputs.app_url }}
+      model_version: ${{ steps.identity.outputs.model_version }}
+      dataset_version: ${{ steps.identity.outputs.dataset_version }}
+      artifact_sha256: ${{ steps.identity.outputs.artifact_sha256 }}
     concurrency:
       group: wayfind-ms5-live
       cancel-in-progress: false
@@ -204,6 +210,39 @@ jobs:
         with:
           install_components: gke-gcloud-auth-plugin,kubectl
       - name: Publish, update existing deployments and test live search
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ms5/release.sh
+      - name: Record the released model identity for browser verification
+        id: identity
+        if: steps.release.outputs.app_url != ''
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          raw = Path('src/model-deploy/artifacts/ranker.json').read_bytes()
+          artifact = json.loads(raw)
+          values = {
+              'model_version': artifact['model_version'],
+              'dataset_version': artifact['metadata']['course_dataset_version'],
+              'artifact_sha256': hashlib.sha256(raw).hexdigest(),
+          }
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              for key, value in values.items():
+                  if not isinstance(value, str) or not value or '\n' in value or '\r' in value:
+                      raise ValueError('Invalid release identity: ' + key)
+                  print(f'{key}={value}', file=output)
+          PY
+
+  verify-ms5-app:
+    name: Verify the deployed application
+    needs: deploy-ms5
+    if: needs.deploy-ms5.outputs.app_url != ''
+    uses: ./.github/workflows/ms5-app-verification.yml
+    with:
+      app_url: ${{ needs.deploy-ms5.outputs.app_url }}
+      model_version: ${{ needs.deploy-ms5.outputs.model_version }}
+      dataset_version: ${{ needs.deploy-ms5.outputs.dataset_version }}
+      artifact_sha256: ${{ needs.deploy-ms5.outputs.artifact_sha256 }}
+      allow_http: true

@@ -1,6 +1,6 @@
-# MS4 local API and frontend contract
+# WayFind API and frontend contract
 
-Owner: Akshaya. This contract describes the current local application. Earlier
+Owner: Akshaya. This contract describes the local/deployable application. Earlier
 MS2/MS3 screenshots and reports are historical. The [MS4 integration record](../../docs/ms4/api-frontend-integration.md)
 contains the runtime diagram, current verification and demo.
 
@@ -10,6 +10,9 @@ contains the runtime diagram, current verification and demo.
 | --- | --- | --- |
 | `GET /` | Frontend/proxy, default localhost:8080 | Course search interface |
 | `GET /health` | Frontend/proxy | Confirms the frontend process serves requests; does not prove API readiness |
+| `GET /healthz` | Frontend/proxy | Frontend process liveness alias |
+| `GET /readyz` | Frontend/proxy | 200 only when the configured backend reports a populated index and a ready/disabled ranker; otherwise 503 |
+| `GET /api/status` | Frontend/proxy | Allowlisted backend release metadata; 503 if backend readiness cannot be established |
 | `POST /api/search` | Browser to frontend, then configured `SEARCH_API_URL` | Same-origin course search |
 | `POST /api/search` | FastAPI, default localhost:8000 | Validated retrieval and ranking |
 | `GET /api/status` | FastAPI | Index, model and dataset readiness/version metadata |
@@ -20,6 +23,17 @@ contains the runtime diagram, current verification and demo.
 Backend `/search` and `/health`, and proxy `/search`, remain compatibility aliases.
 The frontend does not forward arbitrary API paths, browser credentials or URLs.
 The browser never needs a Docker service hostname or cloud credential.
+
+For deployment, `SEARCH_API_URL` is the full internal backend search URL.
+`SEARCH_STATUS_URL` defaults to `/api/status` on that URL's origin and can be
+overridden for another ingress path. Both are operator configuration only and
+reject embedded credentials, query strings and fragments. GET query parameters
+cannot override the upstream. Status calls use a two-second timeout and a 16 KiB
+response limit. Public status omits unknown fields and raw upstream errors.
+Readiness failures use 503 with `code: BACKEND_NOT_READY`. Frontend liveness
+continues to return 200 during backend outages, avoiding needless frontend
+restarts. Readiness is a backend health check, not a model-quality release gate;
+the MS5 hosted tests additionally require an active ranker and release identity.
 
 ## Search request
 
@@ -117,9 +131,11 @@ is explicit and labeled; a live failure never enables it. Text uses `textContent
 Evidence links accept HTTP(S) without embedded credentials. This checks URL
 format, not the truth of an approval or a source.
 
-## Pinned handoff
+## Current checked-in model handoff
 
 Current model: `linear-ms3-labels-v0.2-ddf24139ee`; dataset: `ms4-sha256-fb5ee6d6b8a8bf4f`.
 The model artifact's compatibility block and `/api/status` are the authority for
 runtime identity. The [module testing guide](../../docs/ms4/frontend-api-testing.md)
 provides validation and browser commands for CI.
+The [MS5 handoff](../../docs/ms5/frontend-api-integration.md) describes hosted
+tests, release-specific identity checks and remaining public deployment evidence.

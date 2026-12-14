@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-12-13T03:14:23.226773+00:00",
+  "environment": "local only; public MS5 URL not supplied",
+  "source_base_commit": "a582ef8597ee2ed4646bdeab479f3a37d79dbabb",
+  "javascript_unit_tests": 28,
+  "proxy_http_tests": 14,
+  "fixture_browser_journeys": 13,
+  "api_tests": 203,
+  "deselected_slow_regression_tests": 1,
+  "api_coverage_percent": 95.95782073813709,
+  "api_coverage_threshold_checked": 70,
+  "new_release_browser_tests": 3,
+  "source_files_compared": 68,
+  "api_image_runtime_files_compared": 17,
+  "source_mismatches": 0,
+  "public_deployment_verified": false,
+  "github_workflow_executed": false,
+  "changes_published": false,
+  "frontend_container_build": "passed",
+  "container_api_and_desktop_tests": 2,
+  "component_compose_status_override": "passed"
+}

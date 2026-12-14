@@ -1,0 +1,40 @@
+
+> wayfind-frontend@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ approval remains unknown for legacy, malformed and unsupported decisions (1.465583ms)
+✔ verified decisions retain provenance and always require advisor confirmation (0.38925ms)
+✔ fixture decisions and preview records cannot look like real approvals (0.071375ms)
+✔ aliases require matching canonical identity and safe provenance (0.380791ms)
+✔ offering and historical syllabus evidence survives normalization and saving (0.139333ms)
+✔ combined profile length is validated before sending a request (0.225333ms)
+✔ an invalid course result fails the response instead of becoming a partial success (0.094334ms)
+✔ validation and unreadable-response errors keep a safe diagnostic request ID (0.304ms)
+✔ timeout aborts the request and network failures produce a usable message (6.127416ms)
+✔ economics profile searches the stated interests by default through the API (1.565583ms)
+✔ profile context is included only when explicitly selected (0.074667ms)
+✔ an undecided or unknown direction never silently adds an ML career goal (0.080375ms)
+✔ selected and custom directions are explicit query context, not filters (0.08025ms)
+✔ native model_version reaches the UI and saved provenance through /api/search (0.181334ms)
+✔ saving and unsaving the same course does not duplicate it or mutate prior state (0.041125ms)
+✔ model provenance stays with a saved course across later searches (0.060375ms)
+✔ response metadata distinguishes a ranker, baseline, and legacy API (0.056375ms)
+✔ model failure produces an explicit error instead of preview results (0.158875ms)
+✔ synthetic and live courses with the same ID remain separately labeled (0.088084ms)
+✔ saving a second course preserves the first source record and dataset version (0.050625ms)
+✔ optional catalog category is preserved without accepting unsafe source links (0.077125ms)
+✔ expanded economics results retain institution identity and source/model provenance (0.148042ms)
+✔ shortlist distinguishes identical catalog codes at different institutions (0.076459ms)
+✔ finance and econometrics directions enter the query only with profile context (0.050042ms)
+✔ cards and shortlist labels show catalog code and institution, including missing metadata (0.038916ms)
+✔ student notices explain unavailable details without leaking identifier flags or changing API metadata (0.136917ms)
+✔ catalog-code identity alone is not a student warning (0.039209ms)
+✔ notices distinguish scheduling gaps, section differences and other unresolved details (0.036583ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.513583

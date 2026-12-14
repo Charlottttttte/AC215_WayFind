@@ -70,3 +70,4 @@ print("LIVE SEARCH PASSED", x.get("model_version"))
 PY
 trap - EXIT
 echo "Deployed $GITHUB_SHA to http://$ip" | tee -a "$GITHUB_STEP_SUMMARY"
+printf 'app_url=http://%s\n' "$ip" >> "$GITHUB_OUTPUT"

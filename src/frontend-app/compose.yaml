@@ -6,5 +6,6 @@ services:
       - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
     environment:
       SEARCH_API_URL: ${SEARCH_API_URL:-http://host.docker.internal:8000/api/search}
+      SEARCH_STATUS_URL: ${SEARCH_STATUS_URL:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"

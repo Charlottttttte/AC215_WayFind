@@ -1,0 +1,14 @@
+
+> wayfind-frontend@0.1.0 test:e2e:hosted
+> playwright test --project=hosted-chromium
+
+
+Running 3 tests using 1 worker
+
+(node:83931) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [hosted-chromium] › tests/e2e/hosted.spec.mjs:38:1 › exposed API is ready, validates inputs and serves the active release (177ms)
+  ✓  2 [hosted-chromium] › tests/e2e/hosted.spec.mjs:75:3 › desktop: live profile → sourced cards → shortlist → retry (6.0s)
+  ✓  3 [hosted-chromium] › tests/e2e/hosted.spec.mjs:75:3 › mobile: live profile → sourced cards → shortlist → retry (5.9s)
+
+  3 passed (12.7s)

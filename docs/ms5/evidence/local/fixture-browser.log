@@ -1,0 +1,142 @@
+
+> wayfind-frontend@0.1.0 test:e2e
+> playwright test --project=fixture-chromium
+
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:47] "GET /health HTTP/1.1" 200 -
+
+Running 13 tests using 1 worker
+
+(node:83462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "POST /api/search HTTP/1.1" 200 -
+  ✓   1 [fixture-chromium] › tests/e2e/journey.spec.mjs:19:1 › profile submits through the real proxy/API and supporting sources open (928ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:48] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "POST /api/search HTTP/1.1" 200 -
+  ✓   2 [fixture-chromium] › tests/e2e/journey.spec.mjs:40:1 › interests-only is the default despite optional profile fields (534ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:49] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "POST /api/search HTTP/1.1" 200 -
+  ✓   3 [fixture-chromium] › tests/e2e/journey.spec.mjs:48:1 › loading is visible and prevents duplicate submissions (1.3s)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:50] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "POST /api/search HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "POST /api/search HTTP/1.1" 200 -
+  ✓   4 [fixture-chromium] › tests/e2e/journey.spec.mjs:63:1 › empty result clears old cards, keeps the shortlist and offers an edit action (652ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "POST /api/search HTTP/1.1" 200 -
+[WebServer] {"event": "search_failed", "request_id": "93f93391ccc445c49e70e5b73ad73449", "dataset_version": "synthetic-browser-fixture-v1", "ranker_version": null, "model_version": null, "ranker_artifact_sha256": null, "query_chars": 9, "top_k": 5, "code": "RETRIEVAL_FAILED", "error_type": "RuntimeError"}
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "POST /api/search HTTP/1.1" 503 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:51] "POST /api/search HTTP/1.1" 200 -
+  ✓   5 [fixture-chromium] › tests/e2e/journey.spec.mjs:74:1 › an upstream failure is visible and retry preserves the exact request and shortlist (670ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:52] "POST /api/search HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "POST /api/search HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /shortlist.mjs HTTP/1.1" 200 -
+  ✓   6 [fixture-chromium] › tests/e2e/journey.spec.mjs:90:1 › course identity and original evidence survive another search; refresh clears the session (1.6s)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:53] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "POST /api/search HTTP/1.1" 200 -
+  ✓   7 [fixture-chromium] › tests/e2e/journey.spec.mjs:106:1 › unverified approval, missing schedule and historical syllabus remain explicit (566ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "POST /api/search HTTP/1.1" 200 -
+  ✓   8 [fixture-chromium] › tests/e2e/journey.spec.mjs:119:1 › synthetic approvals are labeled and syllabus/alias evidence is inspectable (569ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:54] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "POST /api/search HTTP/1.1" 200 -
+  ✓   9 [fixture-chromium] › tests/e2e/journey.spec.mjs:131:1 › verified-format decisions display their source without implying degree approval (mock response) (582ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "POST /api/search HTTP/1.1" 200 -
+  ✓  10 [fixture-chromium] › tests/e2e/journey.spec.mjs:146:1 › blank interests do not send a request or retain stale results (565ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:55] "GET /metadata.mjs HTTP/1.1" 200 -
+  ✓  11 [fixture-chromium] › tests/e2e/journey.spec.mjs:157:1 › model failure and malformed data never become preview results (mock responses) (579ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "POST /api/search HTTP/1.1" 422 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "POST /api/search HTTP/1.1" 422 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "POST /api/search HTTP/1.1" 422 -
+  ✓  12 [fixture-chromium] › tests/e2e/journey.spec.mjs:169:1 › proxy validates unsupported fields and preserves request IDs (95ms)
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /mock.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /api.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:56] "GET /shortlist.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [12/Dec/2026 22:06:57] "POST /api/search HTTP/1.1" 200 -
+  ✓  13 [fixture-chromium] › tests/e2e/journey.spec.mjs:177:1 › a narrow viewport remains usable (521ms)
+
+  13 passed (12.7s)
