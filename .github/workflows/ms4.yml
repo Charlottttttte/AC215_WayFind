@@ -173,9 +173,12 @@ jobs:
       - name: Check public and internal service routing
         run: python ms5/test_render.py
 
+  model-gate:
+    uses: ./.github/workflows/model-gate.yml
+
   deploy-ms5:
     name: Deploy WayFind to GKE
-    needs: [api, data, training, regression, frontend, compose, ms5-extra-tests]
+    needs: [api, data, training, regression, frontend, compose, ms5-extra-tests, model-gate]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 50
