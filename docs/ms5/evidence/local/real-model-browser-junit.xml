@@ -1,0 +1,31 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="12.738916999999999">
+<testsuite name="hosted.spec.mjs" timestamp="2026-12-13T03:08:48.493Z" hostname="hosted-chromium" tests="3" failures="0" skipped="0" time="12.075" errors="0">
+<testcase name="exposed API is ready, validates inputs and serves the active release" classname="hosted.spec.mjs" time="0.177">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|hosted-exposed-API-is-read-9edc7-d-serves-the-active-release-hosted-chromium/attachments/deployment-release-and-response-e660a4284ba61061ae8f50f1705fdcb2205dc9fc.json]]
+
+[[ATTACHMENT|hosted-exposed-API-is-read-9edc7-d-serves-the-active-release-hosted-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="desktop: live profile → sourced cards → shortlist → retry" classname="hosted.spec.mjs" time="6.013">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|hosted-desktop-live-profil-7300a-d-cards-→-shortlist-→-retry-hosted-chromium/video.webm]]
+
+[[ATTACHMENT|hosted-desktop-live-profil-7300a-d-cards-→-shortlist-→-retry-hosted-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="mobile: live profile → sourced cards → shortlist → retry" classname="hosted.spec.mjs" time="5.885">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|hosted-mobile-live-profile-ff72b-d-cards-→-shortlist-→-retry-hosted-chromium/video.webm]]
+
+[[ATTACHMENT|hosted-mobile-live-profile-ff72b-d-cards-→-shortlist-→-retry-hosted-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

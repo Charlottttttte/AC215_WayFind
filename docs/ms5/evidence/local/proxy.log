@@ -1,0 +1,48 @@
+127.0.0.1 - - [12/Dec/2026 22:08:24] "POST /api/search HTTP/1.1" 502 -
+127.0.0.1 - - [12/Dec/2026 22:08:24] "POST /api/search HTTP/1.1" 502 -
+127.0.0.1 - - [12/Dec/2026 22:08:24] "POST /api/search HTTP/1.1" 502 -
+127.0.0.1 - - [12/Dec/2026 22:08:24] "POST /api/search HTTP/1.1" 502 -
+.127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /api/status HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:25] "GET /api/status HTTP/1.1" 503 -
+..127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+127.0.0.1 - - [12/Dec/2026 22:08:27] "POST /api/search HTTP/1.1" 422 -
+.127.0.0.1 - - [12/Dec/2026 22:08:28] "POST /api/search HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:28] "POST /api/search HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:28] "POST /api/search HTTP/1.1" 502 -
+.127.0.0.1 - - [12/Dec/2026 22:08:29] "GET /api/status?url=https://example.invalid HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 22:08:30] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 22:08:30] "GET /metadata.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 22:08:30] "GET /server.py HTTP/1.1" 404 -
+127.0.0.1 - - [12/Dec/2026 22:08:30] "GET /.env HTTP/1.1" 404 -
+127.0.0.1 - - [12/Dec/2026 22:08:30] "GET /tests/test_proxy.py HTTP/1.1" 404 -
+.127.0.0.1 - - [12/Dec/2026 22:08:31] "GET /api/status HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 22:08:32] "GET /readyz HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 22:08:32] "GET /healthz HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 22:08:32] "GET /readyz HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 22:08:32] "GET /readyz HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 22:08:33] "GET /readyz HTTP/1.1" 503 -
+.127.0.0.1 - - [12/Dec/2026 22:08:34] "POST /api/search HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 22:08:34] "POST /api/search HTTP/1.1" 503 -
+.127.0.0.1 - - [12/Dec/2026 22:08:35] "POST /api/search HTTP/1.1" 422 -
+.127.0.0.1 - - [12/Dec/2026 22:08:36] "POST /api/search HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 22:08:36] "POST /api/search HTTP/1.1" 413 -
+127.0.0.1 - - [12/Dec/2026 22:08:36] "POST /api/search HTTP/1.1" 415 -
+.
+----------------------------------------------------------------------
+Ran 14 tests in 12.627s
+
+OK

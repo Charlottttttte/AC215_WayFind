@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.5, pytest-9.1.1, pluggy-1.6.0
+rootdir: /private/tmp/wayfind-ms5-validation/src/api-service
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.15.1
+collected 204 items / 1 deselected / 203 selected
+
+tests/test_api.py ...................                                    [  9%]
+tests/test_chunking.py .........                                         [ 13%]
+tests/test_cloud.py ...                                                  [ 15%]
+tests/test_course_metadata.py ..........                                 [ 20%]
+tests/test_data.py ........                                              [ 24%]
+tests/test_degree.py ....................                                [ 33%]
+tests/test_duplicates.py ...............                                 [ 41%]
+tests/test_evaluate.py .....                                             [ 43%]
+tests/test_expanded_catalog.py ......                                    [ 46%]
+tests/test_index_search.py ..........                                    [ 51%]
+tests/test_inference_guards.py ..................                        [ 60%]
+tests/test_ranker.py ...............                                     [ 67%]
+tests/test_regression.py .............                                   [ 74%]
+tests/test_request_validation.py ...                                     [ 75%]
+tests/test_reranking_api.py ..........................                   [ 88%]
+tests/test_search_contract.py .............                              [ 95%]
+tests/test_service.py .                                                  [ 95%]
+tests/test_smoke_logs.py ..                                              [ 96%]
+tests/test_trained_serving.py .......                                    [100%]
+
+-------------- generated xml file: /tmp/wayfind-ms5-api-junit.xml --------------
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.12.5-final-0 _______________
+
+Name                                  Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------
+api/__init__.py                           0      0   100%
+api/service.py                            8      8     0%   2-15
+wayfind_retrieval/__init__.py             0      0   100%
+wayfind_retrieval/api.py                162      5    97%   265-270, 274
+wayfind_retrieval/chunking.py            41      0   100%
+wayfind_retrieval/cloud.py               17      4    76%   19-22, 26
+wayfind_retrieval/config.py              28      1    96%   35
+wayfind_retrieval/data.py                94      0   100%
+wayfind_retrieval/degree.py              99      0   100%
+wayfind_retrieval/embeddings.py          35      4    89%   28-30, 33, 56
+wayfind_retrieval/evaluate.py            46      1    98%   91
+wayfind_retrieval/index.py               82      8    90%   150-156, 160
+wayfind_retrieval/metadata.py            59      2    97%   51, 54
+wayfind_retrieval/ranker.py             125      0   100%
+wayfind_retrieval/regression.py         118      7    94%   58, 93-98, 214
+wayfind_retrieval/reranking.py           94      3    97%   118, 121, 123
+wayfind_retrieval/search.py              80      3    96%   94, 116, 135
+wayfind_retrieval/serving_ranker.py      50      0   100%
+-------------------------------------------------------------------
+TOTAL                                  1138     46    96%
+Coverage XML written to file /tmp/wayfind-ms5-api-coverage.xml
+Coverage JSON written to file /tmp/wayfind-ms5-api-coverage.json
+Required test coverage of 70% reached. Total coverage: 95.96%
+====================== 203 passed, 1 deselected in 6.65s =======================

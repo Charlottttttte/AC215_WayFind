@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-12-14T00:33:14.016280+00:00",
+  "app_url": "http://34.66.36.194",
+  "reviewed_main": "fce5b58f3bd0e698f353ce22d4d3ba9a5d493a74",
+  "checks": {
+    "desktop_browser": "passed",
+    "mobile_browser": "passed",
+    "live_search": "passed",
+    "request_id": "passed",
+    "lint": "passed",
+    "healthz": 200,
+    "readyz": 404,
+    "frontend_api_status": 404
+  },
+  "scope": "Two public browser journeys with release identifiers pinned; new readiness API test not run as those routes are not deployed. Browser-only abort simulates client network failure. No deployment or publication performed.",
+  "sha256": {
+    "src/frontend-app/playwright.config.mjs": "fdc5792fa9d26c77af8c043fbf090f48b108d1ef44def99ed69136290d0a7fc2",
+    "src/frontend-app/tests/e2e/hosted.spec.mjs": "821ed0265c54a9917fd15f83eff31e9043f9a86ec52f3e01288ddde763610280",
+    ".github/workflows/ms5-app-verification.yml": "df889ec95dd218ee8929fc2ebb36f9ca60a23e51163e8be104a4affcf0a275c5"
+  },
+  "local_branch_synced_to": "fce5b58f3bd0e698f353ce22d4d3ba9a5d493a74"
+}

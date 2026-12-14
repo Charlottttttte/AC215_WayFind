@@ -1,0 +1,26 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="14.026449000000001">
+<testsuite name="hosted.spec.mjs" timestamp="2026-12-14T00:32:01.463Z" hostname="hosted-chromium" tests="2" failures="0" skipped="0" time="13.255" errors="0">
+<testcase name="desktop: live profile → sourced cards → shortlist → retry" classname="hosted.spec.mjs" time="6.582">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|hosted-desktop-live-profil-7300a-d-cards-→-shortlist-→-retry-hosted-chromium/attachments/desktop-live-response-97d5741a7dfef4519bdd794692049389bc6cdba8.json]]
+
+[[ATTACHMENT|hosted-desktop-live-profil-7300a-d-cards-→-shortlist-→-retry-hosted-chromium/video.webm]]
+
+[[ATTACHMENT|hosted-desktop-live-profil-7300a-d-cards-→-shortlist-→-retry-hosted-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="mobile: live profile → sourced cards → shortlist → retry" classname="hosted.spec.mjs" time="6.673">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|hosted-mobile-live-profile-ff72b-d-cards-→-shortlist-→-retry-hosted-chromium/attachments/mobile-live-response-08f2b48dd0f6be531ebc1c413f2b2410ad5238ba.json]]
+
+[[ATTACHMENT|hosted-mobile-live-profile-ff72b-d-cards-→-shortlist-→-retry-hosted-chromium/video.webm]]
+
+[[ATTACHMENT|hosted-mobile-live-profile-ff72b-d-cards-→-shortlist-→-retry-hosted-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

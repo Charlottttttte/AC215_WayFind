@@ -3,6 +3,7 @@
 docs/ms3/evidence/**/*.log -whitespace linguist-generated=true
 docs/ms3/evidence/**/*.txt -whitespace linguist-generated=true
 docs/ms3/runs/**/deployment.log -whitespace linguist-generated=true
+docs/ms5/evidence/**/*.log -whitespace linguist-generated=true
 
 # Shell launchers must run in Linux even from Windows checkouts.
 *.sh text eol=lf

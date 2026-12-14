@@ -1,0 +1,90 @@
+name: MS5 application verification
+
+# Tavish can call this after a successful rollout; it also supports a manual check.
+# PR tests continue to run in ms4.yml without depending on a shared deployment.
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: Public application origin (no path or credentials)
+        required: true
+        type: string
+      allow_http:
+        description: Allow the team's temporary HTTP showcase URL (generic queries only)
+        required: false
+        type: boolean
+        default: false
+      model_version:
+        description: Expected released model version
+        required: true
+        type: string
+      dataset_version:
+        description: Expected released dataset version
+        required: true
+        type: string
+      artifact_sha256:
+        description: Expected released ranker SHA-256
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      allow_http:
+        required: false
+        type: boolean
+        default: false
+      app_url:
+        required: true
+        type: string
+      model_version:
+        required: true
+        type: string
+      dataset_version:
+        required: true
+        type: string
+      artifact_sha256:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  browser-and-exposed-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/frontend-app
+    env:
+      E2E_APP_URL: ${{ inputs.app_url }}
+      E2E_ALLOW_HTTP: ${{ inputs.allow_http && '1' || '0' }}
+      E2E_EXPECTED_MODEL_VERSION: ${{ inputs.model_version }}
+      E2E_EXPECTED_DATASET_VERSION: ${{ inputs.dataset_version }}
+      E2E_EXPECTED_ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/frontend-app/package-lock.json
+      - name: Require the promoted release identity
+        run: |
+          node --input-type=module <<'JS'
+          for (const key of ['E2E_APP_URL','E2E_EXPECTED_MODEL_VERSION','E2E_EXPECTED_DATASET_VERSION','E2E_EXPECTED_ARTIFACT_SHA256']) {
+            if (!process.env[key]?.trim()) throw new Error(`${key} must be supplied by the release job`);
+          }
+          const protocol = new URL(process.env.E2E_APP_URL).protocol;
+          if (protocol !== 'https:' && !(protocol === 'http:' && process.env.E2E_ALLOW_HTTP === '1')) throw new Error('Public HTTP requires allow_http=true');
+          if (!/^[a-f0-9]{64}$/.test(process.env.E2E_EXPECTED_ARTIFACT_SHA256)) throw new Error('Invalid ranker SHA-256');
+          JS
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e:hosted
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ms5-app-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            src/frontend-app/test-results/
+            src/frontend-app/playwright-report/

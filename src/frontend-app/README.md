@@ -1,4 +1,4 @@
-# WayFind frontend and local API integration (MS4)
+# WayFind frontend and API integration
 
 Owner: Akshaya. A plain HTML/CSS/JavaScript interface and Python standard-library
 proxy connect profile input to course recommendations, original sources and a
@@ -69,3 +69,34 @@ suite separately proves the real model path and saves screenshots/video/trace.
 
 [API contract](API_CONTRACT.md) · [Runtime diagram and evidence](../../docs/ms4/api-frontend-integration.md)
 · [Testing and CI handoff](../../docs/ms4/frontend-api-testing.md)
+
+## MS5 deployment integration
+
+The frontend image also supports a deployed backend. Configure `SEARCH_API_URL`
+with the internal Kubernetes search endpoint; the browser still uses `/api/search`
+on the public app origin. Keep backend credentials out of browser code.
+`SEARCH_STATUS_URL` optionally overrides the backend readiness endpoint (default:
+`/api/status` on the search URL's origin). URLs must be absolute HTTP(S), without
+credentials, query parameters or fragments. Invalid configuration fails startup.
+
+`/healthz` checks frontend process liveness. `/readyz` checks backend/index
+readiness with a two-second upstream timeout; it returns 503 on failure, while
+liveness remains 200. `/api/status` exposes only allowlisted release metadata
+through the frontend. These routes do not establish recommendation quality or
+formal approval.
+
+The [MS5 integration handoff](../../docs/ms5/frontend-api-integration.md) includes
+deployment probes, release checks, evidence collection and CI integration. Once
+the local or public full app is running:
+
+```sh
+E2E_APP_URL=http://127.0.0.1:8080 npm run test:e2e:hosted
+```
+
+For the current HTTP showcase, use `E2E_APP_URL=http://34.66.36.194` and
+`E2E_ALLOW_HTTP=1` with generic queries only. Desktop/mobile public journeys
+passed; the complete suite requires the new readiness routes to be deployed.
+HTTPS origins work without the opt-in. Tests exercise the real API,
+desktop/mobile cards, sources, shortlist and client-side failure/retry. The
+optional expected-version variables pin a release without hard-coding MS4's
+model into future retraining. The new workflow requires all release identifiers.
