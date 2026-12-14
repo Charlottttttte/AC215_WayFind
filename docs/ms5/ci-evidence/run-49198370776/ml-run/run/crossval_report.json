@@ -1,0 +1,1445 @@
+{
+  "label_dataset_version": "ms3-labels-v0.2",
+  "embedding_model": "all-MiniLM-L6-v2 (onnx)",
+  "settings": {
+    "feature_set": "base",
+    "l2": 0.01,
+    "unjudged_weight": 0.25,
+    "k": 5,
+    "candidate_k": 20,
+    "min_score": 0.25,
+    "seed": 215
+  },
+  "train_in_sample": {
+    "baseline": {
+      "hit@5": 0.973,
+      "mrr": 0.9014,
+      "ndcg@5": 0.6184
+    },
+    "ranker": {
+      "hit@5": 0.9865,
+      "mrr": 0.9212,
+      "ndcg@5": 0.6601
+    },
+    "queries": 74,
+    "delta": {
+      "hit@5": 0.0135,
+      "mrr": 0.0198,
+      "ndcg@5": 0.0417
+    },
+    "delta_bootstrap": {
+      "mrr": {
+        "ci95": [
+          -0.023,
+          0.0643
+        ],
+        "groups": 25,
+        "fraction_of_resamples_ranker_better": 0.8065
+      },
+      "ndcg@5": {
+        "ci95": [
+          0.0039,
+          0.0877
+        ],
+        "groups": 25,
+        "fraction_of_resamples_ranker_better": 0.9845
+      }
+    },
+    "per_query_ndcg": {
+      "ranker_better": 28,
+      "ranker_worse": 14,
+      "tied": 32
+    }
+  },
+  "grouped_cv": {
+    "folds": 5,
+    "groups": 31,
+    "baseline": {
+      "hit@5": 0.9778,
+      "mrr": 0.9022,
+      "ndcg@5": 0.6279
+    },
+    "ranker": {
+      "hit@5": 0.9889,
+      "mrr": 0.9435,
+      "ndcg@5": 0.6807
+    },
+    "queries": 90,
+    "delta": {
+      "hit@5": 0.0111,
+      "mrr": 0.0413,
+      "ndcg@5": 0.0528
+    },
+    "delta_bootstrap": {
+      "mrr": {
+        "ci95": [
+          0.0041,
+          0.082
+        ],
+        "groups": 31,
+        "fraction_of_resamples_ranker_better": 0.984
+      },
+      "ndcg@5": {
+        "ci95": [
+          0.0191,
+          0.0936
+        ],
+        "groups": 31,
+        "fraction_of_resamples_ranker_better": 0.999
+      }
+    },
+    "per_query_ndcg": {
+      "ranker_better": 38,
+      "ranker_worse": 15,
+      "tied": 37
+    },
+    "slices": {
+      "finance": {
+        "prefix": "finance-",
+        "groups": 5,
+        "baseline": {
+          "hit@5": 1.0,
+          "mrr": 0.8125,
+          "ndcg@5": 0.6097
+        },
+        "ranker": {
+          "hit@5": 1.0,
+          "mrr": 0.9219,
+          "ndcg@5": 0.7177
+        },
+        "queries": 16,
+        "delta": {
+          "hit@5": 0.0,
+          "mrr": 0.1094,
+          "ndcg@5": 0.108
+        },
+        "delta_bootstrap": {
+          "mrr": {
+            "ci95": [
+              -0.1042,
+              0.2143
+            ],
+            "groups": 5,
+            "fraction_of_resamples_ranker_better": 0.8435
+          },
+          "ndcg@5": {
+            "ci95": [
+              0.0028,
+              0.1865
+            ],
+            "groups": 5,
+            "fraction_of_resamples_ranker_better": 0.9815
+          }
+        },
+        "per_query_ndcg": {
+          "ranker_better": 12,
+          "ranker_worse": 2,
+          "tied": 2
+        }
+      },
+      "not_finance": {
+        "baseline": {
+          "hit@5": 0.973,
+          "mrr": 0.9216,
+          "ndcg@5": 0.6319
+        },
+        "ranker": {
+          "hit@5": 0.9865,
+          "mrr": 0.9482,
+          "ndcg@5": 0.6727
+        },
+        "queries": 74,
+        "delta": {
+          "hit@5": 0.0135,
+          "mrr": 0.0266,
+          "ndcg@5": 0.0408
+        },
+        "delta_bootstrap": {
+          "mrr": {
+            "ci95": [
+              0.0021,
+              0.0618
+            ],
+            "groups": 27,
+            "fraction_of_resamples_ranker_better": 0.9845
+          },
+          "ndcg@5": {
+            "ci95": [
+              0.007,
+              0.0783
+            ],
+            "groups": 27,
+            "fraction_of_resamples_ranker_better": 0.9935
+          }
+        },
+        "per_query_ndcg": {
+          "ranker_better": 26,
+          "ranker_worse": 13,
+          "tied": 35
+        }
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "advanced-ds-1",
+      "group": "advanced-ds",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.639945385422766
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "advanced-ds-2",
+      "group": "advanced-ds",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8539316501572937
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8687949224876582
+      }
+    },
+    {
+      "query_id": "data-visualization-1",
+      "group": "data-visualization",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9674679834891693
+      }
+    },
+    {
+      "query_id": "data-visualization-2",
+      "group": "data-visualization",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      }
+    },
+    {
+      "query_id": "forecasting-1",
+      "group": "forecasting",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "forecasting-2",
+      "group": "forecasting",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "ml-probabilistic-1",
+      "group": "ml-probabilistic",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5585075862632192
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5585075862632192
+      }
+    },
+    {
+      "query_id": "ml-probabilistic-2",
+      "group": "ml-probabilistic",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5585075862632192
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5585075862632192
+      }
+    },
+    {
+      "query_id": "parallel-computing-1",
+      "group": "parallel-computing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      }
+    },
+    {
+      "query_id": "parallel-computing-2",
+      "group": "parallel-computing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.5012658353418871
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      }
+    },
+    {
+      "query_id": "stochastic-learning-1",
+      "group": "ml-probabilistic",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "stochastic-learning-2",
+      "group": "ml-probabilistic",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6713860725233041
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6713860725233041
+      }
+    },
+    {
+      "query_id": "theory-algorithms-1",
+      "group": "theory-algorithms",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5087403079104241
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.48522855511632257
+      }
+    },
+    {
+      "query_id": "theory-algorithms-2",
+      "group": "theory-algorithms",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      }
+    },
+    {
+      "query_id": "visual-storytelling-1",
+      "group": "data-visualization",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "visual-storytelling-2",
+      "group": "data-visualization",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8854598815714874
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "linear-regression-1",
+      "group": "linear-regression",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6843515475204855
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6992148198508501
+      }
+    },
+    {
+      "query_id": "linear-regression-2",
+      "group": "linear-regression",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6843515475204855
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7227265726449519
+      }
+    },
+    {
+      "query_id": "advanced-linear-1",
+      "group": "advanced-linear",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9828920819566879
+      }
+    },
+    {
+      "query_id": "advanced-linear-2",
+      "group": "advanced-linear",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.787702056960637
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "finance-development-1",
+      "group": "finance-development",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6992148198508501
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "finance-development-2",
+      "group": "finance-development",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.5296347172140421
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7227265726449519
+      }
+    },
+    {
+      "query_id": "graphs-1",
+      "group": "graphs",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.2,
+        "ndcg@5": 0.23719771276929622
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "graphs-2",
+      "group": "graphs",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "modern-ml-1",
+      "group": "modern-ml",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "modern-ml-2",
+      "group": "modern-ml",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "programming-languages-1",
+      "group": "programming-languages",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      }
+    },
+    {
+      "query_id": "programming-languages-2",
+      "group": "programming-languages",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "classification-models-1",
+      "group": "logistic-regression",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5855700749881525
+      }
+    },
+    {
+      "query_id": "classification-models-2",
+      "group": "logistic-regression",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7095272044910244
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      }
+    },
+    {
+      "query_id": "logistic-regression-1",
+      "group": "logistic-regression",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.787702056960637
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8048099750039491
+      }
+    },
+    {
+      "query_id": "logistic-regression-2",
+      "group": "logistic-regression",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      }
+    },
+    {
+      "query_id": "algorithms-1",
+      "group": "algorithms",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5087403079104241
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8687949224876582
+      }
+    },
+    {
+      "query_id": "algorithms-2",
+      "group": "algorithms",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.4703652827859579
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7227265726449519
+      }
+    },
+    {
+      "query_id": "finance-corporate-1",
+      "group": "finance-investing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6992148198508501
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6992148198508501
+      }
+    },
+    {
+      "query_id": "finance-corporate-2",
+      "group": "finance-investing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6843515475204855
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6992148198508501
+      }
+    },
+    {
+      "query_id": "finance-investments-1",
+      "group": "finance-investing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8539316501572937
+      }
+    },
+    {
+      "query_id": "finance-investments-2",
+      "group": "finance-investing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.5296347172140421
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6992148198508501
+      }
+    },
+    {
+      "query_id": "finance-quant-1",
+      "group": "finance-investing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.36005461457723403
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.48522855511632257
+      }
+    },
+    {
+      "query_id": "finance-quant-2",
+      "group": "finance-investing",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6548086577531307
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7860137352654724
+      }
+    },
+    {
+      "query_id": "human-ai-1",
+      "group": "human-ai",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      }
+    },
+    {
+      "query_id": "human-ai-2",
+      "group": "human-ai",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      }
+    },
+    {
+      "query_id": "materials-modeling-1",
+      "group": "materials-modeling",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      }
+    },
+    {
+      "query_id": "materials-modeling-2",
+      "group": "materials-modeling",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "multivariate-1",
+      "group": "multivariate",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      }
+    },
+    {
+      "query_id": "multivariate-2",
+      "group": "multivariate",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7039180890341347
+      }
+    },
+    {
+      "query_id": "scientific-numerics-1",
+      "group": "scientific-numerics",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "scientific-numerics-2",
+      "group": "scientific-numerics",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "scientific-simulation-1",
+      "group": "scientific-numerics",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "scientific-simulation-2",
+      "group": "scientific-numerics",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      }
+    },
+    {
+      "query_id": "bayes-advanced-1",
+      "group": "bayes-advanced",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8048099750039491
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      }
+    },
+    {
+      "query_id": "bayes-advanced-2",
+      "group": "bayes-advanced",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8318724637288826
+      }
+    },
+    {
+      "query_id": "bayes-applications-1",
+      "group": "bayes-advanced",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6992148198508501
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      }
+    },
+    {
+      "query_id": "bayes-applications-2",
+      "group": "bayes-advanced",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6843515475204855
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      }
+    },
+    {
+      "query_id": "bayes-intro-1",
+      "group": "bayes-advanced",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.787702056960637
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      }
+    },
+    {
+      "query_id": "bayes-intro-2",
+      "group": "bayes-advanced",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6366824387328317
+      }
+    },
+    {
+      "query_id": "experimental-design-1",
+      "group": "stat-inference",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.20210734650054757
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.23463936301137822
+      }
+    },
+    {
+      "query_id": "experimental-design-2",
+      "group": "stat-inference",
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "query_id": "finance-econometrics-1",
+      "group": "stat-inference",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6164336326286644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.14606834984270645
+      }
+    },
+    {
+      "query_id": "finance-econometrics-2",
+      "group": "stat-inference",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.4703652827859579
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6843515475204855
+      }
+    },
+    {
+      "query_id": "independent-research-1",
+      "group": "independent-research",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.38685280723454163
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "independent-research-2",
+      "group": "independent-research",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "mathematical-modeling-1",
+      "group": "mathematical-modeling",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "mathematical-modeling-2",
+      "group": "mathematical-modeling",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6713860725233041
+      }
+    },
+    {
+      "query_id": "stat-inference-1",
+      "group": "stat-inference",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      }
+    },
+    {
+      "query_id": "stat-inference-2",
+      "group": "stat-inference",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6548086577531307
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.5531464700081437
+      }
+    },
+    {
+      "query_id": "finance-macro-1",
+      "group": "finance-macro",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.34519134224686937
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.639945385422766
+      }
+    },
+    {
+      "query_id": "finance-macro-2",
+      "group": "finance-macro",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8539316501572937
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "network-systems-1",
+      "group": "network-systems",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "network-systems-2",
+      "group": "network-systems",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "compositional-ai-1",
+      "group": "compositional-ai",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      }
+    },
+    {
+      "query_id": "compositional-ai-2",
+      "group": "compositional-ai",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8503449055347546
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "ds-foundations-1",
+      "group": "messy-data",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      }
+    },
+    {
+      "query_id": "ds-foundations-2",
+      "group": "messy-data",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6508205185601091
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7039180890341347
+      }
+    },
+    {
+      "query_id": "linear-algebra-1",
+      "group": "linear-algebra",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "linear-algebra-2",
+      "group": "linear-algebra",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "matrix-methods-1",
+      "group": "linear-algebra",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "matrix-methods-2",
+      "group": "linear-algebra",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "messy-data-1",
+      "group": "messy-data",
+      "baseline_metrics": {
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.41618115554873086
+      }
+    },
+    {
+      "query_id": "messy-data-2",
+      "group": "messy-data",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.5307212739772434
+      }
+    },
+    {
+      "query_id": "neural-theory-1",
+      "group": "neural-theory",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      }
+    },
+    {
+      "query_id": "neural-theory-2",
+      "group": "neural-theory",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "query_id": "research-papers-ml-1",
+      "group": "compositional-ai",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.9469024295259745
+      }
+    },
+    {
+      "query_id": "research-papers-ml-2",
+      "group": "compositional-ai",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      }
+    },
+    {
+      "query_id": "finance-behavioral-1",
+      "group": "finance-micro",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.5296347172140421
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.5147714448836774
+      }
+    },
+    {
+      "query_id": "finance-behavioral-2",
+      "group": "finance-micro",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.4912596920895758
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.6843515475204855
+      }
+    },
+    {
+      "query_id": "finance-micro-1",
+      "group": "finance-micro",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8687949224876582
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "query_id": "finance-micro-2",
+      "group": "finance-micro",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8687949224876582
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8687949224876582
+      }
+    },
+    {
+      "query_id": "team-capstone-1",
+      "group": "team-capstone",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    },
+    {
+      "query_id": "team-capstone-2",
+      "group": "team-capstone",
+      "baseline_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.46927872602275644
+      },
+      "ranker_metrics": {
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.7653606369886217
+      }
+    }
+  ]
+}
