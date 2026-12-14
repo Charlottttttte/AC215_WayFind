@@ -1,0 +1,21 @@
+name: Model deploy gate
+# Fast check on every change: the committed ranker has a passing validation record that belongs
+# to this exact file, under the current thresholds, for the catalog that will be served.
+# A deploy workflow can depend on it with `uses: ./.github/workflows/model-gate.yml`.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  deploy-gate:
+    name: Deployed model passed validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the validation record of src/model-deploy/artifacts/ranker.json
+        run: python3 src/model-training/wayfind_training/deploy_gate.py

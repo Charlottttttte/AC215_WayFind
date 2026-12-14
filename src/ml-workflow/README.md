@@ -1,4 +1,11 @@
-# Containerized MS3 workflow tooling
+# ML workflow tooling
+
+**MS5: automated retraining with a validation gate.** `retrain.sh` runs preprocess -> train ->
+cross-validate -> validate [-> promote] in the project's containers, locally or in the
+`ML pipeline` GitHub workflow. Only models that pass the thresholds are promoted. See
+[docs/ms5/ml-workflow.md](../../docs/ms5/ml-workflow.md).
+
+## Containerized MS3 Vertex AI workflow tooling
 
 This directory now provides a Docker tool environment for compiling and submitting
 our existing preprocessing -> training -> evaluation pipeline. It does not run

@@ -1,0 +1,198 @@
+name: ML pipeline
+# Retrain -> evaluate -> validate whenever the labels, the catalog, or code that shapes the model
+# changes. Only a model that passes src/model-training/validation_thresholds.json can be promoted
+# to src/model-deploy/artifacts/, and the deploy gate (model-gate.yml) refuses anything else.
+#
+# Pull request / push: fail if the gate fails, or if the committed model is not what the pipeline
+# produces from the committed data and code (then download the "promotion" artifact and commit it,
+# or run `bash src/ml-workflow/retrain.sh --promote` locally).
+# Manual run with "open_promotion_pr": the workflow opens that promotion pull request itself.
+on:
+  pull_request:
+    paths: &model_inputs
+      - data/ms3-labels-*/**
+      - data/ms4-course-dataset/catalog.csv
+      - src/data-processor/ms3-labels/**
+      - src/model-training/**
+      - src/model-deploy/**
+      - src/ml-workflow/retrain.sh
+      - src/api-service/wayfind_retrieval/chunking.py
+      - src/api-service/wayfind_retrieval/config.py
+      - src/api-service/wayfind_retrieval/data.py
+      - src/api-service/wayfind_retrieval/embeddings.py
+      - src/api-service/wayfind_retrieval/evaluate.py
+      - src/api-service/wayfind_retrieval/index.py
+      - src/api-service/wayfind_retrieval/ranker.py
+      - src/api-service/wayfind_retrieval/search.py
+      - .github/workflows/ml-pipeline.yml
+  push:
+    branches: [main]
+    paths: *model_inputs
+  workflow_dispatch:
+    inputs:
+      open_promotion_pr:
+        description: Open a pull request that promotes the retrained model if it passed and changed
+        type: boolean
+        default: false
+  workflow_call:
+concurrency:
+  group: ml-pipeline-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  unit:
+    name: Training, gate and promotion unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: cd src/model-training && uv run --frozen pytest --cov --cov-report=term-missing --cov-fail-under=70
+
+  retrain:
+    name: Retrain in containers, validate, check deployment
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 300     # about an hour on a laptop in Docker; private-repo runners have 2 cores
+    permissions:
+      contents: write        # only used by a manual run that opens a promotion pull request
+      pull-requests: write
+    env:
+      TAG: ci-${{ github.run_id }}-${{ github.run_attempt }}
+      OUT: artifacts/retrain/ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Preprocess, train, cross-validate, validate and promote if changed
+        run: bash src/ml-workflow/retrain.sh --promote
+      - name: Gate summary
+        if: always()
+        run: |
+          python3 - "$OUT/run/validation_report.json" "$OUT/run/promotion.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, pathlib, sys
+          report, promotion = (pathlib.Path(p) for p in sys.argv[1:])
+          if not report.is_file():
+              print("### Validation gate did not run (see the job log)"); sys.exit()
+          r = json.loads(report.read_text())
+          print(f"### Validation gate {r['thresholds_version']}: {'PASSED' if r['passed'] else 'FAILED'}")
+          print(f"Model `{r['model_version']}`\n\n| check | kind | value | threshold | result |\n|---|---|---|---|---|")
+          for c in r["checks"]:
+              print(f"| {c['name']} | {c['kind']} | {c['value']} | {c['threshold']} | {'pass' if c['passed'] else '**FAIL**'} |")
+          if promotion.is_file():
+              p = json.loads(promotion.read_text())
+              print(f"\nDeployment: **{p['action']}** {'; '.join(p.get('reasons', []))}")
+          EOF
+      - name: Did the deployed model change?
+        id: stale
+        run: |
+          changes="$(git status --porcelain -- src/model-deploy src/api-service/tests/regression docs/ms5/training)"
+          echo "$changes"
+          [[ -z "$changes" ]] || echo "stale=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ml-run
+          path: |
+            ${{ env.OUT }}/
+            !${{ env.OUT }}/run/index/
+      - uses: actions/upload-artifact@v4
+        if: steps.stale.outputs.stale == 'true'
+        with:
+          name: promotion
+          path: |
+            src/model-deploy/artifacts/
+            src/api-service/tests/regression/
+            docs/ms5/training/runs/
+      - name: Open the promotion pull request
+        if: steps.stale.outputs.stale == 'true' && inputs.open_promotion_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python3 -c 'import json; print(json.load(open("src/model-deploy/artifacts/validation.json"))["model_version"])')"
+          branch="ml/promote-$version-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add src/model-deploy/artifacts src/api-service/tests/regression docs/ms5/training/runs
+          git commit -m "Promote validated ranker $version" -m "Retrained by the ML pipeline run ${{ github.run_id }}; it passed every check in src/model-training/validation_thresholds.json."
+          git push origin "$branch"
+          gh pr create --base "${{ github.ref_name }}" --head "$branch" --title "Promote validated ranker $version" \
+            --body "Automatic promotion from ML pipeline run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The validation record is src/model-deploy/artifacts/validation.json; the run evidence is under docs/ms5/training/runs/. Pull requests opened with the workflow token do not start other workflows: close and reopen this one to run the checks."
+      - name: Fail when the deployed model is out of date
+        if: steps.stale.outputs.stale == 'true' && !inputs.open_promotion_pr
+        run: |
+          echo "::error::The committed model is not what the pipeline produces from the committed labels, catalog and code. Download the 'promotion' artifact of this run and commit it (or run bash src/ml-workflow/retrain.sh --promote), or start this workflow manually with open_promotion_pr."
+          exit 1
+
+  broken-data-is-blocked:
+    name: Gate blocks a broken data update
+    # Proves the gate works on real data: every judged label is moved to a random course (as if a
+    # data update broke the course-ID mapping). The preprocessor accepts the file; the gate must not.
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OUT: artifacts/retrain/broken
+      TAG: broken-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 src/model-training/scripts/break_labels.py --out artifacts/broken-labels.csv
+      - name: Retrain on broken labels; the gate must fail
+        run: |
+          if LABELS=artifacts/broken-labels.csv LABEL_VERSION=broken-demo bash src/ml-workflow/retrain.sh; then
+            echo "::error::The validation gate accepted a model trained on broken labels"; exit 1
+          fi
+          python3 - "$OUT/run/validation_report.json" <<'EOF2' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          assert r["passed"] is False, "gate report missing or passed"
+          print(f"### Broken data update: gate FAILED as expected ({r['model_version']})")
+          print("| check | value | threshold | result |\n|---|---|---|---|")
+          for c in r["checks"]:
+              print(f"| {c['name']} | {c['value']} | {c['threshold']} | {'pass' if c['passed'] else '**FAIL**'} |")
+          EOF2
+          git diff --exit-code -- src/model-deploy   # nothing was promoted
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ml-run-broken-data
+          path: |
+            ${{ env.OUT }}/
+            !${{ env.OUT }}/run/index/
+
+  publish-evidence:
+    name: Push CI evidence to a branch
+    # Runs after the long jobs, whatever their result, and pushes their reports to a new branch
+    # ci/ms5-evidence-<run id> (based on the tested branch), so results are kept in the repository.
+    needs: [retrain, broken-data-is-blocked]
+    if: always() && needs.retrain.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: ci-artifacts
+      - name: Collect reports
+        run: |
+          python3 src/ml-workflow/collect_ci_evidence.py --artifacts ci-artifacts \
+            --out "docs/ms5/ci-evidence/run-${{ github.run_id }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --commit "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --result "retrain=${{ needs.retrain.result }}" \
+            --result "broken-data-is-blocked=${{ needs.broken-data-is-blocked.result }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Push to a new branch
+        run: |
+          branch="ci/ms5-evidence-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "docs/ms5/ci-evidence/run-${{ github.run_id }}"
+          git commit -m "Record ML pipeline CI evidence from run ${{ github.run_id }}"
+          git push origin "$branch"
+          echo "Pushed $branch" >> "$GITHUB_STEP_SUMMARY"

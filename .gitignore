@@ -23,6 +23,7 @@ wandb/
 !src/model-deploy/artifacts/
 src/model-deploy/artifacts/*
 !src/model-deploy/artifacts/ranker.json
+!src/model-deploy/artifacts/validation.json
 
 # Browser reports and local test caches
 playwright-report/

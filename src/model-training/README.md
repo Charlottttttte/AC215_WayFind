@@ -59,6 +59,15 @@ numbers pessimistic but keeps the comparison fair. Because the paraphrases of on
 report adds a 95% bootstrap interval for the ranker − baseline difference that resamples
 **scenario groups** (`--seed` controls it).
 
+## Validation gate and promotion (MS5)
+
+Every retrained model goes through `wayfind_training.validate` (thresholds in
+[`validation_thresholds.json`](validation_thresholds.json)) and can reach deployment only via
+`wayfind_training.promote`, which refuses a failed model. `wayfind_training.deploy_gate` checks the
+committed model before any deploy. The whole chain runs in containers with
+`bash src/ml-workflow/retrain.sh` and in CI on every relevant change. See
+[docs/ms5/ml-workflow.md](../../docs/ms5/ml-workflow.md).
+
 ## Results
 
 See [docs/ms3/training/README.md](../../docs/ms3/training/README.md) for the recorded Vertex AI
