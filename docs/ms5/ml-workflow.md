@@ -135,13 +135,30 @@ Override inputs with `LABELS=…`, `LABEL_VERSION=…` and `CATALOG=…`. Output
 - **Unit tests:** 72 tests in `src/model-training` (97% line coverage), including one test per
   threshold showing that rule alone blocks a model, tampered and swapped model files, a changed
   catalog or thresholds file, and a candidate worse than the deployed model.
-- **Fresh retrain in CI:** the `Retrain in containers, validate, check deployment` job retrains from
-  scratch and must find the deployed model current. Its gate table is in the job summary and its
-  outputs are in the `ml-run` artifact.
-- **Broken data update in CI:** the `Gate blocks a broken data update` job moves every judged label
-  to a random course with [`scripts/break_labels.py`](../../src/model-training/scripts/break_labels.py)
-  (the preprocessor accepts the file) and requires the gate to fail and nothing to be promoted.
-  The failing checks are in its job summary.
+- **Fresh retrain in CI (passed).** On the push to `main` that merged this work
+  ([run 49198370776](https://github.com/Charlottttttte/AC215_WayFind/actions/runs/49198370776)), the
+  pipeline retrained from scratch on a 2-core GitHub runner in 51 minutes. It reproduced the deployed
+  model (largest weight difference below 1e-6; the version hash differs only through float noise,
+  `…641ab3db15` on x86 against `…ddf24139ee` on the Mac), passed all 16 checks with the same metrics,
+  and found the deployment current (`action: none`). Reports:
+  [`ci-evidence/run-49198370776/`](ci-evidence/run-49198370776/README.md).
+- **Broken data update in CI (blocked).** Every judged label was moved to a random course with
+  [`scripts/break_labels.py`](../../src/model-training/scripts/break_labels.py). The preprocessor
+  accepted the file and training ran, but the gate failed the model on five checks and nothing was
+  promoted:
+
+  | Check | Broken model | Threshold |
+  | --- | --- | --- |
+  | `label_coverage` | 0.0 | ≥ 0.6 |
+  | `test_ndcg@5_floor` | 0.0 | ≥ 0.55 |
+  | `test_hit@5_floor` | 0.0 | ≥ 0.75 |
+  | `test_mrr_floor` | 0.0 | ≥ 0.65 |
+  | `crossval_ndcg@5_gain` | +0.004 | ≥ +0.01 |
+
+  The two "relative" rules passed because the broken labels make the baseline score 0 as well. This
+  is why the gate also has absolute floors and a data-coverage check.
+- The pull request run ([49153739322](https://github.com/Charlottttttte/AC215_WayFind/actions/runs/49153739322))
+  gave identical results.
 
 ## Limitations
 
