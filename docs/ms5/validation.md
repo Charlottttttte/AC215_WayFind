@@ -1,9 +1,13 @@
 # MS5 frontend/API validation
 
-Updated **December 13, 2026 (America/New_York)**. Local checks below were
-recorded December 12. New public browser evidence is recorded separately.
+## Release verified on December 14, 2026
 
-## Public GKE verification — December 13
+[Run 49366641858](https://github.com/Charlottttttte/AC215_WayFind/actions/runs/49366641858)
+on `2ca40ab` passed the committed-model gate, GKE deployment and post-release
+browser/API checks. The earlier 404 responses below describe the pre-integration
+image. See the [deployment guide](../../ms5/README.md) for repeatable checks.
+
+## Archived public GKE verification, December 13
 
 Tavish merged [PR #47](https://github.com/Charlottttttte/AC215_WayFind/pull/47)
 and [PR #48](https://github.com/Charlottttttte/AC215_WayFind/pull/48). The reviewed
@@ -119,17 +123,9 @@ Browser clips are silent, local test recordings; the retry segment uses a
 deliberately interrupted browser request. They are not the final narrated
 six-minute MP4. The desktop clip is captured at 1440 × 1000 for editing.
 
-## Still needed
+## Release follow-up
 
-1. Publish the frontend/API contribution through review and require passing PR
-   checks before merging.
-2. After its image deploys, run the complete release-pinned hosted suite against
-   `http://34.66.36.194` with `E2E_ALLOW_HTTP=1`; the new routes must return 200.
-3. The browser workflow is connected to post-rollout checks (`allow_http=true`
-   for this site). Frontend Kubernetes readiness probe examples remain available
-   to Tavish as an infrastructure improvement.
-4. Narrate/edit the recorded public app segment with Ming for the final video.
-
-Shravya's retraining/model-gate PR #46 remains open as of this check. It does not
-block the verified frontend journey because the served ranker is unchanged; its
-merge/deployment gating remains a separate team requirement.
+[PR #50](https://github.com/Charlottttttte/AC215_WayFind/pull/50) integrated
+the hosted checks. [PR #52](https://github.com/Charlottttttte/AC215_WayFind/pull/52)
+made deployment depend on the committed-model check. See the
+[ML workflow](ml-workflow.md) for the separate retraining evidence.

@@ -1,9 +1,21 @@
 # WayFind — Group 29 · AC215
 
 WayFind helps Data Science master's students discover courses, inspect supporting
-sources and keep a session shortlist for an advising conversation. This README
-covers the **MS4 implementation**. The original course-and-mentor roadmap proposal
-was called Waypoint; automatic planning and mentor recommendations remain future scope.
+sources and keep a session shortlist for an advising conversation. The original
+proposal was called Waypoint.
+
+## Try WayFind (MS5)
+
+Open the [public GKE demo](http://34.66.36.194/) and enter
+**financial econometrics and time series** under *What would you like to explore?*
+Choose **Explore courses**, open a course source, then select **Save course**.
+The temporary demo uses HTTP. Use fictional examples and leave personal details
+out. If the site has been retired, use Docker Compose below.
+
+- [Deployment guide](ms5/README.md): verify the live app, release to GKE and reproduce scaling.
+- [Known limitations](docs/ms5/known-limitations.md): catalog coverage, model quality and advising boundaries.
+- [Frontend and API](docs/ms5/frontend-api-integration.md) and [release verification](docs/ms5/validation.md).
+- [ML workflow](docs/ms5/ml-workflow.md): retraining, evaluation and promotion.
 
 ## Start the local application
 
@@ -47,10 +59,10 @@ curl -fsS http://127.0.0.1:8080/api/search \
   -d '{"query":"financial econometrics and time series","top_k":5}'
 ```
 
-## MS4 design and delivery
+## MS4 design and delivery (archive)
 
 - [Application design](docs/ms4/application-design.md): Group 29 solution and
-  technical architecture diagrams, historical wireframe, current UI, data flow,
+  technical architecture diagrams, historical wireframe, MS4 UI, data flow,
   runtime sequence, API summary and code organization.
 - [Acceptance scenarios](docs/ms4/acceptance.md): ten scenarios mapped to executable tests.
 - [Submission guide](docs/ms4/submission.md): requirement/evidence map, reproduction
@@ -81,17 +93,9 @@ Harvard Data Science SM non-thesis combination checker. It checks the submitted
 course set; it does not generate a plan or run automatically on the shortlist.
 See [validator scope and examples](docs/ms3/degree-validator.md).
 
-Current boundaries:
-
-- All real catalog approval states remain unknown pending authoritative decisions.
-  Recommendations, aliases and historical syllabi are not degree approval.
-- No three-semester solver, prerequisite/schedule enforcement, locked-course
-  replanning, faculty matching or LLM query rewriting is implemented.
-- No student account/database is used. The shortlist is browser memory only;
-  service logs omit raw query text and grades.
-- The complete student UI/API flow is local. The separately deployed cloud backend
-  is authenticated; public full-app hosting, Kubernetes scaling and deploy-on-merge
-  are not established by this milestone.
+Check course eligibility with an advisor. The shortlist lives in browser memory
+and is cleared on refresh. See [known limitations](docs/ms5/known-limitations.md)
+before interpreting a recommendation or a validation result.
 
 ## Data and model identity
 
@@ -110,26 +114,21 @@ and unchanged labels, splits and features. Held-out NDCG@5 remains **0.6081 for
 the ranker versus 0.6376 for the embedding baseline**; this is not a demonstrated
 held-out quality improvement. See the [MS4 training comparison and reproduction](docs/ms4/training/runs/20261202-64b9027/README.md).
 
-MS3 Vertex AI and W&B runs remain historical evidence, not a claim that the MS4
-retrain ran in the cloud. New training/workflow runs do not automatically replace
-the pinned serving artifact or deploy the API.
+MS3 Vertex AI and W&B runs are historical. MS5 retraining evaluates candidates;
+a model change reaches the app through the committed ranker and validation record.
 
-## Testing and continuous integration
+## Testing and continuous deployment
 
-[WayFind MS4](.github/workflows/ms4.yml) runs on pushes, pull requests and manual
-dispatch. Its six jobs cover API, data, training, real-model regression, frontend,
-and a clean Docker Compose build with real browser search. ESLint and scoped
-Ruff checks run with frontend tests. The API job enforces **50% line coverage**
-across `api` and `wayfind_retrieval`; coverage and test/browser/startup reports
-are uploaded as CI artifacts, including on failed jobs.
+The [application workflow](.github/workflows/ms4.yml) retains the name **WayFind MS4**.
+Pushes, pull requests and manual runs check the API, data, training, regression,
+frontend, Docker Compose and additional MS5 tests. The API job requires **70%
+line coverage** across `api` and `wayfind_retrieval`. The [model deploy gate](.github/workflows/model-gate.yml)
+checks the committed artifact against its validation record.
 
-[Run 47232913835](https://github.com/Charlottttttte/AC215_WayFind/actions/runs/47232913835)
-passed all six jobs on commit `40141b4`. Its backend log records **203 passed,
-1 separately marked regression deselected, and 95.96% coverage**. The regression
-job runs that excluded real-model check separately. The same run passed 13 fixture
-browser journeys, 8 proxy tests and one real-model browser test. These results
-identify that tested commit; inspect the final submission commit's own Actions
-run before submitting its SHA.
+Only a push to `main` can trigger deployment after those checks pass. The release
+updates both GKE deployments, tests a live search and passes the released model
+and dataset identity to browser verification. [Run 49366641858](https://github.com/Charlottttttte/AC215_WayFind/actions/runs/49366641858)
+passed these stages on `2ca40ab`. Check the Actions run for the commit under review.
 
 Manual commands, tools and test limitations:
 
@@ -141,15 +140,15 @@ Synthetic fixture approvals and mocked error responses test behavior, not real
 academic eligibility. Coverage and regression stability do not establish student
 satisfaction, recommendation quality or performance under load.
 
-## Recorded cloud backend and optional ML tooling
+## Historical Cloud Run backend and optional ML tooling
 
 The [MS4 cloud record](docs/ms4/evidence/cloud-run/README.md) documents authenticated
 Cloud Run revision `wayfind-api-00007-xmk`, serving the MS4 catalog and model above,
 with a search response and matching Cloud Logging evidence. Backend URL:
 <https://wayfind-api-ploiejf4oq-uc.a.run.app>. Unauthenticated access is not the
-student demo path; use the local application for the full UI flow.
+student demo path; use the GKE demo or local application.
 
-[Deployment instructions](src/deployment/README.md) cover authorized Cloud Run
+[Legacy Cloud Run instructions](src/deployment/README.md) cover authorized Cloud Run
 build/deploy and smoke tests. [Training instructions](src/model-training/README.md)
 cover local/Vertex runs and tracking; [workflow instructions](src/ml-workflow/README.md)
 cover preprocessing → training → evaluation. Cloud operations can incur costs.
@@ -172,20 +171,13 @@ cloud check of every degree endpoint. No new cloud probe is claimed here.
 | `src/model-training/`, `src/model-deploy/` | Training/evaluation and pinned serving artifact |
 | `src/ml-workflow/`, `src/deployment/` | Vertex pipeline and Cloud Run packaging |
 | `data/` | Versioned catalogs, labels and evidence metadata |
-| `docs/ms4/` | Current design, acceptance, testing and submission evidence |
+| `ms5/`, `docs/ms5/` | GKE scripts, release verification, ML evidence and limitations |
+| `docs/ms4/` | MS4 design, acceptance, testing and submission evidence |
 | `docs/ms2/`, `docs/ms3/` | Historical milestone evidence and reusable component guides |
 | `src/mcp-service/` | Optional placeholder; not implemented |
 
-## Submission and history
+## Milestone history
 
-The MS4 submission branch is `milestone4`. Submit its exact 40-character commit
-SHA on Canvas after checking that commit's CI. The team has requested late
-submission; the agreed deadline and Canvas confirmation are handled separately.
-This README does not claim an approved extension or completed Canvas submission.
-Presentation slides are maintained separately from the repository.
-
-Historical references: [MS2 scope](docs/ms2/scope-and-preparation.md),
-[MS3 submission](docs/ms3/submission.md), and
-[MS3 training evidence](docs/ms3/training/README.md). They describe their recorded
-milestones; their old catalog paths, deployment revisions and handoff status
-should not override the current MS4 instructions above.
+[MS2 scope](docs/ms2/scope-and-preparation.md), [MS3 submission](docs/ms3/submission.md)
+and [MS4 submission](docs/ms4/submission.md) describe earlier snapshots. Use the
+[MS5 guide](ms5/README.md) for the current deployment.

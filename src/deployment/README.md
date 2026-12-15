@@ -1,4 +1,7 @@
-# Current MS3 trained-model deployment
+# Historical MS3 Cloud Run deployment
+
+For the current public application, use the [MS5 GKE deployment guide](../../ms5/README.md).
+GKE reuses the Dockerfile here, not the Cloud Run deployment commands below.
 
 The updated `Dockerfile` packages the supplied Vertex JSON at
 `src/model-deploy/artifacts/ranker.json` and requires it at startup. It validates
