@@ -102,7 +102,8 @@ the honest reading of our MS3 results: the ranker gains +0.053 nDCG@5 in cross-v
    (standard library only) fails if the record is missing or failed, belongs to a different
    `ranker.json`, was made under different thresholds, or the model was trained on a different
    catalog than the committed one. [`.github/workflows/model-gate.yml`](../../.github/workflows/model-gate.yml)
-   runs it on every pull request and push, and a deploy workflow can `uses:` it.
+   runs it on every pull request and push, and [the GKE deployment job](../../.github/workflows/ms4.yml)
+   requires it to pass before rollout.
 3. **CI retrains to check the record is real.** A hand-edited record would pass the file check, so
    the ML pipeline retrains from scratch and fails unless the committed model is what the pipeline
    produces from the committed data and code (within 1e-6 on every weight).

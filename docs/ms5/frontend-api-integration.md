@@ -1,15 +1,10 @@
 # MS5 frontend/API integration — Akshaya
 
-Initial base: final MS4 main, `a582ef8597ee2ed4646bdeab479f3a37d79dbabb`.
-Latest reviewed team main: `fce5b58f3bd0e698f353ce22d4d3ba9a5d493a74` (December 13).
-This contribution prepares the app boundary, release verification and demo.
-Tavish owns Kubernetes, ingress/TLS, scaling and the deployment pipeline;
-Shravya owns training/evaluation and model promotion. Tavish merged PRs #47
-and #48; the public app is **http://34.66.36.194/**. Desktop and mobile browser
-journeys passed there on December 13. The new `/readyz` and frontend `/api/status`
-routes are not deployed yet; their public verification remains pending.
+The [public GKE app](http://34.66.36.194/) exposes frontend readiness and
+release identity. See [verification by date](validation.md) for the successful
+post-release checks and [deployment guide](../../ms5/README.md) for operations.
 
-## Deployment contract for Tavish
+## Deployment contract
 
 Build the existing `src/frontend-app/Dockerfile`, expose port **8080**, and set:
 
@@ -121,9 +116,8 @@ E2E_APP_URL=http://34.66.36.194 E2E_ALLOW_HTTP=1 npm run test:e2e:hosted -- --gr
 ```
 
 Use only generic profile/query text on the temporary HTTP site. This command
-checks the two browser journeys. Run the complete suite after the new readiness
-routes deploy; they currently return 404. Pin release variables as above when
-checking a specific release. Local checks
+checks the two browser journeys. Use the complete suite for readiness and
+API checks. Pin release variables as above for a specific release. Local checks
 without expected-version variables prove internal runtime consistency; they
 cannot establish that the intended promoted release is deployed.
 
@@ -138,8 +132,7 @@ The three new hosted tests verify:
 
 The error step explicitly aborts only the test browser's search request; it does
 not take down a shared deployment. Actual upstream failure/recovery is exercised
-by local HTTP proxy tests. The API test independently requires the new readiness routes; browser journeys
-can also verify the existing public frontend before those routes ship.
+by local HTTP proxy tests. The API test independently checks the readiness routes.
 Browser tests never substitute a synthetic response
 for the successful hosted search. They accept future evidenced approvals and
 new compatible model/data releases without MS4-specific approval assumptions.
@@ -167,21 +160,12 @@ that portion for a success-only demo. Use [the script](blog-video-contribution.m
 for narration. Raw browser clips are contributions to Ming's final 6-minute
 team video, not a finished submission.
 
-## Evidence and remaining handoffs
+## Evidence
 
 See [validation](validation.md) for this checkout's actual checks and limitations,
 and [coverage gaps](backend-coverage-gaps.md) for the measured API test scope.
 The API contract is [maintained alongside the frontend](../../src/frontend-app/API_CONTRACT.md).
 
-- Tavish: the public origin and automatic GKE rollout are available. Browser
-  verification is now connected to the rollout workflow. The frontend readiness
-  probe examples above are available for future infrastructure configuration.
-- Shravya: supply promoted model/data/hash identifiers and documented evaluation
-  thresholds. Runtime consistency is not evidence of ranker superiority.
-- Akshaya: desktop/mobile public journeys and raw app clips are recorded in
-  `evidence/public-20261213/`. The complete hosted suite runs again after this
-  contribution deploys. Narration/editing of the final clip is the remaining
-  presentation handoff.
-- Ming: integrate the blog/video contribution, public URL/QR, deployment/scaling
-  evidence, and final submission materials. Avoid claiming a public run until
-  its evidence exists.
+The rollout passes model, dataset and artifact identifiers to browser verification.
+See [model evaluation](ml-workflow.md) for ranking quality and
+[known limitations](known-limitations.md) for what these tests cannot establish.
